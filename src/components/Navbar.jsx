@@ -1,0 +1,220 @@
+import React, { useState, useEffect, useRef } from "react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { eventData } from "../data/eventData";
+import { CircuitInfinityEmblem } from "./HeistMotifs";
+import MagneticWrap from "./MagneticWrap";
+import { triggerBurstFromEvent } from "../utils/heistEvents";
+import { playTacticalClick } from "../utils/soundEngine";
+
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState("");
+  const progressBarRef = useRef(null);
+
+  const { navbar, eventMeta } = eventData;
+  const regTarget = eventMeta.openRegistrationInNewTab ? "_blank" : undefined;
+  const regRel = eventMeta.openRegistrationInNewTab ? "noreferrer" : undefined;
+
+  // Toggle scrolled glass state strictly at threshold & update scroll progress bar directly via GPU transform ref
+  useEffect(() => {
+    let rafId = 0;
+    const syncScroll = () => {
+      const y = window.scrollY || 0;
+      const pastThreshold = y > 24;
+      setScrolled((prev) => (prev === pastThreshold ? prev : pastThreshold));
+
+      if (progressBarRef.current) {
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        progressBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      rafId = 0;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(syncScroll);
+      }
+    };
+
+    syncScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  // Track active section cleanly via IntersectionObserver (zero per-pixel scroll state updates)
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined;
+
+    const sectionIds = ["hero", ...navbar.links.map((l) => l.href.replace("#", ""))];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            setActiveHref(id === "hero" ? "" : `#${id}`);
+          }
+        });
+      },
+      {
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: 0,
+      }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [navbar.links]);
+
+  return (
+    <header className="sticky top-0 z-50 px-3 sm:px-6 pt-3 sm:pt-3.5 pointer-events-none">
+      {/* Floating iOS Dark Liquid Glass Capsule */}
+      <nav
+        aria-label="Primary Navigation"
+        className={`pointer-events-auto ios-glass-capsule ${
+          scrolled ? "is-scrolled" : ""
+        } max-w-7xl mx-auto rounded-2xl lg:rounded-full px-4 sm:px-6 h-14 sm:h-15 flex items-center justify-between gap-3 overflow-hidden`}
+      >
+        {/* Brand lockup with independent, unboxed Circuit-Infinity Logo */}
+        <a
+          href="#hero"
+          className="flex items-center gap-3 group focus:outline-none shrink-0"
+          onClick={() => setMobileOpen(false)}
+        >
+          <CircuitInfinityEmblem className="h-6 sm:h-7 w-auto transition-transform duration-300 group-hover:scale-105" />
+          <div className="leading-tight">
+            <div className="font-stencil text-sm sm:text-base tracking-wider uppercase text-[#F8FAFC] group-hover:text-white">
+              {navbar.brandTitle}
+            </div>
+            <div className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#FF1E27]">
+              {navbar.brandSubtitle}
+            </div>
+          </div>
+        </a>
+
+        {/* Desktop Glass Tab Bar Links */}
+        <ul className="hidden lg:flex items-center gap-1">
+          {navbar.links.map((link) => {
+            const isActive = activeHref === link.href;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => playTacticalClick()}
+                  className={`relative px-3 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-[0.13em] transition-colors flex items-center gap-1.5 ${
+                    isActive
+                      ? "ios-glass-tab-active text-white font-semibold"
+                      : "text-[#D4D4D8]/80 hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-[#FF1E27] shadow-[0_0_8px_#FF1E27]"
+                    />
+                  )}
+                  <span>{link.label}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Right Glossy Magnetic Crimson CTA + Mobile Toggle */}
+        <div className="flex items-center gap-2 shrink-0">
+          <MagneticWrap strength={0.22} className="hidden sm:inline-block">
+            <a
+              href={eventMeta.registrationUrl}
+              target={regTarget}
+              rel={regRel}
+              onClick={(e) => {
+                playTacticalClick();
+                triggerBurstFromEvent(e, 18, true);
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full ios-glass-cta text-white font-mono text-xs font-semibold uppercase tracking-wider"
+            >
+              <span>{navbar.ctaLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </MagneticWrap>
+
+          <button
+            type="button"
+            onClick={() => {
+              playTacticalClick();
+              setMobileOpen((prev) => !prev);
+            }}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            className="lg:hidden p-2 rounded-full bg-white/[0.08] border border-white/20 text-[#F8FAFC] hover:bg-white/[0.14] transition-colors"
+          >
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+
+        {/* Slim Crimson Scroll Progress Bar clipped cleanly to rounded bottom edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/[0.04]"
+        >
+          <div
+            ref={progressBarRef}
+            style={{ transform: "scaleX(0)", transformOrigin: "left center" }}
+            className="h-full w-full bg-gradient-to-r from-[#E50914] via-[#FF1E27] to-[#F59E0B] will-change-transform"
+          />
+        </div>
+      </nav>
+
+      {/* Mobile Floating Frosted Glass Navigation Sheet */}
+      {mobileOpen && (
+        <div className="pointer-events-auto lg:hidden ios-glass-capsule is-scrolled max-w-7xl mx-auto mt-2.5 rounded-2xl p-4">
+          <ul className="grid grid-cols-2 gap-2 mb-3">
+            {navbar.links.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-2 px-3 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-colors ${
+                      isActive
+                        ? "ios-glass-tab-active text-white font-semibold"
+                        : "bg-white/[0.04] border border-white/10 text-[#D4D4D8] hover:text-white hover:bg-white/[0.08]"
+                    }`}
+                  >
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FF1E27]" />
+                    )}
+                    <span>{link.label}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <a
+            href={eventMeta.registrationUrl}
+            target={regTarget}
+            rel={regRel}
+            onClick={(e) => {
+              triggerBurstFromEvent(e, 18, true);
+              setMobileOpen(false);
+            }}
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl ios-glass-cta text-white font-mono text-xs font-semibold uppercase tracking-wider"
+          >
+            <span>{navbar.ctaLabel}</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
+      )}
+    </header>
+  );
+}
