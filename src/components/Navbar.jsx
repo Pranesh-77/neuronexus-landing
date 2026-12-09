@@ -12,7 +12,7 @@ export default function Navbar() {
   const [activeHref, setActiveHref] = useState("");
   const progressBarRef = useRef(null);
 
-  const { navbar, eventMeta } = eventData;
+  const { navbar, eventMeta, hero } = eventData;
   const regTarget = eventMeta.openRegistrationInNewTab ? "_blank" : undefined;
   const regRel = eventMeta.openRegistrationInNewTab ? "noreferrer" : undefined;
 
@@ -90,12 +90,17 @@ export default function Navbar() {
           className="flex items-center gap-3 group focus:outline-none shrink-0"
           onClick={() => setMobileOpen(false)}
         >
-          <CircuitInfinityEmblem className="h-6 sm:h-7 w-auto transition-transform duration-300 group-hover:scale-105" />
-          <div className="leading-tight">
-            <div className="font-stencil text-sm sm:text-base tracking-wider uppercase text-[#F8FAFC] group-hover:text-white">
-              {navbar.brandTitle}
+          <CircuitInfinityEmblem className="h-5 sm:h-6 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105" />
+          <div className="flex flex-col justify-center leading-none">
+            <div className="flex items-baseline font-display text-[17px] sm:text-[19px] font-bold tracking-[0.04em] uppercase text-[#F8FAFC] group-hover:text-white">
+              <span>{hero.titleLeft}</span>
+              <span className="text-[#E50914] text-[1.04em] leading-none">
+                {hero.titleRupee}
+              </span>
+              <span>{hero.titleRight}</span>
+              <span className="ml-1.5 text-[#F59E0B]">{hero.editionBadge}</span>
             </div>
-            <div className="font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#FF1E27]">
+            <div className="mt-0.5 font-mono text-[8.5px] sm:text-[9px] tracking-[0.24em] uppercase text-[#A1A1AA]">
               {navbar.brandSubtitle}
             </div>
           </div>

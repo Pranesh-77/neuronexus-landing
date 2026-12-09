@@ -5,94 +5,58 @@ import ScrambleText from "./ScrambleText";
  * Chrome / Silver Circuit-Infinity Emblem matching the official NEURONEXUS 2.0 poster
  * Tight 260x110 viewBox (exact 26:11 ratio) with uniform obsidian PCB channel & clean crossover.
  */
-export function CircuitInfinityEmblem({ className = "h-20 w-auto" }) {
+export function CircuitInfinityEmblem({ className = "h-7 w-auto" }) {
   return (
     <svg
-      viewBox="0 0 260 110"
+      viewBox="0 0 120 56"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="xMidYMid meet"
-      className={`aspect-[26/11] ${className}`}
+      className={`aspect-[15/7] ${className}`}
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="nnChromeBevel" x1="18" y1="12" x2="242" y2="98" gradientUnits="userSpaceOnUse">
+        <linearGradient id="nnChromeBevel" x1="8" y1="8" x2="112" y2="48" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="28%" stopColor="#E4E4E7" />
-          <stop offset="55%" stopColor="#9CA3AF" />
-          <stop offset="82%" stopColor="#F4F4F5" />
-          <stop offset="100%" stopColor="#D4D4D8" />
+          <stop offset="35%" stopColor="#E4E4E7" />
+          <stop offset="68%" stopColor="#A1A1AA" />
+          <stop offset="100%" stopColor="#F4F4F5" />
         </linearGradient>
       </defs>
 
-      {/* Outer crisp metallic chrome infinity shell (no expensive SVG filter) */}
+      {/* Outer crisp metallic chrome infinity shell */}
       <path
-        d="M68 18C38 18 18 33 18 55C18 77 38 92 68 92C97 92 114 71 130 55C146 39 163 18 192 18C222 18 242 33 242 55C242 77 222 92 192 92C163 92 146 71 130 55C114 39 97 18 68 18Z"
+        d="M32 10C18 10 9 17.5 9 28C9 38.5 18 46 32 46C45.5 46 53.5 36.5 60 28C66.5 19.5 74.5 10 88 10C102 10 111 17.5 111 28C111 38.5 102 46 88 46C74.5 46 66.5 36.5 60 28C53.5 19.5 45.5 10 32 10Z"
         stroke="url(#nnChromeBevel)"
-        strokeWidth="22"
+        strokeWidth="9.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
 
       {/* Deep obsidian interior PCB channel */}
       <path
-        d="M68 18C38 18 18 33 18 55C18 77 38 92 68 92C97 92 114 71 130 55C146 39 163 18 192 18C222 18 242 33 242 55C242 77 222 92 192 92C163 92 146 71 130 55C114 39 97 18 68 18Z"
+        d="M32 10C18 10 9 17.5 9 28C9 38.5 18 46 32 46C45.5 46 53.5 36.5 60 28C66.5 19.5 74.5 10 88 10C102 10 111 17.5 111 28C111 38.5 102 46 88 46C74.5 46 66.5 36.5 60 28C53.5 19.5 45.5 10 32 10Z"
         stroke="#08080C"
-        strokeWidth="15.5"
+        strokeWidth="5.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
 
-      {/* Left Loop Dual PCB Traces */}
+      {/* Crisp internal PCB trace highlight */}
       <path
-        d="M67 14C40 14 21 26 16 46M68 22C45 22 28 32 24 49M20 63C27 79 44 88 69 88M28 67C37 78 51 83 70 83"
+        d="M32 10C18 10 9 17.5 9 28C9 38.5 18 46 32 46C45.5 46 53.5 36.5 60 28C66.5 19.5 74.5 10 88 10C102 10 111 17.5 111 28C111 38.5 102 46 88 46C74.5 46 66.5 36.5 60 28C53.5 19.5 45.5 10 32 10Z"
         stroke="#F4F4F5"
-        strokeOpacity="0.9"
-        strokeWidth="1.35"
+        strokeOpacity="0.85"
+        strokeWidth="1.25"
+        strokeDasharray="10 6"
         strokeLinecap="round"
       />
 
-      {/* Right Loop Dual PCB Traces */}
-      <path
-        d="M193 14C220 14 239 26 244 46M192 22C215 22 232 32 236 49M240 63C233 79 216 88 191 88M232 67C223 78 209 83 190 83"
-        stroke="#F4F4F5"
-        strokeOpacity="0.9"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-      />
-
-      {/* Center X-bridge circuit traces */}
-      <path
-        d="M84 21L125 60M92 86L127 51M176 21L135 60M168 86L133 51"
-        stroke="#FFFFFF"
-        strokeOpacity="0.95"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M78 25L103 49M182 25L157 49"
-        stroke="#E4E4E7"
-        strokeOpacity="0.7"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-
-      {/* PCB Solder Pad Nodes */}
-      <circle cx="48" cy="18" r="2.3" fill="#FFFFFF" />
-      <circle cx="23" cy="52" r="2.5" fill="#FF1E27" />
-      <circle cx="52" cy="87" r="2.3" fill="#FFFFFF" />
-      <circle cx="84" cy="21" r="2.3" fill="#FFFFFF" />
-      <circle cx="92" cy="86" r="2.3" fill="#FFFFFF" />
-
-      <circle cx="212" cy="18" r="2.3" fill="#FFFFFF" />
-      <circle cx="237" cy="52" r="2.5" fill="#FF1E27" />
-      <circle cx="208" cy="87" r="2.3" fill="#FFFFFF" />
-      <circle cx="176" cy="21" r="2.3" fill="#FFFFFF" />
-      <circle cx="168" cy="86" r="2.3" fill="#FFFFFF" />
-
-      {/* Center Neural Junction */}
-      <circle cx="130" cy="55" r="4.2" fill="#08080C" stroke="#FFFFFF" strokeWidth="2" />
-      <circle cx="130" cy="55" r="1.6" fill="#FF1E27" />
+      {/* Crimson end nodes + center neural core */}
+      <circle cx="9.5" cy="28" r="2.2" fill="#FF1E27" />
+      <circle cx="110.5" cy="28" r="2.2" fill="#FF1E27" />
+      <circle cx="60" cy="28" r="3.4" fill="#08080C" stroke="#FFFFFF" strokeWidth="1.6" />
+      <circle cx="60" cy="28" r="1.4" fill="#FF1E27" />
     </svg>
   );
 }

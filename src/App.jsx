@@ -16,6 +16,7 @@ import FaqSection from "./components/FaqSection";
 import RegistrationSection from "./components/RegistrationSection";
 import ContactSection from "./components/ContactSection";
 import FooterSection from "./components/FooterSection";
+import { createRevealBatch, HEIST_MOTION } from "./utils/heistMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -73,39 +74,33 @@ export default function App() {
     };
   }, []);
 
-  // Lightweight, 60 FPS IntersectionObserver section/card reveals (GPU transform + opacity, triggers once)
+  // Cohesive 60 FPS editorial reveals via shared GSAP defaults wrapped in gsap.context()
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
 
-    const targets = root.querySelectorAll(".js-reveal-header, .js-reveal-card");
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const context = gsap.context(() => {
+      createRevealBatch({
+        root,
+        selector: ".js-reveal-header",
+        y: HEIST_MOTION.yHeader,
+        duration: HEIST_MOTION.headerDuration,
+        stagger: HEIST_MOTION.headerStagger,
+        start: HEIST_MOTION.scrollStart,
+      });
 
-    if (reduced || typeof IntersectionObserver === "undefined") {
-      targets.forEach((el) => el.classList.add("is-revealed"));
-      return undefined;
-    }
+      createRevealBatch({
+        root,
+        selector: ".js-reveal-card",
+        y: HEIST_MOTION.yCard,
+        duration: HEIST_MOTION.cardDuration,
+        stagger: HEIST_MOTION.stagger,
+        start: HEIST_MOTION.scrollStart,
+      });
+    }, root);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        rootMargin: "140px 0px",
-        threshold: 0.05,
-      }
-    );
-
-    targets.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
+    ScrollTrigger.refresh();
+    return () => context.revert();
   }, []);
 
   return (

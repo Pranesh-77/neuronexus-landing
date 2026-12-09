@@ -6,7 +6,7 @@ import {
   KnowiCrestLogo,
   SvceBadgeLogo,
 } from "./HeistMotifs";
-import { RedJumpsuitOperativeSVG } from "./HeistCharacters";
+import HeroOperative3D from "./HeroOperative3D";
 import VaultSeamDivider from "./VaultSeamDivider";
 import Tilt3DCard from "./Tilt3DCard";
 import MagneticWrap from "./MagneticWrap";
@@ -137,7 +137,6 @@ export default function HeroSection() {
   const contentRef = useRef(null);
   const headlineRef = useRef(null);
   const editionRef = useRef(null);
-  const operativeRef = useRef(null);
 
   useEffect(() => {
     const reduced = window.matchMedia(
@@ -178,53 +177,11 @@ export default function HeroSection() {
           },
         });
 
-    let quickX;
-    let quickY;
-    let quickRotation;
-    if (!reduced && window.matchMedia("(pointer: fine)").matches) {
-      quickX = gsap.quickTo(operativeRef.current, "x", {
-        duration: 0.8,
-        ease: "power3.out",
-      });
-      quickY = gsap.quickTo(operativeRef.current, "y", {
-        duration: 0.8,
-        ease: "power3.out",
-      });
-      quickRotation = gsap.quickTo(operativeRef.current, "rotationY", {
-        duration: 0.8,
-        ease: "power3.out",
-      });
-    }
-
-    const onPointerMove = (event) => {
-      if (!quickX || !sectionRef.current) return;
-      const bounds = sectionRef.current.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      quickX(x * 30);
-      quickY(y * 20);
-      quickRotation(x * 8);
-    };
-    const onPointerLeave = () => {
-      if (!quickX) return;
-      quickX(0);
-      quickY(0);
-      quickRotation(0);
-    };
-
-    const section = sectionRef.current;
-    const operative = operativeRef.current;
-    section?.addEventListener("pointermove", onPointerMove, { passive: true });
-    section?.addEventListener("pointerleave", onPointerLeave, { passive: true });
-
     return () => {
       window.removeEventListener(HEIST_INTRO_OPEN_EVENT, revealHeadline);
-      section?.removeEventListener("pointermove", onPointerMove);
-      section?.removeEventListener("pointerleave", onPointerLeave);
       exitTween?.scrollTrigger?.kill();
       exitTween?.kill();
       gsap.killTweensOf(headlineParts);
-      if (operative) gsap.killTweensOf(operative);
     };
   }, []);
 
@@ -256,8 +213,8 @@ export default function HeroSection() {
 
       <div ref={contentRef} className="hero-studio-content relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-4 pb-8 pt-10 text-center sm:px-8">
         <div className="hero-operative-anchor" aria-hidden="true">
-          <div className="hero-operative" ref={operativeRef}>
-            <RedJumpsuitOperativeSVG className="h-[min(55vh,460px)] w-auto" />
+          <div className="hero-operative">
+            <HeroOperative3D triggerSelector="#hero" />
           </div>
         </div>
         <div className="relative z-[1] w-full">

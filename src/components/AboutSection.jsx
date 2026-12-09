@@ -4,6 +4,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Clock, MapPin, Trophy, Users } from "lucide-react";
 import { eventData } from "../data/eventData";
 import { OrigamiBirdSVG } from "./HeistCharacters";
+import ProfessorModel3D from "./ProfessorModel3D";
+import { animateRevealStagger, HEIST_MOTION } from "../utils/heistMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,6 +53,26 @@ export default function AboutSection() {
     }
 
     const context = gsap.context(() => {
+      const headerItems = section.querySelectorAll("header > *");
+      animateRevealStagger({
+        targets: headerItems,
+        trigger: section,
+        y: HEIST_MOTION.yHeader,
+        duration: HEIST_MOTION.headerDuration,
+        stagger: HEIST_MOTION.headerStagger,
+        start: "top 82%",
+      });
+
+      const briefNotes = section.querySelectorAll(".about-brief-note");
+      animateRevealStagger({
+        targets: briefNotes,
+        trigger: briefNotes[0] || section,
+        y: HEIST_MOTION.yCard,
+        duration: HEIST_MOTION.cardDuration,
+        stagger: HEIST_MOTION.stagger,
+        start: HEIST_MOTION.scrollStart,
+      });
+
       gsap.fromTo(
         words,
         { opacity: 0 },
@@ -190,36 +212,40 @@ export default function AboutSection() {
                 <div className="about-blueprint-art" aria-hidden="true">
                   <div className="blueprint-crosshair blueprint-crosshair-one" />
                   <div className="blueprint-crosshair blueprint-crosshair-two" />
-                  <svg
-                    viewBox="0 0 360 260"
-                    className="about-professor-glasses"
-                    fill="none"
-                  >
-                    <path
-                      d="M56 104h33l12 12h80l12-12h111"
-                      stroke="#D4D4D8"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M66 110c0-25 16-39 40-39s39 14 39 39-12 42-39 42-40-17-40-42Zm148 0c0-25 16-39 40-39s39 14 39 39-12 42-39 42-40-17-40-42Z"
-                      stroke="#D4D4D8"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M89 111c10-8 22-8 34 0m113 0c10-8 22-8 34 0"
-                      stroke="#E50914"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M115 183c29 13 83 13 112 0"
-                      stroke="#F59E0B"
-                      strokeOpacity=".7"
-                      strokeWidth="1.5"
-                    />
-                    <circle cx="180" cy="112" r="95" stroke="#D4D4D8" strokeOpacity=".17" />
-                  </svg>
-                  <div className="about-origami-float">
-                    <OrigamiBirdSVG className="h-16 w-16 sm:h-20 sm:w-20" />
+                  <ProfessorModel3D
+                    fallback={
+                      <svg
+                        viewBox="0 0 360 260"
+                        className="about-professor-glasses"
+                        fill="none"
+                      >
+                        <path
+                          d="M56 104h33l12 12h80l12-12h111"
+                          stroke="#D4D4D8"
+                          strokeWidth="2"
+                        />
+                        <path
+                          d="M66 110c0-25 16-39 40-39s39 14 39 39-12 42-39 42-40-17-40-42Zm148 0c0-25 16-39 40-39s39 14 39 39-12 42-39 42-40-17-40-42Z"
+                          stroke="#D4D4D8"
+                          strokeWidth="2"
+                        />
+                        <path
+                          d="M89 111c10-8 22-8 34 0m113 0c10-8 22-8 34 0"
+                          stroke="#E50914"
+                          strokeWidth="2"
+                        />
+                        <path
+                          d="M115 183c29 13 83 13 112 0"
+                          stroke="#F59E0B"
+                          strokeOpacity=".7"
+                          strokeWidth="1.5"
+                        />
+                        <circle cx="180" cy="112" r="95" stroke="#D4D4D8" strokeOpacity=".17" />
+                      </svg>
+                    }
+                  />
+                  <div className="about-origami-float z-[2]">
+                    <OrigamiBirdSVG className="h-14 w-14 sm:h-16 sm:w-16" />
                   </div>
                   <span className="blueprint-coordinate blueprint-coordinate-top">
                     01 / CSE

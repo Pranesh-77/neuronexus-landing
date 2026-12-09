@@ -1,49 +1,79 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  ArrowUpRight,
-  Brain,
-  ChevronRight,
-  Cpu,
-  FileCode2,
-  HeartPulse,
-  Landmark,
-  Shield,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, ChevronRight, FileCode2, Shield, X } from "lucide-react";
 import { eventData } from "../data/eventData";
-import { DomainCharacterArtwork } from "./HeistCharacters";
-import { SectionHeader } from "./HeistMotifs";
+import {
+  OrigamiBirdSVG,
+  ProfessorGlassesSVG,
+  RedJumpsuitOperativeSVG,
+} from "./HeistCharacters";
 import MagneticWrap from "./MagneticWrap";
+import { MiniMoneyHeistNote } from "./MoneyHeistNoteSVG";
+import SectorTickerStrip from "./SectorTickerStrip";
+import VaultCoreScrollCanvas from "./VaultCoreScrollCanvas";
+import { animateRevealStagger, HEIST_MOTION } from "../utils/heistMotion";
 import { playTacticalClick } from "../utils/soundEngine";
 import { triggerBurstFromEvent } from "../utils/heistEvents";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const DOMAIN_ICONS = {
-  brain: Brain,
-  shield: Shield,
-  landmark: Landmark,
-  heartPulse: HeartPulse,
-  cpu: Cpu,
-  sparkles: Sparkles,
-};
-
 function getTargetNumber(codename, index) {
   return codename.match(/\d+/)?.[0] || String(index + 1).padStart(2, "0");
 }
 
-function getCrewCodename(codename) {
+function getTrackCodename(codename) {
   return codename.split("//")[1]?.trim() || codename;
+}
+
+function DossierArtwork({ index }) {
+  if (index === 5) {
+    return (
+      <>
+        <ProfessorGlassesSVG className="domain-preview-glasses" />
+        <OrigamiBirdSVG className="domain-preview-crane" />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <RedJumpsuitOperativeSVG
+        hooded
+        className="domain-preview-operative"
+      />
+      {index === 2 && (
+        <MiniMoneyHeistNote
+          variant="mint"
+          className="domain-preview-banknote"
+        />
+      )}
+    </>
+  );
+}
+
+function createPreviewMotion(preview) {
+  return {
+    x: gsap.quickTo(preview, "x", { duration: 0.32, ease: "power3.out" }),
+    y: gsap.quickTo(preview, "y", { duration: 0.32, ease: "power3.out" }),
+    rotateX: gsap.quickTo(preview, "rotationX", {
+      duration: 0.38,
+      ease: "power3.out",
+    }),
+    rotateY: gsap.quickTo(preview, "rotationY", {
+      duration: 0.38,
+      ease: "power3.out",
+    }),
+  };
 }
 
 export default function DomainsSection() {
   const { domains, eventMeta } = eventData;
   const [activeBlueprint, setActiveBlueprint] = useState(null);
   const [activePreview, setActivePreview] = useState(null);
+  const [finePointerEnabled, setFinePointerEnabled] = useState(false);
   const sectionRef = useRef(null);
+  const headerRef = useRef(null);
   const listRef = useRef(null);
   const previewRef = useRef(null);
   const previewMotionRef = useRef(null);
@@ -53,60 +83,73 @@ export default function DomainsSection() {
   const regRel = eventMeta.openRegistrationInNewTab ? "noreferrer" : undefined;
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return undefined;
+    const pointerQuery = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (min-width: 900px)"
+    );
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    finePointerRef.current =
-      !reduced &&
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const syncMedia = () => {
+      const enabled = pointerQuery.matches && !motionQuery.matches;
+      finePointerRef.current = enabled;
+      setFinePointerEnabled(enabled);
+    };
+    syncMedia();
+    pointerQuery.addEventListener("change", syncMedia);
+    motionQuery.addEventListener("change", syncMedia);
 
     const context = gsap.context(() => {
-      if (!reduced) {
-        const rows = gsap.utils.toArray(".domain-target-row");
-        gsap.fromTo(
-          rows,
-          { y: 24, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.72,
-            stagger: 0.075,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: listRef.current,
-              start: "top 82%",
-              once: true,
-            },
-          }
-        );
+      if (headerRef.current) {
+        animateRevealStagger({
+          targets: headerRef.current.children,
+          trigger: headerRef.current,
+          y: HEIST_MOTION.yHeader,
+          duration: HEIST_MOTION.headerDuration,
+          stagger: HEIST_MOTION.headerStagger,
+          start: HEIST_MOTION.scrollStart,
+        });
       }
 
-      if (!reduced && finePointerRef.current) {
-        const preview = previewRef.current;
-        gsap.set(preview, { transformPerspective: 900, transformOrigin: "center" });
-        previewMotionRef.current = {
-          x: gsap.quickTo(preview, "x", { duration: 0.24, ease: "power3.out" }),
-          y: gsap.quickTo(preview, "y", { duration: 0.24, ease: "power3.out" }),
-          rotateX: gsap.quickTo(preview, "rotationX", {
-            duration: 0.35,
-            ease: "power3.out",
-          }),
-          rotateY: gsap.quickTo(preview, "rotationY", {
-            duration: 0.35,
-            ease: "power3.out",
-          }),
-        };
+      if (listRef.current) {
+        const rows = listRef.current.querySelectorAll(".domain-target-row");
+        animateRevealStagger({
+          targets: rows,
+          trigger: listRef.current,
+          y: HEIST_MOTION.yCard,
+          duration: HEIST_MOTION.cardDuration,
+          stagger: HEIST_MOTION.stagger,
+          start: "top 82%",
+        });
       }
-    }, section);
+    }, sectionRef);
 
     return () => {
-      previewMotionRef.current = null;
+      pointerQuery.removeEventListener("change", syncMedia);
+      motionQuery.removeEventListener("change", syncMedia);
       context.revert();
     };
   }, []);
+
+  useEffect(() => {
+    const preview = previewRef.current;
+    if (!finePointerRef.current || !preview) {
+      previewMotionRef.current = null;
+      return undefined;
+    }
+
+    const context = gsap.context(() => {
+      gsap.set(preview, {
+        transformPerspective: 900,
+        transformOrigin: "center",
+      });
+      previewMotionRef.current = createPreviewMotion(preview);
+    }, sectionRef);
+
+    return () => {
+      previewMotionRef.current = null;
+      gsap.killTweensOf(preview);
+      context.revert();
+    };
+  }, [finePointerEnabled]);
 
   useEffect(() => {
     if (!activeBlueprint) return undefined;
@@ -120,32 +163,8 @@ export default function DomainsSection() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeBlueprint]);
 
-  const movePreview = (event) => {
-    const motion = previewMotionRef.current;
-    if (!motion) return;
-
-    const cardWidth = 340;
-    const cardHeight = 370;
-    const x = Math.max(
-      12,
-      Math.min(event.clientX + 24, window.innerWidth - cardWidth - 12)
-    );
-    const y = Math.max(
-      12,
-      Math.min(event.clientY + 20, window.innerHeight - cardHeight - 12)
-    );
-    const normalizedX = (event.clientX / window.innerWidth - 0.5) * 2;
-    const normalizedY = (event.clientY / window.innerHeight - 0.5) * 2;
-
-    motion.x(x);
-    motion.y(y);
-    motion.rotateX(normalizedY * -5);
-    motion.rotateY(normalizedX * 7);
-  };
-
   const openBlueprint = (item) => {
     playTacticalClick();
-    setActivePreview(null);
     setActiveBlueprint(item);
   };
 
@@ -154,172 +173,219 @@ export default function DomainsSection() {
     setActiveBlueprint(null);
   };
 
+  const resetPreview = () => {
+    setActivePreview(null);
+    const motion = previewMotionRef.current;
+    if (!motion) return;
+    motion.x(0);
+    motion.y(0);
+    motion.rotateX(0);
+    motion.rotateY(0);
+  };
+
+  const movePreview = (event, immediate = false) => {
+    const motion = previewMotionRef.current;
+    if (!motion || !finePointerRef.current) return;
+    const normalizedX = (event.clientX / window.innerWidth - 0.5) * 2;
+    const normalizedY = (event.clientY / window.innerHeight - 0.5) * 2;
+    const card = previewRef.current;
+    const cardWidth = (card?.offsetWidth || 290) + 24;
+    const cardHeight = (card?.offsetHeight || 360) + 52;
+    const x = Math.max(
+      12,
+      Math.min(event.clientX + 20, window.innerWidth - cardWidth - 12)
+    );
+    const y = Math.max(
+      12,
+      Math.min(event.clientY + 18, window.innerHeight - cardHeight - 12)
+    );
+    const rotationX = normalizedY * -5;
+    const rotationY = normalizedX * 7;
+
+    if (immediate) {
+      gsap.killTweensOf(card);
+      gsap.set(card, { x, y, rotationX, rotationY });
+      previewMotionRef.current = createPreviewMotion(card);
+      return;
+    }
+    motion.x(x);
+    motion.y(y);
+    motion.rotateX(rotationX);
+    motion.rotateY(rotationY);
+  };
+
   return (
     <section
       ref={sectionRef}
       id="domains"
-      className="relative border-b border-white/10 bg-[#09090D]/75 heist-blueprint-grid"
-      onPointerLeave={() => setActivePreview(null)}
+      className="domains-vault-section"
+      onPointerLeave={resetPreview}
+      onPointerMove={movePreview}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
-          setActivePreview(null);
+          resetPreview();
         }
       }}
     >
-      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28">
-        <SectionHeader
-          eyebrow={domains.eyebrow}
-          heading={domains.heading}
-          subheading={domains.subheading}
-          decodeEyebrow
-        />
+      <VaultCoreScrollCanvas />
+      <SectorTickerStrip />
 
-        <div ref={listRef} className="domain-target-index mt-12 border-t border-white/20">
-          {domains.items.map((item, index) => {
-            const Icon = DOMAIN_ICONS[item.icon] || Brain;
-            const targetNumber = getTargetNumber(item.codename, index);
-            const isActive = activePreview?.id === item.id;
-            const isDimmed = activePreview && !isActive;
+      <div className="domains-vault-shell">
+        <header ref={headerRef} className="domains-vault-header">
+          <div className="domains-vault-overline">
+            <span>— {domains.eyebrow}</span>
+          </div>
+          <h2>{domains.heading}</h2>
+          <p>{domains.subheading}</p>
+        </header>
 
-            return (
-              <button
-                type="button"
-                key={item.id}
-                className={`domain-target-row group w-full text-left ${
-                  isActive ? "is-active" : ""
-                } ${isDimmed ? "is-dimmed" : ""}`}
-                aria-expanded={activeBlueprint?.id === item.id}
-                onPointerEnter={(event) => {
-                  if (!finePointerRef.current) return;
-                  setActivePreview(item);
-                  movePreview(event);
-                }}
-                onPointerMove={movePreview}
-                onFocus={() => {
-                  if (finePointerRef.current) setActivePreview(item);
-                }}
-                onClick={() => openBlueprint(item)}
-              >
-                <span className="domain-row-index">
-                  <span>TARGET_{targetNumber}</span>
-                  <span className="domain-row-codename">
-                    {targetNumber} // {getCrewCodename(item.codename)}
+        <div className="domains-vault-layout">
+          <div ref={listRef} className="domain-target-index">
+            {domains.items.map((item, index) => {
+              const targetNumber = getTargetNumber(item.codename, index);
+              const isActive = activePreview?.id === item.id;
+              const isDimmed = activePreview && !isActive;
+
+              return (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={`domain-target-row${isActive ? " is-active" : ""}${
+                    isDimmed ? " is-dimmed" : ""
+                  }`}
+                  aria-expanded={activeBlueprint?.id === item.id}
+                  onPointerEnter={(event) => {
+                    if (finePointerRef.current) {
+                      setActivePreview(item);
+                      movePreview(event, true);
+                    }
+                  }}
+                  onClick={() => openBlueprint(item)}
+                >
+                  <span className="domain-row-index">
+                    <span className="domain-row-target">
+                      TARGET_{targetNumber}
+                    </span>
+                    <span className="domain-row-codename">
+                      {targetNumber} // {getTrackCodename(item.codename)}
+                    </span>
                   </span>
-                </span>
 
-                <span className="domain-row-main">
-                  <span className="domain-row-title">{item.title}</span>
-                  <span className="domain-row-summary">{item.summary}</span>
-                </span>
+                  <span className="domain-row-main">
+                    <span className="domain-row-title">{item.title}</span>
+                    <span className="domain-row-summary">{item.summary}</span>
+                  </span>
 
-                <span className="domain-row-meta">
-                  <span className="domain-row-tags">
-                    {item.techTags.slice(0, 3).map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
+                  <span className="domain-row-meta">
+                    <span className="domain-row-tags">
+                      {item.techTags.slice(0, 3).map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </span>
+                    <span className="domain-row-action">
+                      <Shield aria-hidden="true" />
+                      <span>{item.tier}</span>
+                      <ChevronRight aria-hidden="true" />
+                    </span>
                   </span>
-                  <span className="domain-row-action">
-                    <Icon aria-hidden="true" />
-                    <span>{item.tier}</span>
-                    <ChevronRight aria-hidden="true" />
-                  </span>
-                </span>
-                <span className="domain-row-laser" aria-hidden="true" />
-              </button>
-            );
-          })}
+                  <span className="domain-row-laser" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+
         </div>
       </div>
 
-      <div
+      <aside
         ref={previewRef}
-        className={`domain-preview ${activePreview ? "is-visible" : ""}`}
+        className={`domain-preview-card${
+          activePreview && finePointerEnabled && !activeBlueprint
+            ? " is-visible"
+            : ""
+        }`}
         aria-hidden="true"
       >
         {activePreview && (
-          <div className="domain-preview-tilt" data-domain={activePreview.id}>
-            <div className="domain-preview-head">
-              <span>{activePreview.codename}</span>
+          <>
+            <div className="domain-preview-card-head">
+              <span>
+                TARGET {getTargetNumber(activePreview.codename, 0)}{" "}
+                <b>// {getTrackCodename(activePreview.codename)}</b>
+              </span>
               <span>{activePreview.tier}</span>
             </div>
-            <div className="domain-preview-art">
+            <div className="domain-preview-emblem">
               <span className="domain-preview-index">
                 {getTargetNumber(activePreview.codename, 0)}
               </span>
-              <DomainCharacterArtwork domainId={activePreview.id} />
+              <DossierArtwork
+                index={domains.items.findIndex(
+                  (item) => item.id === activePreview.id
+                )}
+              />
               <span className="domain-preview-crosshair" />
             </div>
-            <div className="domain-preview-foot">
+            <div className="domain-preview-card-foot">
               <span>{activePreview.title}</span>
               <span>VISUAL DOSSIER</span>
             </div>
-          </div>
+          </>
         )}
-      </div>
+      </aside>
 
       {activeBlueprint && (
         <div
-          className="domain-modal-backdrop fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 sm:p-8"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="blueprint-modal-title"
+          className="domain-modal-backdrop"
+          role="presentation"
           onClick={closeBlueprint}
         >
           <div
-            className="ios-glass-modal domain-modal-panel relative w-full max-w-2xl rounded-2xl p-6 sm:rounded-3xl sm:p-8"
+            className="ios-glass-modal domain-modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="blueprint-modal-title"
             onClick={(event) => event.stopPropagation()}
           >
             <button
               type="button"
               onClick={closeBlueprint}
               aria-label="Close blueprint modal"
-              className="absolute right-4 top-4 rounded-full border border-white/15 bg-white/[0.07] p-2 text-[#D4D4D8] transition-colors hover:border-[#FF1E27]/60 hover:text-white"
+              className="domain-modal-close"
             >
-              <X className="h-4 w-4" />
+              <X aria-hidden="true" />
             </button>
 
-            <div className="mb-4 flex flex-wrap items-center gap-2 pr-10">
-              <span className="domain-modal-codename">
-                {activeBlueprint.codename}
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D4D4D8]/80 sm:text-xs">
-                {activeBlueprint.tier}
-              </span>
+            <div className="domain-modal-overline">
+              <span>{activeBlueprint.codename}</span>
+              <span>{activeBlueprint.tier}</span>
+            </div>
+            <h3 id="blueprint-modal-title">{activeBlueprint.title}</h3>
+            <p className="domain-modal-summary">{activeBlueprint.summary}</p>
+
+            <section className="domain-modal-brief">
+              <h4>Challenge Angles</h4>
+              <p>{activeBlueprint.challengeBrief}</p>
+            </section>
+
+            <section className="domain-modal-deliverables">
+              <h4>
+                <FileCode2 aria-hidden="true" />
+                Expected Deliverables
+              </h4>
+              <p>{activeBlueprint.deliverables}</p>
+            </section>
+
+            <div className="domain-modal-tags" aria-label="Suggested technologies">
+              {activeBlueprint.techTags.map((tag) => (
+                <span key={tag} className="domain-modal-tech-tag">
+                  {tag}
+                </span>
+              ))}
             </div>
 
-            <h3
-              id="blueprint-modal-title"
-              className="mb-3 font-display text-3xl uppercase tracking-wide text-[#F8FAFC] sm:text-4xl"
-            >
-              {activeBlueprint.title}
-            </h3>
-            <p className="mb-4 max-w-xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-              {activeBlueprint.summary}
-            </p>
-            <p className="mb-6 text-sm leading-relaxed text-[#D4D4D8] sm:text-base">
-              {activeBlueprint.challengeBrief}
-            </p>
-
-            <div className="mb-6 border-y border-white/10 py-4">
-              <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FF1E27] sm:text-xs">
-                <FileCode2 className="h-4 w-4" />
-                <span>{activeBlueprint.deliverables}</span>
-              </div>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {activeBlueprint.techTags.map((tag) => (
-                  <span key={tag} className="domain-modal-tech-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={closeBlueprint}
-                className="rounded-full border border-white/15 bg-white/[0.06] px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-[#D4D4D8] transition-colors hover:text-white"
-              >
+            <div className="domain-modal-actions">
+              <button type="button" onClick={closeBlueprint}>
                 Close Dossier
               </button>
               <MagneticWrap strength={0.2}>
@@ -331,9 +397,8 @@ export default function DomainsSection() {
                     playTacticalClick();
                     triggerBurstFromEvent(event, 18, true);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full ios-glass-cta px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white"
                 >
-                  Register Now <ArrowUpRight className="h-4 w-4" />
+                  Register Now <ArrowUpRight aria-hidden="true" />
                 </a>
               </MagneticWrap>
             </div>

@@ -1,8 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MapPin, Clock, Radio, CheckCircle2, CircleDot, Cog, ShieldAlert, Coins } from "lucide-react";
 import { eventData } from "../data/eventData";
 import { OrigamiBirdSVG } from "./HeistCharacters";
 import { triggerBurstFromEvent } from "../utils/heistEvents";
+import { prefersReducedMotion } from "../utils/heistMotion";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function getPhaseStatus(phase, nowMs) {
   const startMs = new Date(phase.startIso).getTime();
@@ -16,37 +21,46 @@ export default function TimelineSection() {
   const { timeline } = eventData;
   const [simulateMidHeist, setSimulateMidHeist] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const [scrollRailPct, setScrollRailPct] = useState(8);
   const railRef = useRef(null);
+  const trackerRef = useRef(null);
 
   useEffect(() => {
     const interval = setInterval(() => setNowMs(Date.now()), 30000);
     return () => clearInterval(interval);
   }, []);
 
-  // Track section scroll progress to glide the origami bird along the progression rail
+  // Zero-setState ScrollTrigger rail progress update via direct DOM ref
   useEffect(() => {
-    const onScroll = () => {
-      const el = railRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const progress = (vh * 0.55 - rect.top) / Math.max(1, rect.height);
-      const clamped = Math.max(4, Math.min(94, progress * 100));
-      setScrollRailPct(clamped);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const rail = railRef.current;
+    const tracker = trackerRef.current;
+    if (!rail || !tracker) return undefined;
+
+    if (simulateMidHeist || prefersReducedMotion()) {
+      tracker.style.top = simulateMidHeist ? "42%" : "8%";
+      return undefined;
+    }
+
+    const context = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: rail,
+        start: "top 65%",
+        end: "bottom 45%",
+        onUpdate: (self) => {
+          if (!trackerRef.current) return;
+          const pct = (4 + self.progress * 90).toFixed(2);
+          trackerRef.current.style.top = `${pct}%`;
+        },
+      });
+    }, rail);
+
+    return () => context.revert();
+  }, [simulateMidHeist]);
 
   const phaseThreeStart = timeline.phases[2]?.startIso;
   const effectiveNowMs =
     simulateMidHeist && phaseThreeStart
       ? new Date(phaseThreeStart).getTime() + 15 * 60 * 1000
       : nowMs;
-
-  const trackerTopPct = simulateMidHeist ? 42 : scrollRailPct;
 
   return (
     <section
@@ -92,9 +106,10 @@ export default function TimelineSection() {
 
           {/* Sliding Mini Red Origami Tracker Icon along the Progression Rail */}
           <div
+            ref={trackerRef}
             aria-hidden="true"
-            style={{ top: `${trackerTopPct}%` }}
-            className="pointer-events-none absolute -left-[7px] sm:left-[1px] z-20 -translate-y-1/2 transition-all duration-300 ease-out"
+            style={{ top: simulateMidHeist ? "42%" : "8%" }}
+            className="pointer-events-none absolute -left-[7px] sm:left-[1px] z-20 -translate-y-1/2 transition-[top] duration-150 ease-out"
           >
             <div className="p-1 rounded-full bg-[#070709] border border-[#FF1E27] shadow-[0_0_16px_rgba(255,30,39,0.75)]">
               <OrigamiBirdSVG className="w-4 h-4" />
