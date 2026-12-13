@@ -1,0 +1,255 @@
+.vault-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #050505;
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Full-screen WebP/JPG sequence canvas */
+.vault-preloader__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}
+
+/* Split-screen exit steel panels */
+.vault-preloader__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #0b0c10 0%, #050505 100%);
+  z-index: 25;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vault-preloader__panel--left {
+  left: 0;
+  border-right: 1px solid rgba(255, 30, 39, 0.45);
+}
+
+.vault-preloader__panel--right {
+  right: 0;
+  border-left: 1px solid rgba(255, 30, 39, 0.45);
+}
+
+/* Top-right SKIP >> button */
+.vault-preloader__skip {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: 30;
+  background: rgba(5, 5, 5, 0.75);
+  border: 1px solid rgba(255, 30, 39, 0.45);
+  color: rgba(248, 250, 252, 0.85);
+  font-family: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vault-preloader__skip:hover {
+  color: #ffffff;
+  border-color: #ff1e27;
+  box-shadow: 0 0 14px rgba(255, 30, 39, 0.6);
+}
+
+/* Crimson Light Flare on Exit */
+.vault-preloader__flare {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 30, 39, 0.95) 0%, rgba(255, 30, 39, 0) 70%);
+  border: 2px solid rgba(255, 30, 39, 0.95);
+  z-index: 28;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Phase 2: 3D Zoom-Out Reveal Container inside Open Vault */
+.vault-preloader__reveal {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem 1.5rem;
+  margin-bottom: 4.5rem;
+  max-width: 720px;
+  width: 90%;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 5, 5, 0.72) 0%,
+    rgba(5, 5, 5, 0.4) 60%,
+    transparent 85%
+  );
+  border-radius: 24px;
+}
+
+/* Event Logo inside Open Vault */
+.vault-preloader__logo-wrap {
+  width: clamp(200px, 32vw, 290px);
+  margin: 0.25rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vault-preloader__logo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: hue-rotate(30deg) saturate(1.9) contrast(1.15) drop-shadow(0 0 18px rgba(255, 30, 39, 0.75));
+}
+
+/* Bold High-Contrast Headings */
+.vault-preloader__credits {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.vault-preloader__dept {
+  font-size: clamp(0.68rem, 1.4vw, 0.88rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.9);
+}
+
+.vault-preloader__presents {
+  font-size: clamp(0.82rem, 1.6vw, 1.05rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #ff1e27;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 0 0 16px rgba(255, 30, 39, 0.95), 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+.vault-preloader__title {
+  margin: 0.2rem 0 0;
+  font-family: Impact, "Arial Black", "Segoe UI", sans-serif;
+  font-size: clamp(1.9rem, 4.8vw, 3.3rem);
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 45%, #94a3b8 75%, #f8fafc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.95));
+}
+
+.vault-preloader__rupee {
+  color: #ff1e27;
+  -webkit-text-fill-color: #ff1e27;
+  text-shadow: 0 0 20px rgba(255, 30, 39, 0.95), 0 0 38px rgba(255, 30, 39, 0.75);
+}
+
+/* Bottom Telemetry & Controls */
+.vault-preloader__telemetry {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  width: min(440px, 88vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.vault-preloader__status {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: #f8fafc;
+  background: rgba(5, 5, 5, 0.72);
+  border-left: 2px solid #ff1e27;
+  border-right: 2px solid #ff1e27;
+  padding: 0.25rem 0.75rem;
+}
+
+.vault-preloader__progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 30, 39, 0.4);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.vault-preloader__progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #7f0000 0%, #ff1e27 70%, #ff6b6b 100%);
+  box-shadow: 0 0 14px rgba(255, 30, 39, 0.9);
+}
+
+.vault-preloader__bypass {
+  margin-top: 0.35rem;
+  padding: 0.65rem 1.6rem;
+  background: rgba(255, 30, 39, 0.25);
+  border: 1px solid #ff1e27;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 22px rgba(255, 30, 39, 0.7), inset 0 0 10px rgba(255, 30, 39, 0.35);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vault-preloader__bypass.is-ready {
+  pointer-events: auto;
+  animation: vp-bypass-pulse 1.8s ease-in-out infinite;
+}
+
+.vault-preloader__bypass.is-ready:hover {
+  background: #ff1e27;
+  box-shadow: 0 0 34px rgba(255, 30, 39, 0.95);
+}
+
+@keyframes vp-bypass-pulse {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(255, 30, 39, 0.65), inset 0 0 10px rgba(255, 30, 39, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 30, 39, 0.95), inset 0 0 14px rgba(255, 30, 39, 0.55);
+  }
+}

@@ -21,8 +21,8 @@ export const eventData = {
     operationCode: "OP-NN2-SVCE-2027",
     // ISO 8601 timestamp with IST (+05:30) offset — update to shift countdown & timeline status
     countdownTarget: "2027-02-20T09:00:00+05:30",
-    eventDatesLabel: "February 20 – 21, 2027",
-    registrationDeadlineLabel: "February 12, 2027 · 11:59 PM IST",
+    eventDatesLabel: "[YOUR EVENT DATE]",
+    registrationDeadlineLabel: "[YOUR EVENT DATE]",
     // External Registration Portal URL (built by the registration team).
     // Clicking any "Register Now" / "Register Your Crew" CTA navigates directly here.
     registrationUrl: "https://unstop.com/",
@@ -43,7 +43,7 @@ export const eventData = {
       { label: "FAQs", href: "#faqs" },
       { label: "Contact", href: "#contact" },
     ],
-    ctaLabel: "Register Now",
+    ctaLabel: "REGISTER CREW (PHASE 1 — FREE)",
   },
 
   hero: {
@@ -58,9 +58,9 @@ export const eventData = {
     editionBadge: "2.0",
     tagline: "Assemble Your Crew. Crack the Vault. Engineer the Future.",
     subCopy:
-      "24 hours inside the Royal Mint of Code. Draft your finest AI architects, systems hackers, and product builders to infiltrate real-world problem blueprints.",
+      "8-hour SVCE-exclusive intra-college hackathon. Draft your crew of 4 SVCE builders to infiltrate real-world problem blueprints inside the Vault.",
     primaryCta: {
-      label: "Register Now",
+      label: "REGISTER CREW (4 MEMBERS • FREE)",
     },
     secondaryCta: {
       label: "Explore Domains",
@@ -73,7 +73,7 @@ export const eventData = {
   about: {
     eyebrow: "DOSSIER 01 // MISSION BRIEFING",
     heading: "The Blueprint Behind NEURONEXUS 2.0",
-    lead: "Organized by KNOW-I, the official student technical society of the Department of Computer Science and Engineering at SVCE, NEURONEXUS 2.0 is a 24-hour flagship hackathon built for fearless problem solvers.",
+    lead: "Organized by Know-I Club, Department of Computer Science and Engineering at Sri Venkateswara College of Engineering (SVCE), NEUR₹ONEXUS 2.0 is an 8-hour annual intra-college hackathon exclusively for SVCE undergraduate students.",
     cards: [
       {
         code: "UNIT // 01",
@@ -83,31 +83,31 @@ export const eventData = {
       {
         code: "UNIT // 02",
         title: "Heist Format",
-        body: "Shortlisted crews enter the SVCE CSE Vault for a relentless 24-hour sprint. Teams pick one target blueprint, ship a working prototype through 3 mentor checkpoints, and pitch live before industry jurors.",
+        body: "Phase 1 registration is completely free for SVCE teams of 4. Organizers shortlist selected teams for Phase 2 registration fee payment and the final 8-hour on-campus sprint at [VENUE / LAB NAME], where crews ship a working prototype and pitch live.",
       },
     ],
     highlights: [
       {
         label: "Duration",
-        value: "24 Hours",
-        detail: "Non-Stop Build Sprint",
+        value: "8 Hours",
+        detail: "Intra-College Sprint",
         icon: "clock",
       },
       {
         label: "Team Size",
-        value: "2 – 4",
-        detail: "Crew Members / Squad",
+        value: "4 Members",
+        detail: "Fixed Crew Size",
         icon: "users",
       },
       {
-        label: "Mode",
-        value: "On-Campus",
-        detail: "SVCE CSE Block, Pennalur",
+        label: "Eligibility",
+        value: "SVCE Only",
+        detail: "[VENUE / LAB NAME]",
         icon: "mapPin",
       },
       {
         label: "Prize Pool",
-        value: "₹1,00,000+",
+        value: "[PRIZE POOL]",
         detail: "Vault Cash & Track Bounties",
         icon: "trophy",
       },
@@ -212,21 +212,21 @@ export const eventData = {
         tag: "ELIGIBILITY",
         title: "Verified Academic Credentials",
         description:
-          "Open to all undergraduate and postgraduate students across recognized engineering and technology institutions. Valid college ID cards are mandatory during on-campus check-in.",
+          "Exclusively for SVCE undergraduate students across all departments at Sri Venkateswara College of Engineering, Sriperumbudur. Valid SVCE student ID cards are mandatory during check-in. Inter-college participants are not permitted.",
       },
       {
         number: "02",
         tag: "CREW SIZE",
-        title: "2 to 4 Operatives Per Crew",
+        title: "4 Operatives Per Crew (Fixed)",
         description:
-          "Each squad must consist of 2 to 4 members. Inter-department and inter-college crews are welcome. No participant may belong to more than one crew.",
+          "Each squad must consist of exactly 4 SVCE members. Cross-department SVCE teams are welcome. No participant may belong to more than one crew.",
       },
       {
         number: "03",
         tag: "ORIGINALITY",
         title: "Zero Pre-Built Vaults",
         description:
-          "All core application code, trained weights, and UI prototypes must be built during the 24-hour sprint. Public open-source libraries, APIs, and boilerplate CLIs are allowed with clear attribution.",
+          "All core application code, trained weights, and UI prototypes must be built during the 8-hour sprint. Public open-source libraries, APIs, and boilerplate CLIs are allowed with clear attribution.",
       },
       {
         number: "04",
@@ -254,7 +254,7 @@ export const eventData = {
 
   timeline: {
     eyebrow: "DOSSIER 04 // OPERATION SCHEDULE",
-    heading: "24-Hour Heist Execution Timeline",
+    heading: "8-Hour Heist Execution Timeline",
     subheading:
       "Phase indicators update automatically against the live clock. Switch to simulation mode anytime to preview active mid-heist checkpoints.",
     phases: [
@@ -262,25 +262,25 @@ export const eventData = {
         id: "phase-1",
         phase: "PHASE 01",
         title: "Briefing & Crew Check-In",
-        dateLabel: "Day 1 · Feb 20, 2027",
-        displayTime: "08:00 AM – 09:30 AM",
+        dateLabel: "[YOUR EVENT DATE]",
+        displayTime: "08:00 AM – 09:00 AM",
         startIso: "2027-02-20T08:00:00+05:30",
-        endIso: "2027-02-20T09:30:00+05:30",
-        location: "SVCE Main Auditorium",
+        endIso: "2027-02-20T09:00:00+05:30",
+        location: "[VENUE / LAB NAME]",
         description:
-          "Crew verification, ID kit distribution, opening ceremony by KNOW-I & Dept. of CSE leadership, and problem blueprint lock-in.",
+          "SVCE student ID verification, crew check-in, opening briefing by Know-I Club & Dept. of CSE, and problem blueprint lock-in.",
       },
       {
         id: "phase-2",
         phase: "PHASE 02",
-        title: "Vault Doors Open — Sprint Begins",
-        dateLabel: "Day 1 · Feb 20, 2027",
-        displayTime: "09:30 AM – 02:00 PM",
-        startIso: "2027-02-20T09:30:00+05:30",
-        endIso: "2027-02-20T14:00:00+05:30",
-        location: "CSE Innovation Labs",
+        title: "Vault Doors Open — 8-Hour Sprint Begins",
+        dateLabel: "[YOUR EVENT DATE]",
+        displayTime: "09:00 AM – 01:00 PM",
+        startIso: "2027-02-20T09:00:00+05:30",
+        endIso: "2027-02-20T13:00:00+05:30",
+        location: "[VENUE / LAB NAME]",
         description:
-          "24-hour clock starts. Teams initialize fresh GitHub repos, finalize system architecture, and begin core prototyping.",
+          "8-hour clock starts. Teams initialize fresh GitHub repos, finalize system architecture, and begin core prototyping.",
       },
       {
         id: "phase-3",
@@ -493,28 +493,28 @@ export const eventData = {
         category: "Eligibility",
         question: "Who is eligible to participate in NEURONEXUS 2.0?",
         answer:
-          "All undergraduate and postgraduate students from recognized colleges and universities across India are eligible. Inter-college and cross-branch teams are encouraged to apply.",
+          "NEUR₹ONEXUS 2.0 is exclusively for undergraduate students of Sri Venkateswara College of Engineering (SVCE), Sriperumbudur, across all departments. Valid SVCE student ID is mandatory; inter-college participants are not permitted.",
       },
       {
         id: "faq-2",
         category: "Team",
-        question: "What is the allowed team size and can we form a team on-site?",
+        question: "What is the required team size?",
         answer:
-          "Each crew must have 2 to 4 members. While we recommend registering as a complete squad before the deadline, solo applicants looking for teammates can connect via the official KNOW-I crew-matching channel after shortlisting.",
+          "Every crew must have a fixed team size of exactly 4 SVCE members. Cross-department SVCE teams are welcome, and no participant may belong to more than one crew.",
       },
       {
         id: "faq-3",
         category: "Logistics",
-        question: "Is there a registration fee, and are meals provided?",
+        question: "How does the two-phase registration and fee process work?",
         answer:
-          "Initial blueprint registration and idea screening are completely free. Shortlisted teams invited to the SVCE on-campus finale receive complimentary meals, midnight refreshments, high-speed Wi-Fi, and workspace access throughout the 24 hours.",
+          "Phase 1 (Initial Registration) is 100% free—SVCE teams of 4 register online with their team details and initial domain/idea. Organizers evaluate Phase 1 submissions and shortlist selected teams. Only shortlisted teams proceed to Phase 2 registration fee payment and the final 8-hour hackathon at [VENUE / LAB NAME].",
       },
       {
         id: "faq-4",
         category: "Rules",
         question: "Can we start coding or use an existing project before the hackathon?",
         answer:
-          "No. All core implementation must happen during the official 24-hour window. You may research ideas, prepare wireframes, and use open-source frameworks or public APIs, provided everything is clearly disclosed.",
+          "No. All core implementation must happen during the official 8-hour window. You may research ideas, prepare wireframes, and use open-source frameworks or public APIs, provided everything is clearly disclosed.",
       },
       {
         id: "faq-5",
@@ -551,11 +551,11 @@ export const eventData = {
     eyebrow: "DOSSIER 08 // CREW ENLISTMENT",
     heading: "Ready To Breach The Vault?",
     subheading:
-      "Official crew registration is hosted on our dedicated Registration Portal. Assemble your 2–4 member squad, choose your target domain, and lock in your slot before the deadline.",
-    ctaLabel: "Register Now — Enter Portal",
-    minMembers: 2,
+      "Phase 1 registration is completely free for SVCE teams of 4. Submit your crew details and initial domain/idea—shortlisted teams proceed to Phase 2 fee payment and the final 8-hour hackathon.",
+    ctaLabel: "REGISTER TEAM (PHASE 1 — FREE)",
+    minMembers: 4,
     maxMembers: 4,
-    feeLabel: "Free Initial Screening · On-Campus Finale by Shortlist",
+    feeLabel: "Phase 1: Free · Phase 2: Fee for Shortlisted Teams Only",
     slotsLabel: "Limited to Top 60 Crews",
     checklist: [
       "Team of 2–4 operatives from any recognized college",
@@ -615,7 +615,7 @@ export const eventData = {
 
   footer: {
     summary:
-      "NEURONEXUS 2.0 is the flagship 24-hour hackathon hosted by KNOW-I, Department of Computer Science and Engineering at Sri Venkateswara College of Engineering (SVCE), Pennalur.",
+      "NEUR₹ONEXUS 2.0 is the annual 8-hour intra-college hackathon hosted by Know-I Club, Department of Computer Science and Engineering at Sri Venkateswara College of Engineering (SVCE), Sriperumbudur.",
     socials: [
       { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
       { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
