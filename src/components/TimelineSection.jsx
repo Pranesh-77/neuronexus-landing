@@ -22,34 +22,85 @@ export default function TimelineSection() {
   const [simulateMidHeist, setSimulateMidHeist] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const railRef = useRef(null);
+  const spineRef = useRef(null);
   const trackerRef = useRef(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !spineRef.current || !railRef.current) return undefined;
+    const tween = gsap.fromTo(
+      spineRef.current,
+      { scaleY: 0, transformOrigin: "top center" },
+      {
+        scaleY: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: railRef.current,
+          start: "top 75%",
+          end: "bottom 70%",
+          scrub: true,
+        },
+      }
+    );
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => setNowMs(Date.now()), 30000);
     return () => clearInterval(interval);
   }, []);
 
-  // Zero-setState ScrollTrigger rail progress update via direct DOM ref
+  // Zero-setState ScrollTrigger rail progress + 3D armor plate snap
   useEffect(() => {
     const rail = railRef.current;
     const tracker = trackerRef.current;
-    if (!rail || !tracker) return undefined;
+    if (!rail) return undefined;
 
     if (simulateMidHeist || prefersReducedMotion()) {
-      tracker.style.top = simulateMidHeist ? "42%" : "8%";
+      if (tracker) tracker.style.top = simulateMidHeist ? "42%" : "8%";
       return undefined;
     }
 
     const context = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: rail,
-        start: "top 65%",
-        end: "bottom 45%",
-        onUpdate: (self) => {
-          if (!trackerRef.current) return;
-          const pct = (4 + self.progress * 90).toFixed(2);
-          trackerRef.current.style.top = `${pct}%`;
-        },
+      if (tracker) {
+        ScrollTrigger.create({
+          trigger: rail,
+          start: "top 65%",
+          end: "bottom 45%",
+          onUpdate: (self) => {
+            if (!trackerRef.current) return;
+            const pct = (4 + self.progress * 90).toFixed(2);
+            trackerRef.current.style.top = `${pct}%`;
+          },
+        });
+      }
+
+      const plates = rail.querySelectorAll(".js-timeline-plate");
+      plates.forEach((plate) => {
+        const badge = plate.querySelector(".js-timeline-badge");
+        ScrollTrigger.create({
+          trigger: plate,
+          start: "top 62%",
+          end: "bottom 38%",
+          onToggle: ({ isActive }) => {
+            gsap.to(plate, {
+              z: isActive ? 20 : 0,
+              scale: isActive ? 1.02 : 1,
+              borderColor: isActive ? "#E50914" : "#222226",
+              duration: 0.28,
+              ease: "power2.out",
+            });
+            if (badge) {
+              badge.classList.toggle("bg-[#E50914]", isActive);
+              badge.classList.toggle("text-[#FFFFFF]", isActive);
+              badge.classList.toggle("border-[#E50914]", isActive);
+              badge.classList.toggle("bg-[#050505]", !isActive);
+              badge.classList.toggle("text-[#E50914]", !isActive);
+            }
+          },
+        });
       });
     }, rail);
 
@@ -100,6 +151,7 @@ export default function TimelineSection() {
         <div ref={railRef} className="relative pl-6 sm:pl-10">
           {/* Glowing vertical crimson spine */}
           <div
+            ref={spineRef}
             aria-hidden="true"
             className="absolute left-2 sm:left-4 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#FF1E27] via-[#E50914]/60 to-[#E50914]/15 shadow-[0_0_12px_rgba(229,9,20,0.45)]"
           />
@@ -116,7 +168,7 @@ export default function TimelineSection() {
             </div>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-6 perspective-1400">
             {timeline.phases.map((phase) => {
               const status = getPhaseStatus(phase, effectiveNowMs);
               const isCompleted = status === "completed";
@@ -126,16 +178,16 @@ export default function TimelineSection() {
               const isVaultPayout = phase.id === "phase-6";
 
               return (
-                <div key={phase.id} className="js-reveal-card relative">
+                <div key={phase.id} className="js-reveal-card relative" style={{ transformStyle: "preserve-3d" }}>
                   {/* Timeline node marker */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[22px] sm:-left-[30px] top-6 w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                    className={`absolute -left-[22px] sm:-left-[30px] top-6 w-4 h-4 rounded-[2px] border-2 flex items-center justify-center ${
                       isActive
-                        ? "bg-[#FF1E27] border-white shadow-[0_0_16px_#FF1E27] scale-110"
+                        ? "bg-[#E50914] border-[#FFFFFF] scale-110"
                         : isCompleted
                         ? "bg-[#E50914] border-[#E50914]"
-                        : "bg-[#070709] border-[#E50914]/60"
+                        : "bg-[#0B0B0D] border-[#E50914]"
                     }`}
                   />
 
@@ -145,27 +197,24 @@ export default function TimelineSection() {
                         ? (e) => triggerBurstFromEvent(e, 14, true)
                         : undefined
                     }
-                    className={`rounded-xl p-6 transition-all border group relative overflow-hidden ${
+                    className={`js-timeline-plate rounded-[2px] p-6 transition-all border-2 border-l-4 border-l-[#E50914] group relative overflow-hidden bg-[#0B0B0D] ${
                       isActive
-                        ? "bg-[#161115] border-[#FF1E27] shadow-[0_0_32px_rgba(229,9,20,0.22)]"
-                        : isCompleted
-                        ? "bg-[#111116]/75 border-white/10 opacity-85"
-                        : isVaultPayout
-                        ? "heist-card gold-shimmer-sweep border-[#F59E0B]/35"
-                        : "heist-card"
+                        ? "border-[#E50914] shadow-[6px_6px_0px_#E50914]"
+                        : "border-[#222226] hover:border-[#E50914] hover:shadow-[6px_6px_0px_#E50914]"
                     }`}
+                    style={{ transformStyle: "preserve-3d" }}
                   >
                     {/* Phase 05: Crimson laser lockdown bar sweep */}
                     {isCodeFreeze && (
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF1E27] to-transparent opacity-40 group-hover:opacity-100 transition-opacity"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#E50914] opacity-70 group-hover:opacity-100 transition-opacity"
                       />
                     )}
 
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="px-2.5 py-1 rounded bg-[#E50914]/15 border border-[#E50914]/40 font-mono text-xs font-semibold text-[#FF1E27]">
+                        <span className="js-timeline-badge px-2.5 py-1 rounded-[2px] bg-[#050505] border border-[#222226] font-mono text-xs font-bold text-[#E50914] transition-colors duration-200">
                           {phase.phase}
                         </span>
                         <span className="font-mono text-xs text-[#D4D4D8]">

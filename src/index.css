@@ -46,6 +46,47 @@
   }
 }
 
+/* Precision architectural grid + subtle SVG film grain */
+.awwwards-film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.awwwards-precision-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.crimson-corner-ticks {
+  position: relative;
+}
+.crimson-corner-ticks::before,
+.crimson-corner-ticks::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: rgba(229, 9, 20, 0.65);
+  border-style: solid;
+}
+.crimson-corner-ticks::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.crimson-corner-ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
 /* Vault blueprint schematic background */
 .heist-blueprint-grid {
   background-image:
@@ -55,22 +96,87 @@
   background-size: 48px 48px, 48px 48px, 100% 100%;
 }
 
-/* 3D-ready tactical heist card */
+/* 3D-ready solid industrial heist card */
 .heist-card {
-  background: linear-gradient(180deg, rgba(20, 20, 27, 0.9) 0%, rgba(11, 11, 16, 0.96) 100%);
-  border: 1px solid rgba(229, 9, 20, 0.25);
-  box-shadow: 0 12px 38px -15px rgba(0, 0, 0, 0.85);
+  background-color: #0b0b0d;
+  border: 2px solid #222226;
+  border-radius: 2px;
   transform-style: preserve-3d;
   transition:
-    border-color 0.28s ease,
-    box-shadow 0.28s ease;
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
 }
 
 .heist-card:hover {
-  border-color: rgba(255, 30, 39, 0.7);
-  box-shadow:
-    0 0 32px rgba(229, 9, 20, 0.22),
-    0 18px 44px -15px rgba(0, 0, 0, 0.92);
+  border-color: #e50914;
+  box-shadow: 6px 6px 0px #e50914;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.industrial-panel {
+  background-color: #0b0b0d;
+  border: 2px solid #222226;
+  border-radius: 2px;
+  transform-style: preserve-3d;
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+
+.industrial-panel:hover {
+  border-color: #e50914;
+  box-shadow: 6px 6px 0px #e50914;
+}
+
+.industrial-panel-muted:hover {
+  border-color: #3f3f46;
+  box-shadow: 6px 6px 0px #1a1a1e;
+}
+
+.steel-plate-notch {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.btn-brutalist-press {
+  transition:
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease;
+  box-shadow: 4px 4px 0px #050505;
+}
+
+.btn-brutalist-press:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #050505;
+}
+
+.btn-brutalist-press:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #050505;
+}
+
+.btn-brutalist-press-red {
+  transition:
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease;
+  box-shadow: 4px 4px 0px #e50914;
+}
+
+.btn-brutalist-press-red:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #e50914;
+}
+
+.btn-brutalist-press-red:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #e50914;
 }
 
 /* ============================================================================

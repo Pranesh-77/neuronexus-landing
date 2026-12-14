@@ -200,15 +200,15 @@ export default function FooterSection() {
               <span className="footer-card-edition-stencil">{hero.editionBadge}</span>
             </h2>
 
-            {/* Crisp White Pill CTA */}
+            {/* Physical 3D Press-Down CTA */}
             <div className="mt-6 sm:mt-8">
               <MagneticWrap strength={0.2}>
                 <a
                   href="#register"
                   onClick={handleRegisterClick}
-                  className="footer-register-pill"
+                  className="btn-brutalist-press inline-flex items-center justify-center px-8 py-4 rounded-[2px] bg-[#050505] text-[#FFFFFF] border-2 border-[#050505] font-mono text-sm font-bold uppercase tracking-[0.18em]"
                 >
-                  REGISTER TODAY
+                  REGISTER CREW (PHASE 1 — FREE)
                 </a>
               </MagneticWrap>
             </div>

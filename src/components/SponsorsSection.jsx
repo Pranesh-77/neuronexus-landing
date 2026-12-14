@@ -77,10 +77,10 @@ export default function SponsorsSection() {
 
               <div className={`grid gap-5 ${GRID_COLS[tier.columns] || GRID_COLS[3]}`}>
                 {tier.partners.map((partner) => (
-                  <Tilt3DCard key={partner.name} maxTilt={8} className="js-reveal-card rounded-xl">
+                  <Tilt3DCard key={partner.name} maxTilt={8} className="js-reveal-card rounded-[2px]">
                     <a
                       href={partner.website || "#sponsors"}
-                      className="heist-card gold-shimmer-sweep h-full rounded-xl p-6 flex flex-col items-center justify-center text-center min-h-[150px] group backdrop-blur-md hover:border-[#F59E0B]/65"
+                      className="heist-card gold-shimmer-sweep h-full rounded-[2px] p-6 flex flex-col items-center justify-center text-center min-h-[150px] group border-t-4 border-t-[#E50914]"
                     >
                       {partner.logoUrl ? (
                         <img

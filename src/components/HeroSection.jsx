@@ -64,39 +64,39 @@ function CountdownGlassDock({
   ];
 
   return (
-    <div className="mt-6 w-full max-w-2xl">
+    <div className="mt-6 w-full max-w-2xl perspective-1400">
       <Tilt3DCard
         maxTilt={4}
-        className="ios-glass-countdown rounded-2xl sm:rounded-3xl p-4 sm:p-6 overflow-hidden"
+        className="bg-[#0B0B0D] border-2 border-[#222226] border-t-4 border-t-[#E50914] rounded-[2px] p-4 sm:p-6 overflow-hidden shadow-[6px_6px_0px_#1A1A1E] hover:border-[#E50914] hover:shadow-[6px_6px_0px_#E50914] transition-all duration-200"
       >
         {/* Top Monospace Telemetry Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/10">
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-[0.18em] text-[#F8FAFC] uppercase">
-            <span className="w-2 h-2 rounded-full bg-[#FF1E27] shadow-[0_0_8px_#FF1E27] animate-pulse" />
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b-2 border-[#E50914]">
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-[0.18em] text-[#FFFFFF] uppercase">
+            <span className="w-2 h-2 bg-[#E50914]" />
             <span>
               {timeLeft.expired ? expiredLabel : `EVENT BEGINS IN // ${countdownLabel}`}
             </span>
           </div>
-          <span className="font-mono text-[11px] text-[#D4D4D8]/80">
+          <span className="font-mono text-[11px] text-[#D4D4D8]">
             {eventDatesLabel}
           </span>
         </div>
 
-        {/* 4 Recessed Smoked-Glass Digit Wells (zero nested backdrop-filter) */}
+        {/* 4 Solid Matte-Black Steel Digit Wells */}
         <div className="flex items-stretch justify-between gap-1.5 sm:gap-2.5">
           {vaultUnits.map((unit, idx) => (
             <React.Fragment key={unit.label}>
-              <div className="ios-glass-digit-well flex-1 min-w-0 rounded-xl sm:rounded-2xl px-1.5 py-3 sm:py-4 flex flex-col items-center justify-center">
+              <div className="flex-1 min-w-0 bg-[#050505] border-2 border-[#222226] rounded-[2px] px-1.5 py-3 sm:py-4 flex flex-col items-center justify-center">
                 <span
                   className={`font-mono text-2xl sm:text-4xl lg:text-5xl font-bold tracking-wider tabular-nums leading-none ${
-                    unit.isSeconds ? "text-[#FF1E27]" : "text-[#F8FAFC]"
+                    unit.isSeconds ? "text-[#E50914]" : "text-[#FFFFFF]"
                   }`}
                 >
                   {unit.value}
                 </span>
                 <span
                   className={`mt-1.5 font-mono text-[9px] sm:text-[11px] tracking-[0.2em] ${
-                    unit.isSeconds ? "text-[#F59E0B]" : "text-[#D4D4D8]"
+                    unit.isSeconds ? "text-[#F59E0B]" : "text-[#A1A1AA]"
                   }`}
                 >
                   {unit.label}
@@ -106,7 +106,7 @@ function CountdownGlassDock({
               {idx < vaultUnits.length - 1 && (
                 <div
                   aria-hidden="true"
-                  className="hidden xs:flex sm:flex items-center justify-center font-mono text-lg sm:text-2xl font-bold text-[#FF1E27]/75 select-none px-0.5"
+                  className="hidden xs:flex sm:flex items-center justify-center font-mono text-lg sm:text-2xl font-bold text-[#E50914] select-none px-0.5"
                 >
                   :
                 </div>
@@ -116,7 +116,7 @@ function CountdownGlassDock({
         </div>
 
         {/* Bottom Coordinates & Venue Row */}
-        <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-[#A1A1AA]">
+        <div className="mt-4 pt-3 border-t-2 border-[#222226] flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-[#A1A1AA]">
           <span className="inline-flex items-center gap-1.5">
             <Terminal className="w-3.5 h-3.5 text-[#E50914]" />
             {vaultCoordinates}
@@ -177,7 +177,38 @@ export default function HeroSection() {
           },
         });
 
+    const titleEl = document.getElementById("hero-title");
+    const sectionEl = sectionRef.current;
+    const isTouch =
+      window.matchMedia("(pointer: coarse)").matches ||
+      navigator.maxTouchPoints > 0;
+    let cleanupTilt = null;
+    if (titleEl && sectionEl && !reduced && !isTouch) {
+      gsap.set(titleEl, { transformPerspective: 1200, transformStyle: "preserve-3d" });
+      const rotX = gsap.quickTo(titleEl, "rotateX", { duration: 0.45, ease: "power3.out" });
+      const rotY = gsap.quickTo(titleEl, "rotateY", { duration: 0.45, ease: "power3.out" });
+
+      const onMove = (e) => {
+        const rect = sectionEl.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        rotX(-ny * 8);
+        rotY(nx * 10);
+      };
+      const onLeave = () => {
+        rotX(0);
+        rotY(0);
+      };
+      sectionEl.addEventListener("mousemove", onMove);
+      sectionEl.addEventListener("mouseleave", onLeave);
+      cleanupTilt = () => {
+        sectionEl.removeEventListener("mousemove", onMove);
+        sectionEl.removeEventListener("mouseleave", onLeave);
+      };
+    }
+
     return () => {
+      cleanupTilt?.();
       window.removeEventListener(HEIST_INTRO_OPEN_EVENT, revealHeadline);
       exitTween?.scrollTrigger?.kill();
       exitTween?.kill();

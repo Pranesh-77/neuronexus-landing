@@ -94,7 +94,10 @@ export default function Navbar() {
           <div className="flex flex-col justify-center leading-none">
             <div className="flex items-baseline font-display text-[17px] sm:text-[19px] font-bold tracking-[0.04em] uppercase text-[#F8FAFC] group-hover:text-white">
               <span>{hero.titleLeft}</span>
-              <span className="text-[#E50914] text-[1.04em] leading-none">
+              <span
+                className="text-[#FF2E38] text-[1.06em] leading-none"
+                style={{ filter: "drop-shadow(0 0 8px rgba(255, 46, 56, 0.75))" }}
+              >
                 {hero.titleRupee}
               </span>
               <span>{hero.titleRight}</span>

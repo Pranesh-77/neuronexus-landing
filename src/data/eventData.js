@@ -558,9 +558,9 @@ export const eventData = {
     feeLabel: "Phase 1: Free · Phase 2: Fee for Shortlisted Teams Only",
     slotsLabel: "Limited to Top 60 Crews",
     checklist: [
-      "Team of 2–4 operatives from any recognized college",
+      "Fixed crew of 4 SVCE operatives (exclusively SVCE students)",
       "Select one primary heist domain blueprint",
-      "Valid college ID required for on-campus check-in at SVCE",
+      "Valid SVCE student ID required for on-campus check-in",
     ],
   },
 

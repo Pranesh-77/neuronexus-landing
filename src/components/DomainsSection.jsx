@@ -240,60 +240,148 @@ export default function DomainsSection() {
         </header>
 
         <div className="domains-vault-layout">
-          <div ref={listRef} className="domain-target-index">
+          <div ref={listRef} className="space-y-4 perspective-1400">
             {domains.items.map((item, index) => {
               const targetNumber = getTargetNumber(item.codename, index);
-              const isActive = activePreview?.id === item.id;
-              const isDimmed = activePreview && !isActive;
+              const isExpanded = activeBlueprint?.id === item.id;
 
               return (
-                <button
-                  type="button"
+                <div
                   key={item.id}
-                  className={`domain-target-row${isActive ? " is-active" : ""}${
-                    isDimmed ? " is-dimmed" : ""
+                  className={`transition-all duration-200 ${
+                    isExpanded
+                      ? "shadow-[6px_6px_0px_#E50914] [transform:translateZ(12px)]"
+                      : "hover:shadow-[6px_6px_0px_#E50914] hover:[transform:translateZ(8px)]"
                   }`}
-                  aria-expanded={activeBlueprint?.id === item.id}
-                  onPointerEnter={(event) => {
-                    if (finePointerRef.current) {
-                      setActivePreview(item);
-                      movePreview(event, true);
-                    }
-                  }}
-                  onClick={() => openBlueprint(item)}
+                  style={{ transformStyle: "preserve-3d" }}
                 >
-                  <span className="domain-row-index">
-                    <span className="domain-row-target">
-                      TARGET_{targetNumber}
-                    </span>
-                    <span className="domain-row-codename">
-                      {targetNumber} // {getTrackCodename(item.codename)}
-                    </span>
-                  </span>
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() => {
+                      playTacticalClick();
+                      setActiveBlueprint(isExpanded ? null : item);
+                    }}
+                    className={`w-full text-left p-5 sm:p-6 border-2 border-l-4 rounded-[2px] flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors duration-200 ${
+                      isExpanded
+                        ? "bg-[#E50914] border-[#E50914] border-l-[#050505] text-[#FFFFFF]"
+                        : "bg-[#0D0D10] border-[#222226] border-l-[#E50914] text-[#F8FAFC] hover:border-[#E50914]"
+                    }`}
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+                      <div className="shrink-0">
+                        <div
+                          className={`font-mono text-[10px] uppercase tracking-[0.22em] ${
+                            isExpanded ? "text-[#050505] font-bold" : "text-[#E50914]"
+                          }`}
+                        >
+                          TARGET_{targetNumber}
+                        </div>
+                        <div
+                          className={`font-mono text-xs font-bold uppercase tracking-wider ${
+                            isExpanded ? "text-[#FFFFFF]" : "text-[#D4D4D8]"
+                          }`}
+                        >
+                          {targetNumber} // {getTrackCodename(item.codename)}
+                        </div>
+                      </div>
 
-                  <span className="domain-row-main">
-                    <span className="domain-row-title">{item.title}</span>
-                    <span className="domain-row-summary">{item.summary}</span>
-                  </span>
+                      <div>
+                        <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide">
+                          {item.title}
+                        </h3>
+                        <p
+                          className={`text-sm mt-1 ${
+                            isExpanded ? "text-[#FFFFFF]/90" : "text-[#A1A1AA]"
+                          }`}
+                        >
+                          {item.summary}
+                        </p>
+                      </div>
+                    </div>
 
-                  <span className="domain-row-meta">
-                    <span className="domain-row-tags">
-                      {item.techTags.slice(0, 3).map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </span>
-                    <span className="domain-row-action">
-                      <Shield aria-hidden="true" />
-                      <span>{item.tier}</span>
-                      <ChevronRight aria-hidden="true" />
-                    </span>
-                  </span>
-                  <span className="domain-row-laser" aria-hidden="true" />
-                </button>
+                    <div className="flex flex-wrap items-center gap-3 shrink-0">
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.techTags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className={`px-2 py-1 font-mono text-[10px] uppercase tracking-wider border ${
+                              isExpanded
+                                ? "bg-[#050505] border-[#050505] text-[#FFFFFF]"
+                                : "bg-[#050505] border-[#222226] text-[#D4D4D8]"
+                            }`}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider border ${
+                          isExpanded
+                            ? "bg-[#050505] border-[#050505] text-[#FFFFFF]"
+                            : "bg-[#141418] border-[#222226] text-[#E50914]"
+                        }`}
+                      >
+                        <Shield className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{item.tier}</span>
+                        <ChevronRight
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            isExpanded ? "rotate-90" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </div>
+                  </button>
+
+                  {isExpanded && (
+                    <div className="bg-[#08080A] border-2 border-t-0 border-[#E50914] p-6 sm:p-7 space-y-5 origin-top">
+                      <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+                        <div className="space-y-3 max-w-3xl">
+                          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E50914] font-bold">
+                            VAULT BLUEPRINT // PROBLEM BRIEF
+                          </div>
+                          <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed">
+                            {item.problemStatement || item.summary}
+                          </p>
+                        </div>
+
+                        <div className="shrink-0">
+                          <a
+                            href={eventMeta.registrationUrl || "#register"}
+                            target={regTarget}
+                            rel={regRel}
+                            onClick={(e) => {
+                              playTacticalClick();
+                              triggerBurstFromEvent(e);
+                            }}
+                            className="btn-brutalist-press inline-flex items-center gap-2 px-5 py-3 bg-[#E50914] text-[#FFFFFF] font-mono text-xs font-bold uppercase tracking-[0.16em] border-2 border-[#050505]"
+                          >
+                            <span>SELECT DOMAIN FOR CREW</span>
+                            <ArrowUpRight className="w-4 h-4" />
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="pt-4 border-t border-[#222226] flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA] mr-2">
+                          TECH STACK:
+                        </span>
+                        {item.techTags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2.5 py-1 bg-[#0D0D10] border border-[#222226] font-mono text-[11px] text-[#F8FAFC]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
-
         </div>
       </div>
 
@@ -398,7 +486,7 @@ export default function DomainsSection() {
                     triggerBurstFromEvent(event, 18, true);
                   }}
                 >
-                  Register Now <ArrowUpRight aria-hidden="true" />
+                  SELECT DOMAIN FOR PHASE 1 CREW <ArrowUpRight aria-hidden="true" />
                 </a>
               </MagneticWrap>
             </div>
