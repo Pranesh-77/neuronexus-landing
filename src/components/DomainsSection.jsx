@@ -227,7 +227,6 @@ export default function DomainsSection() {
         }
       }}
     >
-      <VaultCoreScrollCanvas />
       <SectorTickerStrip />
 
       <div className="domains-vault-shell">
@@ -383,6 +382,11 @@ export default function DomainsSection() {
             })}
           </div>
         </div>
+      </div>
+
+      {/* Phase 02 Locked Teaser anchored below Phase 1 Problem Statements */}
+      <div className="border-t border-white/10">
+        <VaultCoreScrollCanvas />
       </div>
 
       <aside
