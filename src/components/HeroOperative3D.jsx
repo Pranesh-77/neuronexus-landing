@@ -68,21 +68,8 @@ function OperativeModel({ pointerRef, scrollProgressRef, reducedMotion }) {
     };
   }, [scene]);
 
-  // Clean GPU disposal on unmount
-  useEffect(() => {
-    return () => {
-      scene.traverse((obj) => {
-        if (obj.isMesh) {
-          obj.geometry?.dispose?.();
-          if (Array.isArray(obj.material)) {
-            obj.material.forEach((mat) => mat?.dispose?.());
-          } else {
-            obj.material?.dispose?.();
-          }
-        }
-      });
-    };
-  }, [scene]);
+  // Note: Do NOT dispose cached useGLTF scene geometries/materials on unmount,
+  // as React StrictMode double-mounts in dev and drei's cache reuses the same scene.
 
   useFrame((state, delta) => {
     const group = rootGroupRef.current;
@@ -211,7 +198,7 @@ const HeroOperative3D = React.memo(function HeroOperative3D({ triggerSelector = 
       className="pointer-events-none h-[340px] w-[320px] sm:h-[460px] sm:w-[440px] lg:h-[540px] lg:w-[520px]"
     >
       <ModelErrorBoundary fallback={fallbackSvg}>
-        <Suspense fallback={fallbackSvg}>
+        <Suspense fallback={null}>
           <Canvas
             shadows={false}
             dpr={isMobile ? 1 : [1, 1.5]}
