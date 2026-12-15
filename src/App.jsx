@@ -16,6 +16,7 @@ import FaqSection from "./components/FaqSection";
 import RegistrationSection from "./components/RegistrationSection";
 import ContactSection from "./components/ContactSection";
 import FooterSection from "./components/FooterSection";
+import Phase1RegistrationDrawer from "./components/Phase1RegistrationDrawer";
 import { createRevealBatch, HEIST_MOTION } from "./utils/heistMotion";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -24,6 +25,13 @@ export default function App() {
   const rootRef = useRef(null);
   const [introRunId, setIntroRunId] = useState(0);
   const [introVisible, setIntroVisible] = useState(true);
+  const [regDrawerOpen, setRegDrawerOpen] = useState(false);
+  const [preselectedDomain, setPreselectedDomain] = useState("");
+
+  const openRegisterDrawer = useCallback((domainTitle = "") => {
+    setPreselectedDomain(domainTitle || "");
+    setRegDrawerOpen(true);
+  }, []);
 
   const handleIntroComplete = useCallback(() => {
     setIntroVisible(false);
@@ -118,10 +126,10 @@ export default function App() {
           <div className="relative z-[1]">
             <HeroSection />
             <AboutSection />
-            <DomainsSection />
+            <DomainsSection onOpenRegister={openRegisterDrawer} />
           </div>
         </div>
-        <RulesSection />
+        <RulesSection onOpenRegister={openRegisterDrawer} />
         <TimelineSection />
         <PrizesSection />
         <SponsorsSection />
@@ -130,6 +138,11 @@ export default function App() {
         <ContactSection />
       </main>
       <FooterSection />
+      <Phase1RegistrationDrawer
+        isOpen={regDrawerOpen}
+        onClose={() => setRegDrawerOpen(false)}
+        preselectedDomain={preselectedDomain}
+      />
     </div>
   );
 }
