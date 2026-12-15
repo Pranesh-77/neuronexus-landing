@@ -11,6 +11,7 @@ import {
   Layers,
 } from "lucide-react";
 import { eventData } from "../data/eventData";
+import SectorTickerStrip from "./SectorTickerStrip";
 import VaultCoreScrollCanvas from "./VaultCoreScrollCanvas";
 import {
   animateKineticSectionHeader,
@@ -202,14 +203,7 @@ export default function DomainsSection({ onOpenRegister }) {
       id="domains"
       className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-x-clip"
     >
-<<<<<<< HEAD
       <SectorTickerStrip />
-=======
-      {/* PRESERVED: 999.9 NEURONEXUS Gold Bullion Section (100% Untouched) */}
-      <div className="max-w-7xl mx-auto mb-20">
-        <VaultCoreScrollCanvas />
-      </div>
->>>>>>> origin/feat/awwwards-industrial-3d
 
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
@@ -438,123 +432,10 @@ export default function DomainsSection({ onOpenRegister }) {
           })}
         </div>
       </div>
-<<<<<<< HEAD
-
-      {/* Phase 02 Locked Teaser anchored below Phase 1 Problem Statements */}
-      <div className="border-t border-white/10">
+      {/* Phase 02 Locked Teaser below Phase 1 */}
+      <div className="max-w-7xl mx-auto mt-20">
         <VaultCoreScrollCanvas />
       </div>
-
-      <aside
-        ref={previewRef}
-        className={`domain-preview-card${
-          activePreview && finePointerEnabled && !activeBlueprint
-            ? " is-visible"
-            : ""
-        }`}
-        aria-hidden="true"
-      >
-        {activePreview && (
-          <>
-            <div className="domain-preview-card-head">
-              <span>
-                TARGET {getTargetNumber(activePreview.codename, 0)}{" "}
-                <b>// {getTrackCodename(activePreview.codename)}</b>
-              </span>
-              <span>{activePreview.tier}</span>
-            </div>
-            <div className="domain-preview-emblem">
-              <span className="domain-preview-index">
-                {getTargetNumber(activePreview.codename, 0)}
-              </span>
-              <DossierArtwork
-                index={domains.items.findIndex(
-                  (item) => item.id === activePreview.id
-                )}
-              />
-              <span className="domain-preview-crosshair" />
-            </div>
-            <div className="domain-preview-card-foot">
-              <span>{activePreview.title}</span>
-              <span>VISUAL DOSSIER</span>
-            </div>
-          </>
-        )}
-      </aside>
-
-      {activeBlueprint && (
-        <div
-          className="domain-modal-backdrop"
-          role="presentation"
-          onClick={closeBlueprint}
-        >
-          <div
-            className="ios-glass-modal domain-modal-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="blueprint-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={closeBlueprint}
-              aria-label="Close blueprint modal"
-              className="domain-modal-close"
-            >
-              <X aria-hidden="true" />
-            </button>
-
-            <div className="domain-modal-overline">
-              <span>{activeBlueprint.codename}</span>
-              <span>{activeBlueprint.tier}</span>
-            </div>
-            <h3 id="blueprint-modal-title">{activeBlueprint.title}</h3>
-            <p className="domain-modal-summary">{activeBlueprint.summary}</p>
-
-            <section className="domain-modal-brief">
-              <h4>Challenge Angles</h4>
-              <p>{activeBlueprint.challengeBrief}</p>
-            </section>
-
-            <section className="domain-modal-deliverables">
-              <h4>
-                <FileCode2 aria-hidden="true" />
-                Expected Deliverables
-              </h4>
-              <p>{activeBlueprint.deliverables}</p>
-            </section>
-
-            <div className="domain-modal-tags" aria-label="Suggested technologies">
-              {activeBlueprint.techTags.map((tag) => (
-                <span key={tag} className="domain-modal-tech-tag">
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="domain-modal-actions">
-              <button type="button" onClick={closeBlueprint}>
-                Close Dossier
-              </button>
-              <MagneticWrap strength={0.2}>
-                <a
-                  href={eventMeta.registrationUrl}
-                  target={regTarget}
-                  rel={regRel}
-                  onClick={(event) => {
-                    playTacticalClick();
-                    triggerBurstFromEvent(event, 18, true);
-                  }}
-                >
-                  SELECT DOMAIN FOR PHASE 1 CREW <ArrowUpRight aria-hidden="true" />
-                </a>
-              </MagneticWrap>
-            </div>
-          </div>
-        </div>
-      )}
-=======
->>>>>>> origin/feat/awwwards-industrial-3d
     </section>
   );
 }
