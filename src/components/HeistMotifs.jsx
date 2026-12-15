@@ -1,5 +1,5 @@
 import React from "react";
-import ScrambleText from "./ScrambleText";
+import AnimatedDossierHeader from "./AnimatedDossierHeader";
 
 /**
  * Chrome / Silver Circuit-Infinity Emblem matching the official NEURONEXUS 2.0 poster
@@ -242,36 +242,24 @@ export function DaliMaskMotif({ className = "w-12 h-12" }) {
 }
 
 /**
- * Reusable dossier section header
+ * Reusable dossier section header backed by 3D scroll-choreographed AnimatedDossierHeader
  */
 export function SectionHeader({
   eyebrow,
   heading,
   subheading,
   align = "left",
-  decodeEyebrow = false,
+  extraNote = null,
+  className = "",
 }) {
-  const isCenter = align === "center";
-
   return (
-    <div className={`js-reveal-header mb-12 ${isCenter ? "text-center max-w-3xl mx-auto" : "max-w-3xl"}`}>
-      <div
-        className={`inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] uppercase text-[#FF1E27] mb-3 ${
-          isCenter ? "justify-center" : ""
-        }`}
-      >
-        <span className="h-[2px] w-6 bg-[#E50914]" />
-        {decodeEyebrow ? <ScrambleText text={eyebrow} /> : <span>{eyebrow}</span>}
-        {isCenter && <span className="h-[2px] w-6 bg-[#E50914]" />}
-      </div>
-      <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-wide text-[#F8FAFC] leading-[1.08]">
-        {heading}
-      </h2>
-      {subheading && (
-        <p className="mt-4 text-base sm:text-lg text-[#A1A1AA] leading-relaxed">
-          {subheading}
-        </p>
-      )}
-    </div>
+    <AnimatedDossierHeader
+      eyebrow={eyebrow}
+      heading={heading}
+      subheading={subheading}
+      align={align}
+      extraNote={extraNote}
+      className={className}
+    />
   );
 }

@@ -12,6 +12,7 @@ import DomainsSection from "./components/DomainsSection";
 import RulesSection from "./components/RulesSection";
 import TimelineSection from "./components/TimelineSection";
 import PrizesSection from "./components/PrizesSection";
+import ArchiveGallerySection from "./components/ArchiveGallerySection";
 import SponsorsSection from "./components/SponsorsSection";
 import FaqSection from "./components/FaqSection";
 import RegistrationSection from "./components/RegistrationSection";
@@ -153,6 +154,7 @@ export default function App() {
         <RulesSection onOpenRegister={openRegisterDrawer} />
         <TimelineSection />
         <PrizesSection />
+        <ArchiveGallerySection />
         <SponsorsSection />
         <FaqSection />
         <RegistrationSection />

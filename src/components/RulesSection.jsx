@@ -7,6 +7,8 @@ import {
   attach3DCursorTilt,
   prefersReducedMotion,
 } from "../utils/heistMotion";
+import AnimatedDossierHeader from "./AnimatedDossierHeader";
+import { eventData } from "../data/eventData";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -155,15 +157,12 @@ export default function RulesSection({ onOpenRegister }) {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div ref={headerRef} className="mb-12 border-b-2 border-[#26262C] pb-6">
-          <p className="kinetic-subtext font-mono text-xs uppercase tracking-[0.24em] text-[#E50914] mb-2">
-            DOSSIER 03 // NON-NEGOTIABLE HEIST PROTOCOLS
-          </p>
-          <div className="overflow-hidden">
-            <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-white">
-              Rules &amp; Operational Directives
-            </h2>
-          </div>
-          <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#E50914]" />
+          <AnimatedDossierHeader
+            eyebrow="DOSSIER 03 // NON-NEGOTIABLE HEIST PROTOCOLS"
+            heading="Rules & Operational Directives"
+            subheading={eventData.rules?.subheading}
+            className="!mb-0"
+          />
         </div>
 
         {/* Asymmetrical Brutalist Bento */}

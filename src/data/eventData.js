@@ -41,7 +41,7 @@ export const eventData = {
       { label: "Prizes", href: "#prizes" },
       { label: "Sponsors", href: "#sponsors" },
       { label: "FAQs", href: "#faqs" },
-      { label: "Contact", href: "#contact" },
+      { label: "Archive", href: "#archive" },
     ],
     ctaLabel: "REGISTER CREW (PHASE 1 — FREE)",
   },
@@ -404,8 +404,99 @@ export const eventData = {
     ],
   },
 
+  archive: {
+    eyebrow: "DOSSIER 06 // SURVEILLANCE ARCHIVE",
+    heading: "NEUR₹ONEXUS 1.0 // VAULT LOGS",
+    subheading:
+      "Declassified footage from the inaugural edition at SVCE — thumb through the evidence deck or click any frame to inspect.",
+    editionBadge:
+      "NEUR₹ONEXUS 1.0 // PREVIOUS EDITION ARCHIVE · Know-I Club, Dept. of CSE, SVCE",
+    frames: [
+      {
+        id: "nn1-01",
+        index: "01",
+        camTag: "CAM_01 // OPENING BRIEFING",
+        title: "Inaugural Heist Briefing",
+        caption:
+          "SVCE squads locked into the auditorium as Know-I leads unsealed the NEUR₹ONEXUS 1.0 mission dossiers.",
+        src: "/gallery/nn1-01.jpg",
+        placeholderPath: "public/gallery/nn1-01.jpg",
+      },
+      {
+        id: "nn1-02",
+        index: "02",
+        camTag: "CAM_02 // 8-HOUR BUILD FLOOR",
+        title: "Full-Throttle Build Sprint",
+        caption:
+          "Crews wired up architectures, APIs, and hardware prototypes across the 8-hour Dept. of CSE build floor.",
+        src: "/gallery/nn1-02.jpg",
+        placeholderPath: "public/gallery/nn1-02.jpg",
+      },
+      {
+        id: "nn1-03",
+        index: "03",
+        camTag: "CAM_03 // MENTOR AUDIT",
+        title: "Tactical Mentor Checkpoint",
+        caption:
+          "Faculty and technical mentors stress-tested system designs and edge-case resilience mid-sprint.",
+        src: "/gallery/nn1-03.jpg",
+        placeholderPath: "public/gallery/nn1-03.jpg",
+      },
+      {
+        id: "nn1-04",
+        index: "04",
+        camTag: "CAM_04 // FINAL PITCH",
+        title: "Vault Chamber Demo",
+        caption:
+          "Finalist crews delivered live, working product demos before the SVCE & industry evaluation panel.",
+        src: "/gallery/nn1-04.jpg",
+        placeholderPath: "public/gallery/nn1-04.jpg",
+      },
+      {
+        id: "nn1-05",
+        index: "05",
+        camTag: "CAM_05 // WINNING CREW",
+        title: "Top Vault Breachers",
+        caption:
+          "Champions of NEUR₹ONEXUS 1.0 claiming the inaugural vault bounty and Dept. of CSE honours.",
+        src: "/gallery/nn1-05.jpg",
+        placeholderPath: "public/gallery/nn1-05.jpg",
+      },
+      {
+        id: "nn1-06",
+        index: "06",
+        camTag: "CAM_06 // PROTOTYPE DEMO",
+        title: "Hardware & AI Rigs",
+        caption:
+          "Live sensor rigs and full-stack AI pipelines verified under real-time jury inspection.",
+        src: "/gallery/nn1-06.jpg",
+        placeholderPath: "public/gallery/nn1-06.jpg",
+      },
+      {
+        id: "nn1-07",
+        index: "07",
+        camTag: "CAM_07 // JURY DELIBERATION",
+        title: "Scorecard Lockdown",
+        caption:
+          "Judges audited technical execution, originality, and deployment readiness after the final buzzer.",
+        src: "/gallery/nn1-07.jpg",
+        placeholderPath: "public/gallery/nn1-07.jpg",
+      },
+      {
+        id: "nn1-08",
+        index: "08",
+        camTag: "CAM_08 // CLOSING CEREMONY",
+        title: "Know-I × CSE Cohort",
+        caption:
+          "All operatives and Know-I organizers closing out the inaugural edition at SVCE Sriperumbudur.",
+        src: "/gallery/nn1-08.jpg",
+        placeholderPath: "public/gallery/nn1-08.jpg",
+      },
+    ],
+  },
+
   sponsors: {
-    eyebrow: "DOSSIER 06 // ALLIES & BACKERS",
+    eyebrow: "DOSSIER 07 // ALLIES & BACKERS",
     heading: "Sponsors & Ecosystem Partners",
     subheading:
       "Backed by forward-looking tech enterprises, developer ecosystems, and community partners. Logo slots below are ready for official brand assets.",
@@ -489,7 +580,7 @@ export const eventData = {
   },
 
   faqs: {
-    eyebrow: "DOSSIER 07 // INTEL & CLEARANCE",
+    eyebrow: "DOSSIER 08 // INTEL & CLEARANCE",
     heading: "Frequently Asked Questions",
     subheading:
       "Search the intelligence archive for logistics, team rules, hardware provisions, and judging criteria.",
@@ -554,7 +645,7 @@ export const eventData = {
   },
 
   registration: {
-    eyebrow: "DOSSIER 08 // CREW ENLISTMENT",
+    eyebrow: "DOSSIER 09 // CREW ENLISTMENT",
     heading: "Ready To Breach The Vault?",
     subheading:
       "Phase 1 registration is completely free for SVCE teams of 4. Submit your crew details and initial domain/idea—shortlisted teams proceed to Phase 2 fee payment and the final 8-hour hackathon.",
@@ -571,7 +662,7 @@ export const eventData = {
   },
 
   contacts: {
-    eyebrow: "DOSSIER 09 // COMMAND CHANNEL",
+    eyebrow: "DOSSIER 10 // COMMAND CHANNEL",
     heading: "Reach The Coordinators",
     subheading:
       "Have a question about sponsorship, campus travel, or problem statements? Contact our faculty and student command leads directly.",

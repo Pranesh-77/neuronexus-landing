@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { animateKineticSectionHeader, prefersReducedMotion } from "../utils/heistMotion";
+import AnimatedDossierHeader from "./AnimatedDossierHeader";
+import { eventData } from "../data/eventData";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -119,15 +121,12 @@ export default function TimelineSection() {
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div ref={headerRef} className="mb-14 border-b-2 border-[#26262C] pb-6">
-          <p className="kinetic-subtext font-mono text-xs uppercase tracking-[0.24em] text-[#E50914] mb-2">
-            DOSSIER 04 // 8-HOUR HEIST EXECUTION
-          </p>
-          <div className="overflow-hidden">
-            <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-white">
-              Sprint Timeline &amp; Checkpoints
-            </h2>
-          </div>
-          <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#E50914]" />
+          <AnimatedDossierHeader
+            eyebrow="DOSSIER 04 // 8-HOUR HEIST EXECUTION"
+            heading="Sprint Timeline & Checkpoints"
+            subheading={eventData.timeline?.subheading}
+            className="!mb-0"
+          />
         </div>
 
         {/* Vertical Steel Conduit Rail + Armor Plates */}

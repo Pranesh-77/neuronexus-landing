@@ -14,9 +14,9 @@ import { eventData } from "../data/eventData";
 import SectorTickerStrip from "./SectorTickerStrip";
 import VaultCoreScrollCanvas from "./VaultCoreScrollCanvas";
 import {
-  animateKineticSectionHeader,
   prefersReducedMotion,
 } from "../utils/heistMotion";
+import AnimatedDossierHeader from "./AnimatedDossierHeader";
 import { playTacticalClick } from "../utils/soundEngine";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -145,11 +145,6 @@ export default function DomainsSection({ onOpenRegister }) {
     layoutCardsRef.current(false);
 
     const ctx = gsap.context(() => {
-      animateKineticSectionHeader({
-        root: headerRef.current,
-        trigger: headerRef.current,
-      });
-
       if (!prefersReducedMotion()) {
         const proxy = { progress: 0 };
         gsap.to(proxy, {
@@ -207,30 +202,18 @@ export default function DomainsSection({ onOpenRegister }) {
 
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div
-          ref={headerRef}
-          className="mb-8 border-b-2 border-[#26262C] pb-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5"
-        >
-          <div>
-            <p className="kinetic-subtext font-mono text-xs uppercase tracking-[0.24em] text-[#E50914] mb-2">
-              {domains.eyebrow}
-            </p>
-            <div className="overflow-hidden">
-              <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-white">
-                {domains.heading}
-              </h2>
-            </div>
-            <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#E50914]" />
-          </div>
-
-          <div className="kinetic-subtext max-w-xl space-y-2">
-            <p className="text-sm sm:text-base text-[#D4D4D8] leading-[1.6]">
-              {domains.subheading}
-            </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E50914]">
-              [ CLICK OR TAP ANY CARD IN THE VAULT STACK TO EXTRACT BRIEF ]
-            </p>
-          </div>
+        <div ref={headerRef} className="border-b-2 border-[#26262C] mb-8 pb-2">
+          <AnimatedDossierHeader
+            eyebrow={domains.eyebrow}
+            heading={domains.heading}
+            subheading={domains.subheading}
+            className="!mb-4 !max-w-none"
+            extraNote={
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E50914]">
+                [ CLICK OR TAP ANY CARD IN THE VAULT STACK TO EXTRACT BRIEF ]
+              </p>
+            }
+          />
         </div>
 
         {/* Telemetry Quick-Filter & Direct Jump Bar */}
@@ -432,8 +415,8 @@ export default function DomainsSection({ onOpenRegister }) {
           })}
         </div>
       </div>
-      {/* Phase 02 Locked Teaser below Phase 1 */}
-      <div className="max-w-7xl mx-auto mt-20">
+      {/* Phase 02 Locked Teaser anchored below Phase 1 Problem Statements */}
+      <div className="border-t border-white/10">
         <VaultCoreScrollCanvas />
       </div>
     </section>
