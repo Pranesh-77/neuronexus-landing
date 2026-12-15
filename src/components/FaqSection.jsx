@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Search, ChevronDown, HelpCircle } from "lucide-react";
+import { Search, Plus, HelpCircle } from "lucide-react";
 import { eventData } from "../data/eventData";
 import { SectionHeader } from "./HeistMotifs";
 import { ProfessorGlassesSVG, OrigamiBirdSVG } from "./HeistCharacters";
@@ -129,11 +129,16 @@ export default function FaqSection() {
                         {item.question}
                       </span>
                     </div>
-                    <ChevronDown
-                      className={`w-5 h-5 text-[#FF1E27] shrink-0 transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
+                    <span
+                      aria-hidden="true"
+                      className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                        isOpen
+                          ? "bg-[#E50914] border-[#E50914] text-white rotate-45 shadow-[0_0_12px_rgba(229,9,20,0.6)]"
+                          : "bg-[#070709] border-[#E50914]/35 text-[#FF1E27] rotate-0"
                       }`}
-                    />
+                    >
+                      <Plus className="w-4 h-4" />
+                    </span>
                   </button>
 
                   <div

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { eventData } from "../data/eventData";
 import { CircuitInfinityEmblem } from "./HeistMotifs";
@@ -11,6 +12,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState("");
   const progressBarRef = useRef(null);
+  const navListRef = useRef(null);
+  const navDotRef = useRef(null);
 
   const { navbar, eventMeta, hero } = eventData;
   const regTarget = eventMeta.openRegistrationInNewTab ? "_blank" : undefined;
@@ -75,6 +78,33 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, [navbar.links]);
 
+  // Smoothly glide the active crimson indicator dot between nav links
+  useEffect(() => {
+    const listEl = navListRef.current;
+    const dotEl = navDotRef.current;
+    if (!listEl || !dotEl) return;
+
+    if (!activeHref) {
+      gsap.to(dotEl, { opacity: 0, scale: 0.4, duration: 0.25, ease: "power2.out" });
+      return;
+    }
+
+    const activeLink = listEl.querySelector(`a[href="${activeHref}"]`);
+    if (!activeLink) return;
+
+    const listRect = listEl.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    const targetX = linkRect.left - listRect.left + linkRect.width / 2 - 3;
+
+    gsap.to(dotEl, {
+      x: targetX,
+      opacity: 1,
+      scale: 1,
+      duration: 0.38,
+      ease: "power3.out",
+    });
+  }, [activeHref]);
+
   return (
     <header className="sticky top-0 z-50 px-3 sm:px-6 pt-3 sm:pt-3.5 pointer-events-none">
       {/* Floating iOS Dark Liquid Glass Capsule */}
@@ -110,7 +140,12 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Glass Tab Bar Links */}
-        <ul className="hidden lg:flex items-center gap-1">
+        <ul ref={navListRef} className="hidden lg:flex items-center gap-1 relative">
+          <span
+            ref={navDotRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-1 left-0 w-1.5 h-1.5 rounded-full bg-[#E50914] shadow-[0_0_10px_#E50914] opacity-0"
+          />
           {navbar.links.map((link) => {
             const isActive = activeHref === link.href;
             return (
@@ -124,12 +159,6 @@ export default function Navbar() {
                       : "text-[#D4D4D8]/80 hover:text-white hover:bg-white/[0.06]"
                   }`}
                 >
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 rounded-full bg-[#FF1E27] shadow-[0_0_8px_#FF1E27]"
-                    />
-                  )}
                   <span>{link.label}</span>
                 </a>
               </li>
@@ -139,7 +168,7 @@ export default function Navbar() {
 
         {/* Right Glossy Magnetic Crimson CTA + Mobile Toggle */}
         <div className="flex items-center gap-2 shrink-0">
-          <MagneticWrap strength={0.22} className="hidden sm:inline-block">
+          <MagneticWrap strength={0.25} className="hidden sm:inline-block">
             <a
               href={eventMeta.registrationUrl}
               target={regTarget}
@@ -148,7 +177,7 @@ export default function Navbar() {
                 playTacticalClick();
                 triggerBurstFromEvent(e, 18, true);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full ios-glass-cta text-white font-mono text-xs font-semibold uppercase tracking-wider"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full ios-glass-cta text-white font-mono text-xs font-semibold uppercase tracking-wider hover:shadow-[0_0_22px_rgba(229,9,20,0.75)] active:translate-y-[1px] transition-all duration-200"
             >
               <span>{navbar.ctaLabel}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

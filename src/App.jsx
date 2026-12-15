@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import VaultIntroPreloader from "./components/VaultIntroPreloader";
+import VaultPreloader from "./components/VaultPreloader/VaultPreloader";
+import { HEIST_INTRO_OPEN_EVENT } from "./utils/heistEvents";
 import HeistCanvas from "./components/HeistCanvas";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
@@ -21,10 +22,18 @@ import { createRevealBatch, HEIST_MOTION } from "./utils/heistMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const PRELOADER_SEEN_KEY = "nn2_preloader_seen";
+
+function shouldShowPreloader() {
+  if (typeof window === "undefined") return true;
+  if (window.location.pathname === "/preloader") return true;
+  return window.sessionStorage.getItem(PRELOADER_SEEN_KEY) !== "1";
+}
+
 export default function App() {
   const rootRef = useRef(null);
   const [introRunId, setIntroRunId] = useState(0);
-  const [introVisible, setIntroVisible] = useState(true);
+  const [introVisible, setIntroVisible] = useState(shouldShowPreloader);
   const [regDrawerOpen, setRegDrawerOpen] = useState(false);
   const [preselectedDomain, setPreselectedDomain] = useState("");
 
@@ -34,8 +43,20 @@ export default function App() {
   }, []);
 
   const handleIntroComplete = useCallback(() => {
+    if (typeof window !== "undefined" && window.location.pathname !== "/preloader") {
+      window.sessionStorage.setItem(PRELOADER_SEEN_KEY, "1");
+    }
     setIntroVisible(false);
   }, []);
+
+  // Mark preloader as seen as soon as it mounts on '/' so reloading mid-animation won't replay it
+  useEffect(() => {
+    if (!introVisible) {
+      window.dispatchEvent(new CustomEvent(HEIST_INTRO_OPEN_EVENT));
+    } else if (window.location.pathname !== "/preloader") {
+      window.sessionStorage.setItem(PRELOADER_SEEN_KEY, "1");
+    }
+  }, [introVisible]);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(
@@ -117,10 +138,10 @@ export default function App() {
       <div className="cinematic-film-grain" aria-hidden="true" />
       <div className="cinematic-vignette" aria-hidden="true" />
       {introVisible && (
-        <VaultIntroPreloader key={introRunId} onComplete={handleIntroComplete} />
+        <VaultPreloader key={introRunId} onComplete={handleIntroComplete} />
       )}
       <Navbar />
-      <main className="relative z-[10] flex-1">
+      <main id="hero-reveal-wrapper" className="relative z-[10] flex-1">
         <div className="studio-grid-shell relative">
           <div className="studio-grid-lines" aria-hidden="true" />
           <div className="relative z-[1]">

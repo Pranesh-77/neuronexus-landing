@@ -115,10 +115,10 @@ export const eventData = {
   },
 
   domains: {
-    eyebrow: "DOSSIER 02 // HEIST TARGETS",
-    heading: "Problem Domains & Vault Blueprints",
+    eyebrow: "DOSSIER 02 // TARGET SECTORS",
+    heading: "Problem Statements & Vault Deck",
     subheading:
-      "Select a target blueprint below to inspect technical objectives, vault security tier, and recommended stack.",
+      "Select a target card from the vault stack to inspect technical objectives, deliverables, judging focus, and lock your crew's domain.",
     items: [
       {
         id: "agentic-ai",
@@ -132,6 +132,7 @@ export const eventData = {
           "Design systems where specialized AI agents collaborate reliably—handling tool execution, hallucination guardrails, or domain-specific copilots for education, developer tooling, or enterprise operations.",
         techTags: ["LLMs", "LangGraph", "Vector DB", "PyTorch", "MCP"],
         deliverables: "Live multi-agent demo + evaluation trace + architecture diagram",
+        judgingFocus: "Autonomy, guardrail reliability, tool orchestration & live execution trace",
       },
       {
         id: "cyber-vault",
@@ -145,6 +146,7 @@ export const eventData = {
           "Protect critical digital mints against social engineering, API abuse, or supply-chain attacks with real-time anomaly telemetry and zero-trust access controls.",
         techTags: ["Zero-Trust", "SIEM", "Cryptography", "eBPF", "WebAuthn"],
         deliverables: "Working security defense prototype + simulated attack replay",
+        judgingFocus: "Threat model depth, detection accuracy & zero-trust enforcement",
       },
       {
         id: "fintech-mint",
@@ -158,6 +160,7 @@ export const eventData = {
           "Detect anomalous transaction rings in milliseconds or build accessible financial literacy and credit-scoring engines for underserved communities.",
         techTags: ["Graph ML", "UPI Stack", "FastAPI", "Streaming", "FinOps"],
         deliverables: "Interactive dashboard + live scoring API + synthetic dataset benchmark",
+        judgingFocus: "Scoring latency, false-positive control & real-world financial viability",
       },
       {
         id: "healthtech",
@@ -171,6 +174,7 @@ export const eventData = {
           "Create low-latency clinical decision support or multilingual patient intake assistants capable of running reliably even in bandwidth-constrained clinics.",
         techTags: ["Computer Vision", "FHIR", "Edge AI", "Speech-to-Text", "React"],
         deliverables: "Functional patient/clinician workflow + privacy compliance notes",
+        judgingFocus: "Diagnostic clarity, offline/low-bandwidth resilience & patient safety",
       },
       {
         id: "smart-campus",
@@ -184,6 +188,7 @@ export const eventData = {
           "Unify IoT telemetry, digital twins, and automated alerts to cut campus energy waste, streamline lab access, or improve emergency response.",
         techTags: ["MQTT", "ESP32", "Digital Twin", "Time-Series", "WebSockets"],
         deliverables: "Simulated or hardware sensor feed + real-time control console",
+        judgingFocus: "Telemetry responsiveness, SVCE campus applicability & automation reliability",
       },
       {
         id: "open-wildcard",
@@ -197,6 +202,7 @@ export const eventData = {
           "Solve an urgent real-world bottleneck with measurable social or industrial ROI, clear technical depth, and a compelling live demonstration.",
         techTags: ["Full-Stack", "Cloud Native", "Accessibility", "ClimateTech", "EdTech"],
         deliverables: "End-to-end deployed MVP + impact metrics + live jury pitch",
+        judgingFocus: "Originality, technical execution depth & measurable real-world impact",
       },
     ],
   },

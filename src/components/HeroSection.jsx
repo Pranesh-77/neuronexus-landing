@@ -165,25 +165,22 @@ export default function HeroSection() {
     const exitTween = reduced
       ? null
       : gsap.to(contentRef.current, {
-          scale: 0.95,
-          y: -28,
-          opacity: 0.72,
+          scale: 0.94,
+          y: -40,
+          opacity: 0.4,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: 0.65,
+            scrub: 0.6,
           },
         });
 
     const titleEl = document.getElementById("hero-title");
     const sectionEl = sectionRef.current;
-    const isTouch =
-      window.matchMedia("(pointer: coarse)").matches ||
-      navigator.maxTouchPoints > 0;
     let cleanupTilt = null;
-    if (titleEl && sectionEl && !reduced && !isTouch) {
+    if (titleEl && sectionEl && !reduced) {
       gsap.set(titleEl, { transformPerspective: 1200, transformStyle: "preserve-3d" });
       const rotX = gsap.quickTo(titleEl, "rotateX", { duration: 0.45, ease: "power3.out" });
       const rotY = gsap.quickTo(titleEl, "rotateY", { duration: 0.45, ease: "power3.out" });

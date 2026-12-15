@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { animateKineticSectionHeader, prefersReducedMotion } from "../utils/heistMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,8 +38,10 @@ const TIMELINE_CHECKPOINTS = [
 
 export default function TimelineSection() {
   const sectionRef = useRef(null);
+  const headerRef = useRef(null);
   const laserRef = useRef(null);
   const plateRefs = useRef([]);
+  const [activeIdx, setActiveIdx] = useState(-1);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -46,6 +49,11 @@ export default function TimelineSection() {
     if (!section || !laser) return undefined;
 
     const ctx = gsap.context(() => {
+      animateKineticSectionHeader({
+        root: headerRef.current,
+        trigger: headerRef.current,
+      });
+
       gsap.fromTo(
         laser,
         { scaleY: 0 },
@@ -57,28 +65,45 @@ export default function TimelineSection() {
             trigger: section,
             start: "top 65%",
             end: "bottom 75%",
-            scrub: true,
+            scrub: 0.6,
           },
         }
       );
 
-      plateRefs.current.forEach((plate) => {
+      plateRefs.current.forEach((plate, idx) => {
         if (!plate) return;
-        gsap.fromTo(
-          plate,
-          { x: -18, opacity: 0.55 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.45,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: plate,
-              start: "top 78%",
-              toggleActions: "play none none reverse",
+        if (!prefersReducedMotion()) {
+          gsap.fromTo(
+            plate,
+            {
+              scale: 0.96,
+              rotateX: 12,
+              opacity: 0.55,
+              transformPerspective: 1200,
+              transformOrigin: "50% 0%",
             },
-          }
-        );
+            {
+              scale: 1.02,
+              rotateX: 0,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: plate,
+                start: "top 85%",
+                end: "top 55%",
+                scrub: 0.6,
+              },
+            }
+          );
+        }
+
+        ScrollTrigger.create({
+          trigger: plate,
+          start: "top 65%",
+          end: "bottom 45%",
+          onEnter: () => setActiveIdx(idx),
+          onEnterBack: () => setActiveIdx(idx),
+        });
       });
     }, section);
 
@@ -93,13 +118,16 @@ export default function TimelineSection() {
     >
       <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div className="mb-14 border-b-2 border-[#26262C] pb-6">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#E50914] mb-2">
+        <div ref={headerRef} className="mb-14 border-b-2 border-[#26262C] pb-6">
+          <p className="kinetic-subtext font-mono text-xs uppercase tracking-[0.24em] text-[#E50914] mb-2">
             DOSSIER 04 // 8-HOUR HEIST EXECUTION
           </p>
-          <h2 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">
-            Sprint Timeline &amp; Checkpoints
-          </h2>
+          <div className="overflow-hidden">
+            <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-white">
+              Sprint Timeline &amp; Checkpoints
+            </h2>
+          </div>
+          <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#E50914]" />
         </div>
 
         {/* Vertical Steel Conduit Rail + Armor Plates */}
@@ -140,8 +168,14 @@ export default function TimelineSection() {
                   <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#E50914]">
                     {cp.code}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] bg-[#111114] border border-[#26262C] text-[#22C55E] px-2 py-0.5">
-                    STATUS // ARMED
+                  <span
+                    className={`font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-0.5 border transition-colors duration-200 ${
+                      activeIdx === idx
+                        ? "bg-[#E50914] border-[#E50914] text-white shadow-[0_0_12px_rgba(229,9,20,0.8)]"
+                        : "bg-[#111114] border-[#26262C] text-[#A1A1AA]"
+                    }`}
+                  >
+                    {activeIdx === idx ? "ACTIVE CHECKPOINT" : "SCHEDULED"}
                   </span>
                 </div>
                 <h3 className="font-display text-xl sm:text-2xl font-black uppercase text-white mb-2">
