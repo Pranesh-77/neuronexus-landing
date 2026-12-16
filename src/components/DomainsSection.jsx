@@ -92,37 +92,37 @@ export default function DomainsSection({ onOpenRegister }) {
       id="domains"
       className="relative overflow-x-clip bg-[#070709]"
     >
-      {/* #F3EFE6 Royal Mint Paper Problem Domains Band */}
+      {/* #D90A14 Dali Jumpsuit Crimson Problem Domains Band */}
       <div
-        className="relative bg-[#F3EFE6] text-[#111115] py-20 sm:py-24 px-4 sm:px-6 lg:px-8"
+        className="relative bg-[#D90A14] text-[#FFFFFF] py-20 sm:py-24 px-4 sm:px-6 lg:px-8"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(17, 17, 21, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 21, 0.045) 1px, transparent 1px)",
+            "linear-gradient(rgba(11, 11, 13, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 11, 13, 0.14) 1px, transparent 1px)",
           backgroundSize: "32px 32px",
         }}
       >
         <div className="max-w-7xl mx-auto">
-          {/* Top Header Row + Crimson Ink Stamp Badge */}
+          {/* Top Header Row + Dark Ink Stamp Badge */}
           <div
             ref={headerRef}
-            className="mb-12 pb-6 border-b border-[#111115]/15 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6"
+            className="mb-12 pb-6 border-b-2 border-[#0B0B0D] flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6"
           >
             <div>
-              <p className="kinetic-subtext font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#52525B] mb-2">
-                02. SECTION 02 // ROYAL MINT SECTORS
+              <p className="kinetic-subtext font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#0B0B0D] mb-2">
+                DOSSIER 02 // TARGET SECTORS
               </p>
               <div className="overflow-hidden">
-                <h2 className="kinetic-line font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-[-0.03em] text-[#0B0B0D]">
+                <h2 className="kinetic-line font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-[-0.03em] text-[#FFFFFF]">
                   Problem Domains
                 </h2>
               </div>
-              <p className="kinetic-subtext mt-3 max-w-2xl text-sm sm:text-base text-[#3F3F46] leading-relaxed">
+              <p className="kinetic-subtext mt-3 max-w-2xl text-sm sm:text-base text-[#F4F4F5] leading-relaxed">
                 {domains.subheading}
               </p>
             </div>
 
             <div className="kinetic-subtext shrink-0 self-start lg:self-end">
-              <div className="inline-flex flex-col items-start rounded-[4px] border-2 border-[#D90429] bg-[#F3EFE6]/90 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#D90429] -rotate-2 shadow-[2px_3px_0px_rgba(217,4,41,0.25)]">
+              <div className="inline-flex flex-col items-start rounded-[2px] border-2 border-[#0B0B0D] bg-[#0B0B0D] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFFFF] -rotate-2 shadow-[4px_4px_0px_rgba(11,11,13,0.45)]">
                 <span>{domains.eyebrow}</span>
               </div>
             </div>
@@ -142,28 +142,28 @@ export default function DomainsSection({ onOpenRegister }) {
                 <article
                   key={domain.id}
                   onClick={() => handleOpenBlueprint(domain)}
-                  className="mint-domain-card group flex flex-col rounded-xl border-2 border-[#D90429] bg-[#FAF7F0] p-6 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+                  className="mint-domain-card group flex flex-col rounded-[2px] border-2 border-[#0B0B0D] bg-[#0B0B0D] hover:bg-[#121216] p-6 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
                   style={{
-                    boxShadow: "0 5px 0 #D90429, 0 14px 28px rgba(17, 17, 21, 0.08)",
+                    boxShadow: "6px 6px 0px #0B0B0D",
                   }}
                 >
-                  {/* Card Top Meta Row: Target Codename + Solid Crimson Clearance Pill */}
+                  {/* Card Top Meta Row: Target Codename + Bullion Gold Clearance Badge */}
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#D90429]">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#E50914]">
                       {domain.codename}
                     </span>
-                    <span className="inline-flex items-center rounded-full bg-[#D90429] px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white shrink-0">
+                    <span className="inline-flex items-center rounded-[2px] border border-[#D4AF37] bg-[#18181D] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#D4AF37] shrink-0">
                       {shortTier}
                     </span>
                   </div>
 
                   {/* Card Heading */}
-                  <h3 className="mt-3.5 font-display text-2xl sm:text-[1.6rem] font-black uppercase leading-[1.08] tracking-[-0.02em] text-[#0B0B0D]">
+                  <h3 className="mt-3.5 font-display text-2xl sm:text-[1.6rem] font-black uppercase leading-[1.08] tracking-[-0.02em] text-[#FFFFFF]">
                     {domain.title}
                   </h3>
 
                   {/* Summary */}
-                  <p className="mt-2.5 text-sm text-[#3F3F46] leading-relaxed">
+                  <p className="mt-2.5 text-sm text-[#D4D4D8] leading-relaxed">
                     {domain.summary}
                   </p>
 
@@ -172,14 +172,14 @@ export default function DomainsSection({ onOpenRegister }) {
                     {domain.techTags?.slice(0, 4).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-[4px] border border-[#0B0B0D]/15 bg-[#ECE6DA] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#18181B]"
+                        className="rounded-[2px] border border-[#2E2E36] bg-[#18181D] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#F4F4F5]"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  {/* Full-Width Obsidian Action Button */}
+                  {/* Full-Width Crimson Action Button */}
                   <div className="mt-auto pt-6">
                     <button
                       type="button"
@@ -187,7 +187,7 @@ export default function DomainsSection({ onOpenRegister }) {
                         e.stopPropagation();
                         handleOpenBlueprint(domain);
                       }}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B0B0D] px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors duration-200 group-hover:bg-[#D90429] cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-[2px] border-2 border-[#E50914] bg-[#E50914] px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#FFFFFF] transition-colors duration-200 hover:border-[#D4AF37] cursor-pointer"
                     >
                       <span>INSPECT BLUEPRINT</span>
                       <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -43,19 +43,41 @@ function SponsorVaultPlaque({ partner, isTitleTier, onOpenModal }) {
       target={isOpenSlot ? undefined : "_blank"}
       rel={isOpenSlot ? undefined : "noreferrer"}
       onClick={handleClick}
-      className={`group relative block rounded-[2px] border-2 border-[#0B0B0D] border-l-4 border-l-[#E50914] bg-[#FFFFFF] ${
+      className={`group relative block rounded-[2px] border-2 border-[#0B0B0D] bg-[#0B0B0D] ${
         isTitleTier ? "p-7 sm:p-9" : "p-6"
-      } overflow-hidden transition-[box-shadow,border-color] duration-200 shadow-[5px_5px_0px_#0B0B0D] hover:shadow-[6px_6px_0px_#E50914]`}
+      } overflow-hidden transition-[box-shadow,border-color] duration-200 shadow-[6px_6px_0px_#0B0B0D]`}
       style={{ transformStyle: "preserve-3d" }}
     >
       {/* Riveted Corner Plates */}
-      <span className="absolute top-2 right-2 w-1.5 h-1.5 bg-[#0B0B0D]/30 group-hover:bg-[#E50914]" aria-hidden="true" />
-      <span className="absolute bottom-2 right-2 w-1.5 h-1.5 bg-[#0B0B0D]/30 group-hover:bg-[#E50914]" aria-hidden="true" />
+      <span
+        className={`absolute top-2 left-2 w-1.5 h-1.5 ${
+          isTitleTier ? "bg-[#D4AF37]" : "bg-[#E50914]"
+        }`}
+        aria-hidden="true"
+      />
+      <span
+        className={`absolute top-2 right-2 w-1.5 h-1.5 ${
+          isTitleTier ? "bg-[#D4AF37]" : "bg-[#E50914]"
+        }`}
+        aria-hidden="true"
+      />
+      <span
+        className={`absolute bottom-2 left-2 w-1.5 h-1.5 ${
+          isTitleTier ? "bg-[#D4AF37]" : "bg-[#E50914]"
+        }`}
+        aria-hidden="true"
+      />
+      <span
+        className={`absolute bottom-2 right-2 w-1.5 h-1.5 ${
+          isTitleTier ? "bg-[#D4AF37]" : "bg-[#E50914]"
+        }`}
+        aria-hidden="true"
+      />
 
       {/* Diagonal Metallic Sheen Sweep */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-[#0B0B0D]/[0.05] to-transparent skew-x-[-20deg]"
+        className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/[0.06] to-transparent skew-x-[-20deg]"
       />
 
       <div className="relative z-10 flex flex-col justify-between h-full gap-5" style={{ transformStyle: "preserve-3d" }}>
@@ -63,42 +85,50 @@ function SponsorVaultPlaque({ partner, isTitleTier, onOpenModal }) {
           <div
             className={`rounded-[2px] border-2 flex items-center justify-center ${
               isTitleTier
-                ? "w-14 h-14 bg-[#F3EFE6] border-[#0B0B0D] text-[#E50914]"
-                : "w-11 h-11 bg-[#F3EFE6] border-[#0B0B0D] text-[#0B0B0D] group-hover:text-[#E50914]"
+                ? "w-14 h-14 bg-[#121216] border-[#D4AF37] text-[#D4AF37]"
+                : "w-11 h-11 bg-[#121216] border-[#E50914] text-[#E50914]"
             }`}
             style={{ transform: "translateZ(30px)" }}
           >
             <Building2 className={isTitleTier ? "w-6 h-6" : "w-5 h-5"} />
           </div>
 
-          <span className="px-2.5 py-1 rounded-[2px] font-mono text-[10px] font-bold uppercase tracking-[0.18em] border border-[#0B0B0D] bg-[#F3EFE6] text-[#E50914]">
+          <span
+            className={`px-2.5 py-1 rounded-[2px] font-mono text-[10px] font-bold uppercase tracking-[0.18em] border ${
+              isTitleTier
+                ? "border-[#D4AF37]/60 bg-[#121216] text-[#D4AF37]"
+                : "border-[#E50914]/60 bg-[#121216] text-[#E50914]"
+            }`}
+          >
             {isOpenSlot ? "SLOT OPEN // INQUIRE" : "VERIFIED PARTNER"}
           </span>
         </div>
 
         <div style={{ transform: "translateZ(18px)" }}>
           <h4
-            className={`font-display font-black uppercase tracking-tight text-[#0B0B0D] group-hover:text-[#E50914] transition-colors ${
+            className={`font-display font-black uppercase tracking-tight text-[#FFFFFF] ${
               isTitleTier ? "text-2xl sm:text-3xl" : "text-xl"
             }`}
           >
             {partner.name}
           </h4>
-          <p className="text-xs sm:text-sm text-[#3F3F46] mt-1.5 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#A1A1AA] mt-1.5 leading-relaxed">
             {partner.tagline}
           </p>
         </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-[#0B0B0D]/15 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B0B0D]">
+        <div className="flex items-center justify-between pt-3 border-t border-[#26262C] font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#D4D4D8]">
           <span>{isTitleTier ? "ROYAL MINT PATRON" : "VAULT ARCHITECT"}</span>
-          <ExternalLink className="w-3.5 h-3.5 text-[#E50914]" />
+          <ExternalLink className={`w-3.5 h-3.5 ${isTitleTier ? "text-[#D4AF37]" : "text-[#E50914]"}`} />
         </div>
       </div>
 
-      {/* Bottom Crimson Scan-Bar */}
+      {/* Bottom Accent Scan-Bar */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E50914] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out"
+        className={`absolute bottom-0 left-0 right-0 h-[2px] ${
+          isTitleTier ? "bg-[#D4AF37]" : "bg-[#E50914]"
+        } scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out`}
       />
     </a>
   );
@@ -174,37 +204,37 @@ export default function SponsorsSection() {
     <section
       id="sponsors"
       ref={sectionRef}
-      className="relative border-t-2 border-[#0B0B0D] bg-[#F3EFE6] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-x-clip"
+      className="relative border-t-2 border-[#0B0B0D] bg-[#D90A14] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto">
         {/* Masked Header */}
         <div
           ref={headerRef}
-          className="mb-12 border-b-2 border-[#0B0B0D]/20 pb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4"
+          className="mb-12 border-b-2 border-[#0B0B0D] pb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4"
         >
           <div>
-            <p className="kinetic-subtext font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#E50914] mb-2">
+            <p className="kinetic-subtext font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#0B0B0D] mb-2">
               DOSSIER // ALLIES &amp; BACKERS
             </p>
             <div className="overflow-hidden">
-              <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-[#0B0B0D]">
+              <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-[#FFFFFF]">
                 {sponsors?.heading || "Sponsors & Vault Partners"}
               </h2>
             </div>
-            <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#E50914]" />
+            <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#0B0B0D]" />
           </div>
-          <p className="kinetic-subtext text-sm sm:text-base text-[#3F3F46] leading-[1.6] max-w-xl">
+          <p className="kinetic-subtext text-sm sm:text-base text-[#F4F4F5] leading-[1.6] max-w-xl">
             {sponsors?.subheading}
           </p>
         </div>
 
         {/* Row 1: Title Sponsors — 2 Oversized 3D Vault Doors */}
         <div ref={row1Ref} className="mb-10 perspective-1400">
-          <div className="flex items-center justify-between border-b-2 border-[#0B0B0D]/20 pb-2.5 mb-5">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#E50914]">
+          <div className="flex items-center justify-between border-b-2 border-[#0B0B0D] pb-2.5 mb-5">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0B0B0D]">
               TIER 01 // ROYAL MINT PATRONS
             </span>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0B0B0D]">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFFFF]">
               {titleTier.tierCode || "TITLE"}
             </span>
           </div>
@@ -222,11 +252,11 @@ export default function SponsorsSection() {
 
         {/* Row 2: Associate Partners — 3-Column 3D Hardware Plaques */}
         <div ref={row2Ref} className="perspective-1400">
-          <div className="flex items-center justify-between border-b-2 border-[#0B0B0D]/20 pb-2.5 mb-5">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#E50914]">
+          <div className="flex items-center justify-between border-b-2 border-[#0B0B0D] pb-2.5 mb-5">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0B0B0D]">
               TIER 02 // VAULT ARCHITECTS
             </span>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0B0B0D]">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFFFF]">
               {associateTier.tierCode || "ASSOCIATE"}
             </span>
           </div>
