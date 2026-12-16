@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { HEIST_INTRO_OPEN_EVENT } from "../../utils/heistEvents";
 import { playVaultLockChime, playTacticalClick } from "../../utils/soundEngine";
 import { prefersReducedMotion } from "../../utils/heistMotion";
+import PlasmaShaderBackdrop from "./PlasmaShaderBackdrop";
 import "./VaultPreloader.css";
 
 export default function VaultPreloader({ onComplete }) {
@@ -14,10 +15,10 @@ export default function VaultPreloader({ onComplete }) {
   const subLabelRef = useRef(null);
   const counterRef = useRef(null);
   const progressBarRef = useRef(null);
-  const shutterRefs = useRef([]);
   const stageRef = useRef(null);
   const skipBtnRef = useRef(null);
   const telemetryRef = useRef(null);
+  const pointerStateRef = useRef({ active: false, x: 0.5, y: 0.5, intensity: 0 });
 
   const tlRef = useRef(null);
   const finishedRef = useRef(false);
@@ -28,13 +29,26 @@ export default function VaultPreloader({ onComplete }) {
     onComplete?.();
   };
 
-  const runExitShutter = () => {
+  const handlePointerMove = (e) => {
+    const rect = rootRef.current?.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || rect.height <= 0) return;
+    pointerStateRef.current.active = true;
+    pointerStateRef.current.x = (e.clientX - rect.left) / rect.width;
+    pointerStateRef.current.y = (e.clientY - rect.top) / rect.height;
+    pointerStateRef.current.intensity = 1;
+  };
+
+  const handlePointerLeave = () => {
+    pointerStateRef.current.active = false;
+    pointerStateRef.current.intensity = 0;
+  };
+
+  const runExitCurtain = () => {
     if (finishedRef.current) return;
     playVaultLockChime();
     window.dispatchEvent(new CustomEvent(HEIST_INTRO_OPEN_EVENT));
 
     const heroWrapper = document.querySelector(".hero-studio-content");
-    const shutters = shutterRefs.current.filter(Boolean);
     const fadeEls = [
       stageRef.current,
       skipBtnRef.current,
@@ -47,17 +61,17 @@ export default function VaultPreloader({ onComplete }) {
 
     exitTl.to(fadeEls, {
       opacity: 0,
-      duration: 0.2,
+      duration: 0.22,
       ease: "power2.out",
     });
 
     if (heroWrapper) {
       exitTl.fromTo(
         heroWrapper,
-        { scale: 1.05, transformOrigin: "50% 30%" },
+        { scale: 1.04, transformOrigin: "50% 30%" },
         {
           scale: 1,
-          duration: 0.7,
+          duration: 0.68,
           ease: "power3.out",
           clearProps: "transform",
         },
@@ -65,24 +79,23 @@ export default function VaultPreloader({ onComplete }) {
       );
     }
 
-    shutters.forEach((col, i) => {
-      const yTarget = i % 2 === 0 ? -100 : 100;
+    if (rootRef.current) {
       exitTl.to(
-        col,
+        rootRef.current,
         {
-          yPercent: yTarget,
-          duration: 0.65,
+          yPercent: -100,
+          duration: 0.68,
           ease: "power4.inOut",
         },
-        0.08 + i * 0.045
+        0.1
       );
-    });
+    }
   };
 
   useEffect(() => {
     if (prefersReducedMotion()) {
       window.dispatchEvent(new CustomEvent(HEIST_INTRO_OPEN_EVENT));
-      const t = window.setTimeout(finishPreloader, 80);
+      const t = window.setTimeout(finishPreloader, 120);
       return () => window.clearTimeout(t);
     }
 
@@ -102,7 +115,7 @@ export default function VaultPreloader({ onComplete }) {
       const tl = gsap.timeline();
       tlRef.current = tl;
 
-      // Synced 00% -> 100% counter & 2px crimson bottom progress bar (0.0s -> 2.2s)
+      // Synced 00% -> 100% counter & 2px plasma progress bar (0.0s -> 2.2s)
       tl.to(
         proxy,
         {
@@ -122,7 +135,7 @@ export default function VaultPreloader({ onComplete }) {
         0
       );
 
-      // Beat 1 (0.0s -> 1.1s): Precision Emblem & Crimson Glow Pulse
+      // Beat 1 (0.0s -> 1.1s): Precision Emblem & Plasma Aura Pulse
       tl.to(
         logoWrapRef.current,
         {
@@ -136,7 +149,7 @@ export default function VaultPreloader({ onComplete }) {
       ).to(
         glowRef.current,
         {
-          opacity: 0.9,
+          opacity: 0.92,
           scale: 1.08,
           duration: 0.55,
           yoyo: true,
@@ -146,7 +159,7 @@ export default function VaultPreloader({ onComplete }) {
         0.1
       );
 
-      // Beat 2 (1.1s -> 2.2s): Logo Glide + Divider + Masked Title & SVCE Sub-label
+      // Beat 2 (1.1s -> 2.2s): Logo Glide + Divider + Masked Title & KNOW-I SVCE Sub-label
       tl.to(
         logoWrapRef.current,
         {
@@ -185,8 +198,8 @@ export default function VaultPreloader({ onComplete }) {
           1.55
         );
 
-      // Beat 3 (2.2s -> 2.8s+): 0.35s Hold at 100%, then 4-column Architectural Shutter
-      tl.call(runExitShutter, [], 2.55);
+      // Beat 3 (2.55s): Reveal Hero cleanly through the Plasma veil
+      tl.call(runExitCurtain, [], 2.55);
     }, rootRef);
 
     return () => {
@@ -200,31 +213,24 @@ export default function VaultPreloader({ onComplete }) {
     tlRef.current?.kill();
     if (counterRef.current) counterRef.current.textContent = "100%";
     if (progressBarRef.current) progressBarRef.current.style.transform = "scaleX(1)";
-    runExitShutter();
+    runExitCurtain();
   };
 
   return (
     <div
       ref={rootRef}
+      id="heist-preloader"
       className="vault-preloader"
       role="dialog"
       aria-modal="true"
       aria-label="NEURONEXUS 2.0 Preloader"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
     >
-      {/* 4 Staggered Solid Matte-Black Vertical Shutter Columns */}
-      <div className="vault-preloader-shutters" aria-hidden="true">
-        {[0, 1, 2, 3].map((idx) => (
-          <div
-            key={idx}
-            ref={(el) => {
-              shutterRefs.current[idx] = el;
-            }}
-            className={`vault-shutter-col ${
-              idx % 2 === 0 ? "vault-shutter-col--up" : "vault-shutter-col--down"
-            }`}
-          />
-        ))}
-      </div>
+      {/* Full-Viewport Animated Plasma WebGL Fragment Shader (#070203 / #8B0000 / #E50914) */}
+      <PlasmaShaderBackdrop pointerStateRef={pointerStateRef} />
+
+      <div className="vault-plasma-scrim" aria-hidden="true" />
 
       {/* Architectural Corner Ticks */}
       <span className="vault-corner-tick vault-corner-tick--tl" aria-hidden="true" />
@@ -242,7 +248,7 @@ export default function VaultPreloader({ onComplete }) {
         SKIP &gt;&gt;
       </button>
 
-      {/* Center Stage: Exact Logo -> Crimson Divider -> Masked Title */}
+      {/* Center Stage: Infinity Logo -> Plasma Divider -> Masked Title */}
       <div ref={stageRef} className="vault-preloader-stage">
         <div ref={logoWrapRef} className="vault-logo-wrap">
           <div ref={glowRef} className="vault-logo-glow" aria-hidden="true" />
@@ -259,16 +265,16 @@ export default function VaultPreloader({ onComplete }) {
 
         <div className="vault-title-mask">
           <h1 ref={titleRef} className="vault-title-text">
-            NEUR<span className="vault-title-rupee">₹</span>ONEXUS 2.0
+            NEU<span className="vault-title-rupee">₹</span>ONEXUS 2.0
           </h1>
         </div>
 
         <p ref={subLabelRef} className="vault-sub-label">
-          KNOW-I CLUB • DEPT. OF CSE, SVCE
+          KNOW-I SVCE • DEPT. OF CSE
         </p>
       </div>
 
-      {/* Bottom Edge Counter & 2px Crimson Progress Bar */}
+      {/* Bottom Edge Counter & 2px Plasma Progress Bar */}
       <div ref={telemetryRef} className="vault-bottom-telemetry" aria-hidden="true">
         <div className="vault-counter-row">
           <span>INITIALIZING VAULT</span>

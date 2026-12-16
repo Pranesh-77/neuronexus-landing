@@ -69,7 +69,7 @@ export function KnowiCrestLogo({ className = "w-14 h-14" }) {
   return (
     <img
       src="/knowi-logo.png"
-      alt="KNOW-I Technical Society"
+      alt="KNOW-I SVCE"
       className={`aspect-square shrink-0 rounded-full object-contain mix-blend-screen contrast-[1.45] brightness-105 select-none ${className}`}
     />
   );

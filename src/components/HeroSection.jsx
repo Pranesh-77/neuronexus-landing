@@ -1,20 +1,16 @@
 import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
-import { Terminal, ArrowUpRight, ShieldAlert } from "lucide-react";
+import { ArrowRight, Terminal } from "lucide-react";
 import { eventData } from "../data/eventData";
-import {
-  KnowiCrestLogo,
-  SvceBadgeLogo,
-} from "./HeistMotifs";
+import { KnowiCrestLogo, SvceBadgeLogo } from "./HeistMotifs";
 import HeroOperative3D from "./HeroOperative3D";
 import VaultSeamDivider from "./VaultSeamDivider";
-import Tilt3DCard from "./Tilt3DCard";
 import MagneticWrap from "./MagneticWrap";
-import {
-  HEIST_INTRO_OPEN_EVENT,
-  triggerBurstFromEvent,
-} from "../utils/heistEvents";
+import FuzzyText from "./FuzzyText";
+import { triggerBurstFromEvent } from "../utils/heistEvents";
 import { playTacticalClick } from "../utils/soundEngine";
+
+const GHOST_BARS = [34, 52, 44, 70, 88];
 
 function computeTimeLeft(targetIso) {
   const targetMs = new Date(targetIso).getTime();
@@ -36,18 +32,20 @@ function padTwo(val) {
 }
 
 /**
- * Isolated 1-second timer dock so per-second ticks ONLY re-render this small glass box,
- * never re-rendering the surrounding HeroSection, 3D canvas, or flanking operatives.
+ * Isolated 1-second timer glass tile so per-second ticks ONLY re-render this compact card,
+ * keeping HeroOperative3D and the surrounding hero layout locked at 60 FPS.
  */
-function CountdownGlassDock({
+function CountdownGlassTile({
   countdownTarget,
   countdownLabel,
   expiredLabel,
   eventDatesLabel,
+  collegeShort,
   vaultCoordinates,
-  location,
 }) {
-  const [timeLeft, setTimeLeft] = useState(() => computeTimeLeft(countdownTarget));
+  const [timeLeft, setTimeLeft] = useState(() =>
+    computeTimeLeft(countdownTarget)
+  );
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -56,7 +54,7 @@ function CountdownGlassDock({
     return () => clearInterval(timer);
   }, [countdownTarget]);
 
-  const vaultUnits = [
+  const units = [
     { label: "DAYS", value: padTwo(timeLeft.days), isSeconds: false },
     { label: "HOURS", value: padTwo(timeLeft.hours), isSeconds: false },
     { label: "MINS", value: padTwo(timeLeft.minutes), isSeconds: false },
@@ -64,69 +62,59 @@ function CountdownGlassDock({
   ];
 
   return (
-    <div className="mt-6 w-full max-w-2xl perspective-1400">
-      <Tilt3DCard
-        maxTilt={4}
-        className="bg-[#0B0B0D] border-2 border-[#222226] border-t-4 border-t-[#E50914] rounded-[2px] p-4 sm:p-6 overflow-hidden shadow-[6px_6px_0px_#1A1A1E] hover:border-[#E50914] hover:shadow-[6px_6px_0px_#E50914] transition-all duration-200"
-      >
-        {/* Top Monospace Telemetry Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b-2 border-[#E50914]">
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-[0.18em] text-[#FFFFFF] uppercase">
-            <span className="w-2 h-2 bg-[#E50914]" />
-            <span>
-              {timeLeft.expired ? expiredLabel : `EVENT BEGINS IN // ${countdownLabel}`}
-            </span>
-          </div>
-          <span className="font-mono text-[11px] text-[#D4D4D8]">
-            {eventDatesLabel}
-          </span>
+    <div className="flux-countdown-wide">
+      {/* Top Monospace Telemetry Row */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+        <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#D4D4D8]">
+          <span className="h-2 w-2 rounded-full bg-[#E50914] animate-pulse shadow-[0_0_8px_#E50914]" />
+          <span>{timeLeft.expired ? expiredLabel : countdownLabel}</span>
         </div>
+        <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#F59E0B]">
+          {eventDatesLabel} · {collegeShort}
+        </span>
+      </div>
 
-        {/* 4 Solid Matte-Black Steel Digit Wells */}
-        <div className="flex items-stretch justify-between gap-1.5 sm:gap-2.5">
-          {vaultUnits.map((unit, idx) => (
-            <React.Fragment key={unit.label}>
-              <div className="flex-1 min-w-0 bg-[#050505] border-2 border-[#222226] rounded-[2px] px-1.5 py-3 sm:py-4 flex flex-col items-center justify-center">
-                <span
-                  className={`font-mono text-2xl sm:text-4xl lg:text-5xl font-bold tracking-wider tabular-nums leading-none ${
-                    unit.isSeconds ? "text-[#E50914]" : "text-[#FFFFFF]"
-                  }`}
-                >
-                  {unit.value}
-                </span>
-                <span
-                  className={`mt-1.5 font-mono text-[9px] sm:text-[11px] tracking-[0.2em] ${
-                    unit.isSeconds ? "text-[#F59E0B]" : "text-[#A1A1AA]"
-                  }`}
-                >
-                  {unit.label}
-                </span>
+      {/* 4 Balanced Recessed Glass Digit Wells */}
+      <div className="my-3 flex items-stretch justify-between gap-2 sm:gap-3">
+        {units.map((u, idx) => (
+          <React.Fragment key={u.label}>
+            <div className="flex-1 min-w-0 rounded-xl border border-white/[0.09] bg-black/45 px-2 py-2.5 sm:py-3 flex flex-col items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <span
+                className={`font-mono text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wider tabular-nums leading-none ${
+                  u.isSeconds ? "text-[#FF1E27]" : "text-white"
+                }`}
+              >
+                {u.value}
+              </span>
+              <span
+                className={`mt-1.5 font-mono text-[9px] sm:text-[10px] tracking-[0.2em] ${
+                  u.isSeconds ? "text-[#F59E0B]" : "text-white/50"
+                }`}
+              >
+                {u.label}
+              </span>
+            </div>
+
+            {idx < units.length - 1 && (
+              <div
+                aria-hidden="true"
+                className="flex items-center justify-center font-mono text-lg sm:text-xl font-bold text-[#E50914]/75 select-none"
+              >
+                :
               </div>
+            )}
+          </React.Fragment>
+        ))}
+      </div>
 
-              {idx < vaultUnits.length - 1 && (
-                <div
-                  aria-hidden="true"
-                  className="hidden xs:flex sm:flex items-center justify-center font-mono text-lg sm:text-2xl font-bold text-[#E50914] select-none px-0.5"
-                >
-                  :
-                </div>
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-
-        {/* Bottom Coordinates & Venue Row */}
-        <div className="mt-4 pt-3 border-t-2 border-[#222226] flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-[#A1A1AA]">
-          <span className="inline-flex items-center gap-1.5">
-            <Terminal className="w-3.5 h-3.5 text-[#E50914]" />
-            {vaultCoordinates}
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-[#D4D4D8]">
-            <ShieldAlert className="w-3.5 h-3.5 text-[#FF1E27]" />
-            {location}
-          </span>
-        </div>
-      </Tilt3DCard>
+      {/* Bottom Protocol & Coordinates Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/[0.08] font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
+        <span className="inline-flex items-center gap-1.5">
+          <Terminal className="h-3 w-3 text-[#E50914]" />
+          <span>08-Hour On-Campus Sprint</span>
+        </span>
+        <span className="text-white/40">{vaultCoordinates}</span>
+      </div>
     </div>
   );
 }
@@ -135,39 +123,18 @@ export default function HeroSection() {
   const { hero, eventMeta } = eventData;
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
-  const headlineRef = useRef(null);
-  const editionRef = useRef(null);
 
   useEffect(() => {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const headlineParts = [headlineRef.current, editionRef.current].filter(Boolean);
-
-    const revealHeadline = () => {
-      if (reduced) {
-        gsap.set(headlineParts, { yPercent: 0 });
-        return;
-      }
-      gsap.set(headlineParts, { yPercent: 110 });
-      gsap.to(headlineParts, {
-        yPercent: 0,
-        duration: 1.15,
-        stagger: 0.08,
-        ease: "power4.out",
-        overwrite: true,
-      });
-    };
-
-    gsap.set(headlineParts, { yPercent: 110 });
-    window.addEventListener(HEIST_INTRO_OPEN_EVENT, revealHeadline);
 
     const exitTween = reduced
       ? null
       : gsap.to(contentRef.current, {
-          scale: 0.94,
-          y: -40,
-          opacity: 0.4,
+          scale: 0.96,
+          y: -32,
+          opacity: 0.45,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -181,16 +148,25 @@ export default function HeroSection() {
     const sectionEl = sectionRef.current;
     let cleanupTilt = null;
     if (titleEl && sectionEl && !reduced) {
-      gsap.set(titleEl, { transformPerspective: 1200, transformStyle: "preserve-3d" });
-      const rotX = gsap.quickTo(titleEl, "rotateX", { duration: 0.45, ease: "power3.out" });
-      const rotY = gsap.quickTo(titleEl, "rotateY", { duration: 0.45, ease: "power3.out" });
+      gsap.set(titleEl, {
+        transformPerspective: 1200,
+        transformStyle: "preserve-3d",
+      });
+      const rotX = gsap.quickTo(titleEl, "rotateX", {
+        duration: 0.45,
+        ease: "power3.out",
+      });
+      const rotY = gsap.quickTo(titleEl, "rotateY", {
+        duration: 0.45,
+        ease: "power3.out",
+      });
 
       const onMove = (e) => {
         const rect = sectionEl.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        rotX(-ny * 8);
-        rotY(nx * 10);
+        rotX(-ny * 5);
+        rotY(nx * 6);
       };
       const onLeave = () => {
         rotX(0);
@@ -206,10 +182,8 @@ export default function HeroSection() {
 
     return () => {
       cleanupTilt?.();
-      window.removeEventListener(HEIST_INTRO_OPEN_EVENT, revealHeadline);
       exitTween?.scrollTrigger?.kill();
       exitTween?.kill();
-      gsap.killTweensOf(headlineParts);
     };
   }, []);
 
@@ -224,86 +198,150 @@ export default function HeroSection() {
       aria-labelledby="hero-title"
     >
       <div className="hero-studio-glow" aria-hidden="true" />
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 pt-7 sm:px-8 sm:pt-9">
-        <div className="flex items-center gap-3">
-          <KnowiCrestLogo className="h-11 w-11 sm:h-14 sm:w-14" />
-          <div className="font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-[#D4D4D8] sm:text-[10px]">
-            <div>{eventMeta.organizerFull}</div>
-            <div className="text-[#FF1E27]">{eventMeta.operationCode}</div>
-          </div>
-        </div>
-        <div className="hero-metadata-rail hidden text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-[#D4D4D8] sm:block">
-          <div>{eventMeta.department}</div>
-          <div>{eventMeta.collegeShort} · {eventMeta.organizer}</div>
-        </div>
-        <SvceBadgeLogo />
+      <div className="flux-hero-scrim" aria-hidden="true" />
+      <div className="flux-hero-rules" aria-hidden="true">
+        <span />
+        <span />
+        <span />
       </div>
 
-      <div ref={contentRef} className="hero-studio-content relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-4 pb-8 pt-10 text-center sm:px-8">
-        <div className="hero-operative-anchor" aria-hidden="true">
-          <div className="hero-operative">
-            <HeroOperative3D triggerSelector="#hero" />
-          </div>
+      {/* Right-anchored 3D Operative centerpiece so copy stays razor-sharp on the left */}
+      <div className="flux-hero-operative-anchor" aria-hidden="true">
+        <div className="hero-operative">
+          <HeroOperative3D triggerSelector="#hero" />
         </div>
-        <div className="relative z-[1] w-full">
-          <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.32em] text-[#F59E0B] sm:text-[11px]">
-            {eventMeta.organizer} · {eventMeta.collegeShort} · {eventMeta.department}
-          </p>
-          <h1 id="hero-title" className="hero-headline">
-            <span className="hero-headline-mask">
-              <span className="hero-headline-line" ref={headlineRef}>
-                {hero.titleLeft}
-                <span className="hero-headline-rupee">{hero.titleRupee}</span>
-                {hero.titleRight}
-              </span>
-            </span>
-            <span className="hero-edition-mask">
-              <span className="hero-edition-line" ref={editionRef}>
-                {hero.editionBadge}
-              </span>
-            </span>
-          </h1>
-          <p className="mt-5 font-display text-base uppercase tracking-[0.1em] text-[#F8FAFC] sm:text-xl md:text-2xl">
-            {hero.tagline}
-          </p>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-            {hero.subCopy}
-          </p>
+      </div>
 
-          <div className="mx-auto mt-7 w-full max-w-2xl">
-            <CountdownGlassDock
-              countdownTarget={eventMeta.countdownTarget}
-              countdownLabel={hero.countdownLabel}
-              expiredLabel={hero.expiredLabel}
-              eventDatesLabel={eventMeta.eventDatesLabel}
-              vaultCoordinates={eventMeta.vaultCoordinates}
-              location={eventMeta.location}
-            />
+      <div ref={contentRef} className="flux-hero-shell">
+        <div className="flux-hero-inner">
+          {/* Left Editorial Column (Compact KNOW-I x SVCE lockup + bigger FuzzyText title) */}
+          <div className="flux-hero-lead">
+            <div className="flux-hero-note flex-wrap gap-3 sm:gap-4 pb-1">
+              <div className="flex items-center gap-2.5">
+                <KnowiCrestLogo className="h-9 w-9 sm:h-10 sm:w-10 shrink-0" />
+                <div className="font-mono text-[9.5px] uppercase leading-snug tracking-[0.16em] text-[#D4D4D8]">
+                  <div className="text-white/55">Organized By</div>
+                  <div className="font-semibold text-white">
+                    {eventMeta.organizerFull}
+                  </div>
+                </div>
+              </div>
+              <span className="hidden sm:inline-block h-5 w-px bg-white/15" aria-hidden="true" />
+              <SvceBadgeLogo className="h-6 sm:h-7 w-auto" />
+            </div>
+
+            <div className="mt-3">
+              <div id="hero-title" aria-label="NEURONEXUS 2.0" className="overflow-visible">
+                <FuzzyText
+                  segments={[
+                    { text: hero.titleLeft, color: "#F8FAFC" },
+                    { text: hero.titleRupee, color: "#E50914" },
+                    { text: `${hero.titleRight} `, color: "#F8FAFC" },
+                    { text: hero.editionBadge, color: "#F59E0B" },
+                  ]}
+                  fontSize="clamp(3.3rem, 7.1vw, 6.5rem)"
+                  fontWeight={700}
+                  fontFamily="Oswald, 'Bebas Neue', sans-serif"
+                  enableHover={true}
+                  baseIntensity={0.07}
+                  hoverIntensity={0.44}
+                  fuzzRange={20}
+                  direction="both"
+                  transitionDuration={180}
+                  clickEffect={true}
+                  glitchMode={true}
+                  glitchInterval={3600}
+                  glitchDuration={180}
+                  className="pointer-events-auto"
+                >
+                  {`${hero.titleLeft}${hero.titleRupee}${hero.titleRight} ${hero.editionBadge}`}
+                </FuzzyText>
+              </div>
+
+              <h1 className="flux-hero-title">
+                Assemble Your Crew
+                <br />
+                Crack the <em>Vault</em>
+              </h1>
+            </div>
+
+            <p className="flux-hero-sub">{hero.subCopy}</p>
+
+            <div className="flux-hero-cta-row">
+              <MagneticWrap strength={0.2}>
+                <a
+                  href={eventMeta.registrationUrl}
+                  target={regTarget}
+                  rel={regRel}
+                  onClick={(event) => {
+                    playTacticalClick();
+                    triggerBurstFromEvent(event, 18, true);
+                  }}
+                  className="flux-btn-crimson"
+                >
+                  <span>{hero.primaryCta.label}</span>
+                  <span className="flux-go-dot" aria-hidden="true">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </a>
+              </MagneticWrap>
+
+              <a
+                href={hero.secondaryCta.href}
+                onClick={playTacticalClick}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D4D4D8] transition-colors hover:border-[#E50914]/60 hover:text-white"
+              >
+                {hero.secondaryCta.label}
+              </a>
+            </div>
+
+            {/* Wide Frosted Glass Live Countdown Dock */}
+            <div className="flux-hero-stats">
+              <CountdownGlassTile
+                countdownTarget={eventMeta.countdownTarget}
+                countdownLabel={hero.countdownLabel}
+                expiredLabel={hero.expiredLabel}
+                eventDatesLabel={eventMeta.eventDatesLabel}
+                collegeShort={eventMeta.collegeShort}
+                vaultCoordinates={eventMeta.vaultCoordinates}
+              />
+            </div>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <MagneticWrap strength={0.2}>
-              <a
-                href={eventMeta.registrationUrl}
-                target={regTarget}
-                rel={regRel}
-                onClick={(event) => {
-                  playTacticalClick();
-                  triggerBurstFromEvent(event, 18, true);
-                }}
-                className="hero-register-cta inline-flex items-center gap-2 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white sm:px-8 sm:text-sm"
-              >
-                {hero.primaryCta.label}
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </MagneticWrap>
-            <a
-              href={hero.secondaryCta.href}
-              onClick={playTacticalClick}
-              className="inline-flex items-center gap-2 border border-white/20 bg-[#101015]/75 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#D4D4D8] transition-colors hover:border-[#FF1E27]/65 hover:text-white sm:px-7 sm:text-sm"
-            >
-              {hero.secondaryCta.label}
-            </a>
+          {/* Right Atmospheric Ghost Telemetry Panel (>= 1120px) */}
+          <aside className="flux-hero-ghost" aria-hidden="true">
+            <div className="flex items-end gap-4">
+              <div className="flux-ghost-bars">
+                {GHOST_BARS.map((h, i) => (
+                  <span key={i} style={{ height: `${h}%` }} />
+                ))}
+              </div>
+              <p className="text-[11px] leading-snug">
+                <strong className="block font-display text-[22px] font-semibold tracking-tight text-white/55">
+                  PHASE 01
+                </strong>
+                Free Crew Entry
+                <br />
+                Open Now
+              </p>
+            </div>
+            <h2 className="mt-7 font-display text-[22px] font-medium tracking-tight text-white/40">
+              Crack Real Blueprints
+            </h2>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-white/30">
+              {hero.tagline}
+            </p>
+          </aside>
+        </div>
+
+        {/* Bottom Architectural Watermark & Telemetry Strip */}
+        <div className="flux-hero-foot">
+          <span className="flux-hero-watermark" aria-hidden="true">
+            NN 2.0
+          </span>
+
+          <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 ml-auto">
+            <span>{eventMeta.vaultCoordinates}</span>
           </div>
         </div>
       </div>

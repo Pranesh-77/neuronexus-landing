@@ -149,7 +149,7 @@ function VaultCoreScrollCanvas() {
     const sparkCanvas = sparkCanvasRef.current;
     if (!wrapper || !sticky || !stage || !canvas || !sparkCanvas) return undefined;
 
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const ctx = canvas.getContext("2d", { alpha: true });
     const sparkCtx = sparkCanvas.getContext("2d", { alpha: true });
     if (!ctx || !sparkCtx) return undefined;
 
@@ -255,16 +255,22 @@ function VaultCoreScrollCanvas() {
       const drawX = (stageW - drawW) * 0.5;
       const drawY = (stageH - drawH) * 0.5;
 
+      ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, stageW, stageH);
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
-      ctx.fillStyle = "#000000";
-      ctx.fillRect(0, 0, stageW, stageH);
       ctx.drawImage(img, drawX, drawY, drawW, drawH);
 
-      // Feather corner watermark to #000000 so mix-blend-mode: lighten dissolves cleanly into #060608
+      // Match near-black studio backdrop pixels to the exact #070709 root canvas
+      ctx.globalCompositeOperation = "lighten";
+      ctx.fillStyle = "#070709";
+      ctx.fillRect(0, 0, stageW, stageH);
+
+      // Erase corner watermark cleanly to transparent alpha
       const badgeX = drawX + drawW * 0.915;
       const badgeY = drawY + drawH * 0.86;
       const badgeR = Math.max(18, drawW * 0.11);
+      ctx.globalCompositeOperation = "destination-out";
       const badgeMask = ctx.createRadialGradient(
         badgeX,
         badgeY,
@@ -273,11 +279,35 @@ function VaultCoreScrollCanvas() {
         badgeY,
         badgeR
       );
-      badgeMask.addColorStop(0, "#000000");
+      badgeMask.addColorStop(0, "rgba(0, 0, 0, 1)");
       badgeMask.addColorStop(0.65, "rgba(0, 0, 0, 0.94)");
       badgeMask.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = badgeMask;
-      ctx.fillRect(badgeX - badgeR, badgeY - badgeR, badgeR * 2, badgeR * 2);
+      ctx.beginPath();
+      ctx.arc(badgeX, badgeY, badgeR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dissolve outer frame edges softly into full alpha transparency
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.save();
+      const maskCx = stageW * 0.5;
+      const maskCy = stageH * 0.5;
+      const maskRx = stageW * 0.49;
+      const maskRy = stageH * 0.48;
+      ctx.translate(maskCx, maskCy);
+      ctx.scale(1, maskRy / Math.max(1, maskRx));
+      const edgeMask = ctx.createRadialGradient(0, 0, maskRx * 0.46, 0, 0, maskRx);
+      edgeMask.addColorStop(0, "rgba(0, 0, 0, 1)");
+      edgeMask.addColorStop(0.64, "rgba(0, 0, 0, 0.9)");
+      edgeMask.addColorStop(0.86, "rgba(0, 0, 0, 0.28)");
+      edgeMask.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = edgeMask;
+      ctx.beginPath();
+      ctx.arc(0, 0, maskRx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.globalCompositeOperation = "source-over";
 
       lastDrawnIndexRef.current = actualIndex;
     };
@@ -1009,17 +1039,27 @@ function VaultCoreScrollCanvas() {
   return (
     <div
       ref={wrapperRef}
-      className="relative w-full bg-[#060608]"
+      className="relative w-full bg-transparent"
       style={{ height: reducedMotion ? "auto" : "280vh" }}
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex w-full flex-col items-center justify-center overflow-hidden bg-[#060608] px-4 py-16 sm:px-8 sm:py-20"
+        className="sticky top-0 flex w-full flex-col items-center justify-center overflow-hidden bg-transparent px-4 py-16 sm:px-8 sm:py-20"
         style={{
           height: reducedMotion ? "auto" : "100vh",
           minHeight: reducedMotion ? "520px" : undefined,
         }}
       >
+        {/* Subtle ambient red-gold atmosphere blending the vault bar into #070709 + grid */}
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 58% 46% at 50% 50%, rgba(229, 9, 20, 0.055), rgba(245, 158, 11, 0.025) 45%, transparent 76%)",
+          }}
+          aria-hidden="true"
+        />
+
         {/* Full-Size Transparent Spark & Bokeh Overlay Canvas (Stays Crisp Above Vault, Below Foreground HUD) */}
         <canvas
           ref={sparkCanvasRef}
@@ -1037,10 +1077,9 @@ function VaultCoreScrollCanvas() {
             className="absolute inset-0"
             style={{
               WebkitMaskImage:
-                "radial-gradient(ellipse 70% 68% at 50% 50%, #000 50%, rgba(0, 0, 0, 0.65) 74%, transparent 94%)",
+                "radial-gradient(ellipse 68% 66% at 50% 50%, #000 46%, rgba(0, 0, 0, 0.58) 72%, transparent 94%)",
               maskImage:
-                "radial-gradient(ellipse 70% 68% at 50% 50%, #000 50%, rgba(0, 0, 0, 0.65) 74%, transparent 94%)",
-              mixBlendMode: "lighten",
+                "radial-gradient(ellipse 68% 66% at 50% 50%, #000 46%, rgba(0, 0, 0, 0.58) 72%, transparent 94%)",
               filter: "none",
             }}
             aria-hidden="true"
@@ -1056,14 +1095,14 @@ function VaultCoreScrollCanvas() {
         {/* Centered Sequential Center-Stage Overlay Stack */}
         <div className="pointer-events-none absolute inset-0 z-[3] flex items-center justify-center px-4">
           <div className="relative flex min-h-[300px] w-full max-w-6xl items-center justify-center text-center sm:min-h-[360px]">
-            {/* Strengthened Radial Dark #060608 Scrim */}
+            {/* Strengthened Radial Dark #070709 Scrim */}
             <div
               ref={scrimRef}
               className="pointer-events-none absolute inset-x-0 -inset-y-12 -z-10"
               style={{
                 opacity: reducedMotion ? 1 : 0,
                 background:
-                  "radial-gradient(ellipse at center, rgba(6, 6, 8, 0.82) 0%, rgba(6, 6, 8, 0.45) 56%, transparent 82%)",
+                  "radial-gradient(ellipse at center, rgba(7, 7, 9, 0.76) 0%, rgba(7, 7, 9, 0.36) 56%, transparent 82%)",
               }}
               aria-hidden="true"
             />

@@ -3,8 +3,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Clock, MapPin, Trophy, Users } from "lucide-react";
 import { eventData } from "../data/eventData";
-import { OrigamiBirdSVG } from "./HeistCharacters";
 import ProfessorModel3D from "./ProfessorModel3D";
+import TextPressure from "./TextPressure";
+import TypingText from "./TypingText";
 import { animateRevealStagger, HEIST_MOTION } from "../utils/heistMotion";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,21 +17,13 @@ const STAT_ICONS = {
   trophy: Trophy,
 };
 
-function getWordTone(word) {
-  if (/know-i|vault/i.test(word)) return "about-word-gold";
-  if (/hackathon|heist|crew|sprint/i.test(word)) return "about-word-red";
-  return "";
-}
-
 function formatInteger(value) {
   return new Intl.NumberFormat("en-IN").format(Math.round(value));
 }
 
 export default function AboutSection() {
-  const { about, eventMeta } = eventData;
+  const { about } = eventData;
   const sectionRef = useRef(null);
-  const missionRef = useRef(null);
-  const telemetryRef = useRef(null);
   const metricValueRefs = useRef([]);
 
   useEffect(() => {
@@ -40,12 +33,9 @@ export default function AboutSection() {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const words = section.querySelectorAll(".about-word-ink");
     const metricNodes = metricValueRefs.current.filter(Boolean);
-    const latitude = eventMeta.vaultCoordinates.split("·")[0].trim();
 
     if (reduced) {
-      gsap.set(words, { opacity: 1 });
       metricNodes.forEach((node) => {
         node.textContent = node.dataset.finalValue;
       });
@@ -71,34 +61,6 @@ export default function AboutSection() {
         duration: HEIST_MOTION.cardDuration,
         stagger: HEIST_MOTION.stagger,
         start: HEIST_MOTION.scrollStart,
-      });
-
-      gsap.fromTo(
-        words,
-        { opacity: 0 },
-        {
-          opacity: 1,
-          stagger: 0.028,
-          ease: "none",
-          scrollTrigger: {
-            trigger: missionRef.current,
-            start: "top 78%",
-            end: "bottom 48%",
-            scrub: 0.7,
-          },
-        }
-      );
-
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (self) => {
-          if (!telemetryRef.current) return;
-          const depth = String(Math.round(self.progress * 100)).padStart(2, "0");
-          telemetryRef.current.textContent =
-            `LAT ${latitude} // VAULT_DEPTH ${depth}%`;
-        },
       });
 
       metricNodes.forEach((node, index) => {
@@ -134,10 +96,7 @@ export default function AboutSection() {
     }, section);
 
     return () => context.revert();
-  }, [eventMeta.vaultCoordinates]);
-
-  const words = about.lead.split(/(\s+)/);
-  const latitude = eventMeta.vaultCoordinates.split("·")[0].trim();
+  }, []);
 
   return (
     <section
@@ -146,37 +105,24 @@ export default function AboutSection() {
       className="relative border-b border-white/10 bg-[#070709]/65"
       aria-labelledby="about-heading"
     >
-      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
+      <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-28">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div className="order-2 lg:order-1 lg:col-span-7">
             <header className="mb-9">
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F59E0B] sm:text-xs">
                 {about.eyebrow}
               </p>
               <h2
                 id="about-heading"
-                className="mt-4 max-w-3xl font-display text-4xl uppercase leading-[0.98] tracking-[-0.035em] text-[#F4F4F5] sm:text-5xl lg:text-6xl"
+                className="mt-4 max-w-3xl text-4xl uppercase leading-[1.02] tracking-[-0.02em] text-[#F4F4F5] sm:text-5xl lg:text-6xl"
               >
-                {about.heading}
+                <TextPressure text={about.heading} maxDistance={240} />
               </h2>
             </header>
 
-            <div ref={missionRef} className="about-mission-copy">
+            <div className="about-mission-copy">
               <p>
-                <span className="sr-only">{about.lead}</span>
-                {words.map((word, index) => {
-                  if (/^\s+$/.test(word)) return word;
-                  return (
-                    <span
-                      key={`${word}-${index}`}
-                      className={`about-word-wrapper ${getWordTone(word)}`}
-                      aria-hidden="true"
-                    >
-                      <span className="about-word-base">{word}</span>
-                      <span className="about-word-ink">{word}</span>
-                    </span>
-                  );
-                })}
+                <TypingText text={about.lead} delayMs={18} />
               </p>
             </div>
 
@@ -202,63 +148,42 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <aside className="relative lg:col-span-5">
+          <aside className="order-first lg:order-2 lg:col-span-5">
             <div className="about-blueprint-sticky">
-              <div className="about-blueprint-frame">
-                <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 font-mono text-[9px] uppercase tracking-[0.18em] text-[#A1A1AA] sm:px-5">
-                  <span>{eventMeta.operationCode}</span>
-                  <span className="text-[#E50914]">{eventMeta.collegeShort}</span>
-                </div>
-                <div className="about-blueprint-art" aria-hidden="true">
-                  <div className="blueprint-crosshair blueprint-crosshair-one" />
-                  <div className="blueprint-crosshair blueprint-crosshair-two" />
-                  <ProfessorModel3D
-                    fallback={
-                      <svg
-                        viewBox="0 0 360 260"
-                        className="about-professor-glasses"
-                        fill="none"
-                      >
-                        <path
-                          d="M56 104h33l12 12h80l12-12h111"
-                          stroke="#D4D4D8"
-                          strokeWidth="2"
-                        />
-                        <path
-                          d="M66 110c0-25 16-39 40-39s39 14 39 39-12 42-39 42-40-17-40-42Zm148 0c0-25 16-39 40-39s39 14 39 39-12 42-39 42-40-17-40-42Z"
-                          stroke="#D4D4D8"
-                          strokeWidth="2"
-                        />
-                        <path
-                          d="M89 111c10-8 22-8 34 0m113 0c10-8 22-8 34 0"
-                          stroke="#E50914"
-                          strokeWidth="2"
-                        />
-                        <path
-                          d="M115 183c29 13 83 13 112 0"
-                          stroke="#F59E0B"
-                          strokeOpacity=".7"
-                          strokeWidth="1.5"
-                        />
-                        <circle cx="180" cy="112" r="95" stroke="#D4D4D8" strokeOpacity=".17" />
-                      </svg>
-                    }
-                  />
-                  <div className="about-origami-float z-[2]">
-                    <OrigamiBirdSVG className="h-14 w-14 sm:h-16 sm:w-16" />
-                  </div>
-                  <span className="blueprint-coordinate blueprint-coordinate-top">
-                    01 / CSE
-                  </span>
-                  <span className="blueprint-coordinate blueprint-coordinate-bottom">
-                    KNOW-I × SVCE
-                  </span>
-                </div>
-                <div className="border-t border-white/10 px-4 py-3 font-mono text-[9px] uppercase tracking-[0.13em] text-[#D4D4D8] sm:px-5 sm:text-[10px]">
-                  <span ref={telemetryRef}>
-                    LAT {latitude} // VAULT_DEPTH 00%
-                  </span>
-                </div>
+              <div className="about-professor-stage" aria-hidden="true">
+                <div className="about-professor-aura" />
+                <ProfessorModel3D
+                  fallback={
+                    <svg
+                      viewBox="0 0 360 260"
+                      className="about-professor-glasses"
+                      fill="none"
+                    >
+                      <path
+                        d="M56 104h33l12 12h80l12-12h111"
+                        stroke="#D4D4D8"
+                        strokeWidth="2"
+                      />
+                      <path
+                        d="M66 110c0-25 16-39 40-39s39 14 39 39-12 42-39 42-40-17-40-42Zm148 0c0-25 16-39 40-39s39 14 39 39-12 42-39 42-40-17-40-42Z"
+                        stroke="#D4D4D8"
+                        strokeWidth="2"
+                      />
+                      <path
+                        d="M89 111c10-8 22-8 34 0m113 0c10-8 22-8 34 0"
+                        stroke="#E50914"
+                        strokeWidth="2"
+                      />
+                      <path
+                        d="M115 183c29 13 83 13 112 0"
+                        stroke="#F59E0B"
+                        strokeOpacity=".7"
+                        strokeWidth="1.5"
+                      />
+                      <circle cx="180" cy="112" r="95" stroke="#D4D4D8" strokeOpacity=".17" />
+                    </svg>
+                  }
+                />
               </div>
             </div>
           </aside>

@@ -2,46 +2,68 @@
   position: fixed;
   inset: 0;
   z-index: 120;
-  background-color: transparent;
+  background-color: #070203;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   pointer-events: auto;
+  will-change: transform, opacity;
 }
 
-.vault-preloader-shutters {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.vault-shutter-col {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background-color: #050505;
-  will-change: transform;
-}
-
-.vault-shutter-col::after {
+.vault-preloader::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  height: 1px;
-  background-color: #e50914;
-}
-
-.vault-shutter-col--up::after {
   bottom: 0;
+  height: 2px;
+  z-index: 6;
+  background: linear-gradient(90deg, transparent 0%, #8b0000 26%, #e50914 50%, #8b0000 74%, transparent 100%);
+  pointer-events: none;
 }
 
-.vault-shutter-col--down::after {
-  top: 0;
+/* Full-bleed WebGL Plasma canvas & hidden fallback panel behind it */
+.plasma-fallback-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #070203;
+  background-image: radial-gradient(
+    ellipse 72% 60% at 50% 45%,
+    rgba(229, 9, 20, 0.34) 0%,
+    rgba(139, 0, 0, 0.18) 38%,
+    #070203 78%
+  );
+  pointer-events: none;
+}
+
+.plasma-fallback-panel:not(.is-visible) {
+  display: none;
+}
+
+.plasma-shader-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Soft centered contrast vignette so centered NEURONEXUS telemetry reads crisply over crimson plasma waves */
+.vault-plasma-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(7, 2, 3, 0.68) 0%,
+    rgba(7, 2, 3, 0.28) 55%,
+    rgba(7, 2, 3, 0.54) 100%
+  );
 }
 
 /* Architectural 1px corner ticks */
@@ -49,9 +71,9 @@
   position: absolute;
   width: 18px;
   height: 18px;
-  z-index: 3;
+  z-index: 4;
   pointer-events: none;
-  border-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(248, 250, 252, 0.14);
   border-style: solid;
 }
 
@@ -81,13 +103,14 @@
 
 .vault-preloader-stage {
   position: relative;
-  z-index: 4;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 0 24px;
   text-align: center;
+  pointer-events: none;
 }
 
 .vault-logo-wrap {
@@ -100,11 +123,12 @@
 
 .vault-logo-glow {
   position: absolute;
-  inset: -18px;
+  inset: -20px;
   background: radial-gradient(
     circle,
-    rgba(229, 9, 20, 0.42) 0%,
-    rgba(229, 9, 20, 0) 68%
+    rgba(229, 9, 20, 0.5) 0%,
+    rgba(139, 0, 0, 0.18) 38%,
+    rgba(7, 2, 3, 0) 70%
   );
   pointer-events: none;
   z-index: 0;
@@ -121,7 +145,7 @@
 .vault-crimson-divider {
   width: clamp(180px, 32vw, 320px);
   height: 2px;
-  background-color: #e50914;
+  background: linear-gradient(90deg, rgba(139, 0, 0, 0.25), #e50914, #ff2a2a, #e50914, rgba(139, 0, 0, 0.25));
   transform-origin: center center;
   margin-top: 10px;
   margin-bottom: 18px;
@@ -138,12 +162,13 @@
   line-height: 0.96;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #f4f4f5;
+  color: #f8fafc;
+  text-shadow: 0 4px 24px rgba(7, 2, 3, 0.9);
 }
 
 .vault-title-rupee {
   color: #e50914;
-  text-shadow: 0 0 18px rgba(229, 9, 20, 0.7);
+  text-shadow: 0 0 22px rgba(229, 9, 20, 0.85);
 }
 
 .vault-sub-label {
@@ -152,29 +177,31 @@
   font-size: clamp(0.65rem, 1.2vw, 0.8rem);
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #a1a1aa;
+  color: rgba(248, 250, 252, 0.78);
 }
 
 .vault-skip-btn {
   position: absolute;
   top: 24px;
   right: 28px;
-  z-index: 5;
+  z-index: 6;
   font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #a1a1aa;
-  background: #0b0b0d;
-  border: 1px solid #26262c;
-  padding: 7px 12px;
-  border-radius: 2px;
+  color: rgba(248, 250, 252, 0.84);
+  background: rgba(7, 2, 3, 0.75);
+  border: 1px solid rgba(229, 9, 20, 0.42);
+  backdrop-filter: blur(8px);
+  padding: 7px 14px;
+  border-radius: 9999px;
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .vault-skip-btn:hover {
-  color: #f4f4f5;
+  color: #ffffff;
+  background: rgba(229, 9, 20, 0.22);
   border-color: #e50914;
 }
 
@@ -184,6 +211,7 @@
   right: 0;
   bottom: 0;
   z-index: 5;
+  pointer-events: none;
 }
 
 .vault-counter-row {
@@ -195,26 +223,26 @@
   font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #a1a1aa;
+  color: rgba(248, 250, 252, 0.74);
 }
 
 .vault-counter-value {
   font-size: 13px;
   font-weight: 700;
-  color: #f4f4f5;
+  color: #f8fafc;
   font-variant-numeric: tabular-nums;
 }
 
 .vault-progress-track {
   width: 100%;
   height: 2px;
-  background-color: #141418;
+  background-color: rgba(229, 9, 20, 0.18);
 }
 
 .vault-progress-bar {
   width: 100%;
   height: 100%;
-  background-color: #e50914;
+  background: linear-gradient(90deg, #8b0000 0%, #e50914 65%, #ff2e38 100%);
   transform: scaleX(0);
   transform-origin: left center;
 }

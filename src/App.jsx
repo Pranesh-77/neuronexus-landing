@@ -12,6 +12,7 @@ import DomainsSection from "./components/DomainsSection";
 import RulesSection from "./components/RulesSection";
 import TimelineSection from "./components/TimelineSection";
 import PrizesSection from "./components/PrizesSection";
+import MemoriesSection from "./components/MemoriesSection";
 import SponsorsSection from "./components/SponsorsSection";
 import FaqSection from "./components/FaqSection";
 import RegistrationSection from "./components/RegistrationSection";
@@ -22,18 +23,10 @@ import { createRevealBatch, HEIST_MOTION } from "./utils/heistMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PRELOADER_SEEN_KEY = "nn2_preloader_seen";
-
-function shouldShowPreloader() {
-  if (typeof window === "undefined") return true;
-  if (window.location.pathname === "/preloader") return true;
-  return window.sessionStorage.getItem(PRELOADER_SEEN_KEY) !== "1";
-}
-
 export default function App() {
   const rootRef = useRef(null);
   const [introRunId, setIntroRunId] = useState(0);
-  const [introVisible, setIntroVisible] = useState(shouldShowPreloader);
+  const [introVisible, setIntroVisible] = useState(true);
   const [regDrawerOpen, setRegDrawerOpen] = useState(false);
   const [preselectedDomain, setPreselectedDomain] = useState("");
 
@@ -43,18 +36,12 @@ export default function App() {
   }, []);
 
   const handleIntroComplete = useCallback(() => {
-    if (typeof window !== "undefined" && window.location.pathname !== "/preloader") {
-      window.sessionStorage.setItem(PRELOADER_SEEN_KEY, "1");
-    }
     setIntroVisible(false);
   }, []);
 
-  // Mark preloader as seen as soon as it mounts on '/' so reloading mid-animation won't replay it
   useEffect(() => {
     if (!introVisible) {
       window.dispatchEvent(new CustomEvent(HEIST_INTRO_OPEN_EVENT));
-    } else if (window.location.pathname !== "/preloader") {
-      window.sessionStorage.setItem(PRELOADER_SEEN_KEY, "1");
     }
   }, [introVisible]);
 
@@ -153,6 +140,7 @@ export default function App() {
         <RulesSection onOpenRegister={openRegisterDrawer} />
         <TimelineSection />
         <PrizesSection />
+        <MemoriesSection />
         <SponsorsSection />
         <FaqSection />
         <RegistrationSection />
