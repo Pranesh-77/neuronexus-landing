@@ -162,26 +162,26 @@ export default function PrizesSection() {
     <section
       id="prizes"
       ref={sectionRef}
-      className="relative border-t-2 border-[#26262C] bg-[#050505] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-x-clip"
+      className="relative border-t-2 border-[#0B0B0D] bg-[#E50914] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto">
         {/* Masked 3D Split-Line Header */}
         <div
           ref={headerRef}
-          className="mb-14 border-b-2 border-[#26262C] pb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4"
+          className="mb-14 border-b-2 border-[#0B0B0D]/30 pb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4"
         >
           <div>
-            <p className="kinetic-subtext font-mono text-xs uppercase tracking-[0.24em] text-[#E50914] mb-2">
+            <p className="kinetic-subtext font-mono text-xs uppercase tracking-[0.24em] text-[#0B0B0D] font-bold mb-2">
               THE ROYAL MINT // BOUNTY VAULT
             </p>
             <div className="overflow-hidden">
-              <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-[#F4F4F5]">
+              <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-[#FFFFFF]">
                 {prizes?.heading || "Vault Bounty & Podium"}
               </h2>
             </div>
-            <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#E50914]" />
+            <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#0B0B0D]" />
           </div>
-          <p className="kinetic-subtext text-sm sm:text-base text-[#D4D4D8] leading-[1.6] max-w-xl">
+          <p className="kinetic-subtext text-sm sm:text-base text-[#F4F4F5] leading-[1.6] max-w-xl">
             Strictly 3 podium vaults awarded at the conclusion of the 8-hour SVCE live sprint.
           </p>
         </div>
@@ -204,23 +204,21 @@ export default function PrizesSection() {
                 }}
                 onPointerEnter={() => setHoveredSlot(idx)}
                 onPointerLeave={() => setHoveredSlot(null)}
-                className={`${slot.orderClass} relative rounded-[2px] border-2 ${
+                className={`${slot.orderClass} relative rounded-[2px] border-2 bg-[#0B0B0D] ${
                   slot.isCenter
-                    ? "bg-[#0B0B0D] border-[#D4AF37] lg:-translate-y-5"
-                    : "bg-[#111114] border-[#26262C] hover:border-[#E50914]"
+                    ? "border-[#D4AF37] lg:-translate-y-5"
+                    : "border-[#0B0B0D] hover:border-[#26262C]"
                 } transition-[opacity,border-color] duration-200`}
                 style={{
                   transformStyle: "preserve-3d",
                   opacity: isDimmed ? 0.65 : 1,
-                  boxShadow: slot.isCenter
-                    ? "6px 6px 0px #D4AF37"
-                    : "4px 4px 0px #E50914",
+                  boxShadow: "6px 6px 0px #0B0B0D",
                 }}
               >
                 {/* Solid Top Accent Bar */}
                 <div
                   className={`h-1.5 w-full ${
-                    slot.isCenter ? "bg-[#E50914]" : "bg-[#26262C]"
+                    slot.isCenter ? "bg-[#D4AF37]" : "bg-[#E50914]"
                   }`}
                   aria-hidden="true"
                 />
@@ -253,13 +251,11 @@ export default function PrizesSection() {
                       ref={(el) => {
                         amountRefs.current[idx] = el;
                       }}
-                      className={`font-display text-4xl sm:text-5xl font-black tracking-tight tabular-nums ${
-                        slot.isCenter ? "text-[#D4AF37]" : "text-[#F4F4F5]"
-                      }`}
+                      className="font-display text-4xl sm:text-5xl font-black tracking-tight tabular-nums text-[#FFFFFF]"
                     >
                       ₹{slot.defaultAmount.toLocaleString("en-IN")}
                     </div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A1A1AA] mt-1">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#D4D4D8] mt-1">
                       {tier.subtitle || "CASH BOUNTY + CERTIFICATE"}
                     </p>
                   </div>
