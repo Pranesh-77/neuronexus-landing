@@ -256,8 +256,8 @@ function FooterCrewScene({
   reducedMotion,
   isNarrow,
 }) {
-  const { scene: operativeScene } = useGLTF(OPERATIVE_MODEL_PATH);
-  const { scene: professorScene } = useGLTF(PROFESSOR_MODEL_PATH, true);
+  const { scene: operativeScene } = useGLTF(OPERATIVE_MODEL_PATH, false);
+  const { scene: professorScene } = useGLTF(PROFESSOR_MODEL_PATH, false);
 
   return (
     <>
@@ -309,6 +309,7 @@ const FooterCrew3D = React.memo(function FooterCrew3D({
   const enteredRef = useRef(false);
 
   const [inView, setInView] = useState(false);
+  const inViewRef = useRef(false);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false
   );
@@ -344,12 +345,13 @@ const FooterCrew3D = React.memo(function FooterCrew3D({
     const observer = new IntersectionObserver(
       ([entry]) => {
         const visible = Boolean(entry?.isIntersecting);
+        inViewRef.current = visible;
         setInView(visible);
         if (visible) {
           enteredRef.current = true;
         }
       },
-      { rootMargin: "140px 0px", threshold: 0.02 }
+      { rootMargin: "220px 0px", threshold: 0.02 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -361,6 +363,7 @@ const FooterCrew3D = React.memo(function FooterCrew3D({
     if (!finePointer) return undefined;
 
     const onMove = (e) => {
+      if (!inViewRef.current) return;
       pointerRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
       pointerRef.current.y = (e.clientY / window.innerHeight - 0.5) * 2;
     };
@@ -387,8 +390,8 @@ const FooterCrew3D = React.memo(function FooterCrew3D({
         <Suspense fallback={fallback}>
           <Canvas
             shadows={false}
-            dpr={isMobile ? 1 : [1, 1.5]}
-            frameloop={inView && !reducedMotion ? "always" : "demand"}
+            dpr={1}
+            frameloop={inView ? (reducedMotion ? "demand" : "always") : "never"}
             camera={{ position: [0, 0.22, 6.2], fov: 34, near: 0.1, far: 30 }}
             gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
             style={{ pointerEvents: "none" }}
@@ -406,8 +409,5 @@ const FooterCrew3D = React.memo(function FooterCrew3D({
     </div>
   );
 });
-
-useGLTF.preload(OPERATIVE_MODEL_PATH);
-useGLTF.preload(PROFESSOR_MODEL_PATH);
 
 export default FooterCrew3D;

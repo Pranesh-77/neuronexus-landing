@@ -10,8 +10,6 @@ import FuzzyText from "./FuzzyText";
 import { triggerBurstFromEvent } from "../utils/heistEvents";
 import { playTacticalClick } from "../utils/soundEngine";
 
-const GHOST_BARS = [34, 52, 44, 70, 88];
-
 function computeTimeLeft(targetIso) {
   const targetMs = new Date(targetIso).getTime();
   const diff = targetMs - Date.now();
@@ -162,9 +160,8 @@ export default function HeroSection() {
       });
 
       const onMove = (e) => {
-        const rect = sectionEl.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+        const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
         rotX(-ny * 5);
         rotY(nx * 6);
       };
@@ -246,6 +243,7 @@ export default function HeroSection() {
                   baseIntensity={0.07}
                   hoverIntensity={0.44}
                   fuzzRange={20}
+                  fps={30}
                   direction="both"
                   transitionDuration={180}
                   clickEffect={true}
@@ -307,31 +305,6 @@ export default function HeroSection() {
               />
             </div>
           </div>
-
-          {/* Right Atmospheric Ghost Telemetry Panel (>= 1120px) */}
-          <aside className="flux-hero-ghost" aria-hidden="true">
-            <div className="flex items-end gap-4">
-              <div className="flux-ghost-bars">
-                {GHOST_BARS.map((h, i) => (
-                  <span key={i} style={{ height: `${h}%` }} />
-                ))}
-              </div>
-              <p className="text-[11px] leading-snug">
-                <strong className="block font-display text-[22px] font-semibold tracking-tight text-white/55">
-                  PHASE 01
-                </strong>
-                Free Crew Entry
-                <br />
-                Open Now
-              </p>
-            </div>
-            <h2 className="mt-7 font-display text-[22px] font-medium tracking-tight text-white/40">
-              Crack Real Blueprints
-            </h2>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-white/30">
-              {hero.tagline}
-            </p>
-          </aside>
         </div>
 
         {/* Bottom Architectural Watermark & Telemetry Strip */}

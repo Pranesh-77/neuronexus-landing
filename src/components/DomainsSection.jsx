@@ -1,17 +1,16 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowUpRight,
-  Crosshair,
-  X,
-  ShieldCheck,
-  Terminal,
-  Target,
   Layers,
+  ShieldCheck,
+  Target,
+  Terminal,
+  X,
 } from "lucide-react";
 import { eventData } from "../data/eventData";
-import SectorTickerStrip from "./SectorTickerStrip";
 import VaultCoreScrollCanvas from "./VaultCoreScrollCanvas";
 import {
   animateKineticSectionHeader,
@@ -21,421 +20,317 @@ import { playTacticalClick } from "../utils/soundEngine";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NESTED_STEP = 56;
-const FANNED_STEP = 92;
 const DOMAIN_ITEMS = eventData.domains.items || [];
 
 export default function DomainsSection({ onOpenRegister }) {
   const { domains } = eventData;
   const items = DOMAIN_ITEMS;
-  const total = items.length;
 
-  const [hoveredIdx, setHoveredIdx] = useState(null);
-  const [extractedId, setExtractedId] = useState(null);
+  const [activeDomain, setActiveDomain] = useState(null);
 
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
-  const deckWrapperRef = useRef(null);
-  const cardRefs = useRef([]);
-  const fanProgressRef = useRef(1);
+  const gridRef = useRef(null);
 
-  const extractedIdx = items.findIndex((d) => d.id === extractedId);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return undefined;
 
-  // Sync GSAP positions for all cards based on fanProgress, hoveredIdx, and extractedIdx
-  const layoutCards = useCallback(
-    (animate = true) => {
-      const cards = cardRefs.current;
-      if (!cards.length) return;
-
-      const fan = fanProgressRef.current;
-      const step = NESTED_STEP + (FANNED_STEP - NESTED_STEP) * fan;
-      const reduced = prefersReducedMotion();
-      const dur = animate && !reduced ? 0.48 : 0;
-
-      // Calculate dynamic deck container height so cards never clip or overlap next section
-      if (deckWrapperRef.current) {
-        const baseHeight = (total - 1) * step + 170;
-        const targetHeight = extractedIdx !== -1 ? baseHeight + 300 : baseHeight;
-        gsap.to(deckWrapperRef.current, {
-          height: targetHeight,
-          duration: dur,
-          ease: "power3.out",
-          overwrite: "auto",
+    const ctx = gsap.context(() => {
+      if (headerRef.current) {
+        animateKineticSectionHeader({
+          root: headerRef.current,
+          trigger: headerRef.current,
         });
       }
 
-      items.forEach((item, idx) => {
-        const el = cards[idx];
-        if (!el) return;
-
-        // Back-to-front progressive scale: 0.94 at back -> 1.0 at front
-        const baseScale = 0.94 + (0.06 * idx) / Math.max(1, total - 1);
-        let targetY = idx * step;
-        let targetScale = baseScale;
-        let targetOpacity = 1;
-        let targetZIndex = 10 + idx;
-
-        if (extractedIdx !== -1) {
-          if (idx === extractedIdx) {
-            targetY = idx * 46;
-            targetScale = 1;
-            targetOpacity = 1;
-            targetZIndex = 50;
-          } else if (idx < extractedIdx) {
-            targetY = idx * 40;
-            targetScale = 0.95;
-            targetOpacity = 0.45;
-            targetZIndex = 10 + idx;
-          } else {
-            // Push cards below the expanded dossier down cleanly
-            targetY = idx * 40 + 340;
-            targetScale = 0.95;
-            targetOpacity = 0.45;
-            targetZIndex = 10 + idx;
-          }
-        } else if (hoveredIdx !== null) {
-          if (idx === hoveredIdx) {
-            targetY -= 28;
-            targetScale = 1.02;
-            targetZIndex = 40;
-          } else if (idx < hoveredIdx) {
-            targetY -= 10;
-          } else {
-            targetY += 18;
-          }
-        }
-
-        el.style.zIndex = String(targetZIndex);
-
-        if (dur === 0) {
-          gsap.set(el, {
-            y: targetY,
-            scale: targetScale,
-            opacity: targetOpacity,
-            transformOrigin: "50% 0%",
-          });
-        } else {
-          gsap.to(el, {
-            y: targetY,
-            scale: targetScale,
-            opacity: targetOpacity,
-            duration: dur,
+      const cards = gridRef.current?.querySelectorAll(".mint-domain-card");
+      if (cards?.length) {
+        gsap.fromTo(
+          cards,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.08,
             ease: "power3.out",
-            transformOrigin: "50% 0%",
-            overwrite: "auto",
-          });
-        }
-      });
-    },
-    [extractedIdx, hoveredIdx, total]
-  );
-
-  const layoutCardsRef = useRef(layoutCards);
-  useEffect(() => {
-    layoutCardsRef.current = layoutCards;
-  }, [layoutCards]);
-
-  // Kinetic header + ScrollTrigger fanning choreography (runs ONCE on mount)
-  useEffect(() => {
-    const section = sectionRef.current;
-    const deck = deckWrapperRef.current;
-    if (!section || !deck) return undefined;
-
-    fanProgressRef.current = prefersReducedMotion() ? 1 : 0;
-    layoutCardsRef.current(false);
-
-    const ctx = gsap.context(() => {
-      animateKineticSectionHeader({
-        root: headerRef.current,
-        trigger: headerRef.current,
-      });
-
-      if (!prefersReducedMotion()) {
-        const proxy = { progress: 0 };
-        gsap.to(proxy, {
-          progress: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: deck,
-            start: "top 82%",
-            end: "top 30%",
-            scrub: 0.6,
-            onUpdate: () => {
-              fanProgressRef.current = proxy.progress;
-              layoutCardsRef.current(false);
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: gridRef.current,
+              start: "top 84%",
+              once: true,
             },
-          },
-        });
+          }
+        );
       }
     }, section);
 
     return () => ctx.revert();
   }, []);
 
-  // Re-layout whenever hover or active extraction changes
+  // Close blueprint modal on Escape key
   useEffect(() => {
-    layoutCards(true);
-  }, [hoveredIdx, extractedIdx, layoutCards]);
-
-  // Tap/click outside the deck tucks any extracted card back in
-  useEffect(() => {
-    if (!extractedId) return undefined;
-    const handleOutside = (e) => {
-      if (deckWrapperRef.current && !deckWrapperRef.current.contains(e.target)) {
-        // Ignore clicks on the quick-filter pill bar
-        if (e.target.closest?.("[data-vault-filter-bar]")) return;
-        setExtractedId(null);
+    if (!activeDomain) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setActiveDomain(null);
       }
     };
-    document.addEventListener("pointerdown", handleOutside);
-    return () => document.removeEventListener("pointerdown", handleOutside);
-  }, [extractedId]);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeDomain]);
 
-  const handleCardToggle = (id) => {
+  const handleOpenBlueprint = (domain) => {
     playTacticalClick();
-    setHoveredIdx(null);
-    setExtractedId((prev) => (prev === id ? null : id));
+    setActiveDomain(domain);
   };
 
   return (
     <section
       ref={sectionRef}
       id="domains"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-x-clip"
+      className="relative overflow-x-clip bg-[#070709]"
     >
-      <SectorTickerStrip />
-
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div
-          ref={headerRef}
-          className="mb-8 border-b-2 border-[#26262C] pb-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5"
-        >
-          <div>
-            <p className="kinetic-subtext font-mono text-xs uppercase tracking-[0.24em] text-[#E50914] mb-2">
-              {domains.eyebrow}
-            </p>
-            <div className="overflow-hidden">
-              <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-white">
-                {domains.heading}
-              </h2>
-            </div>
-            <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#E50914]" />
-          </div>
-
-          <div className="kinetic-subtext max-w-xl space-y-2">
-            <p className="text-sm sm:text-base text-[#D4D4D8] leading-[1.6]">
-              {domains.subheading}
-            </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E50914]">
-              [ CLICK OR TAP ANY CARD IN THE VAULT STACK TO EXTRACT BRIEF ]
-            </p>
-          </div>
-        </div>
-
-        {/* Telemetry Quick-Filter & Direct Jump Bar */}
-        <div
-          data-vault-filter-bar="true"
-          className="max-w-[920px] mx-auto mb-8 flex flex-wrap items-center gap-2"
-        >
-          <button
-            type="button"
-            onClick={() => {
-              playTacticalClick();
-              setExtractedId(null);
-            }}
-            className={`px-3 py-1.5 rounded-[2px] font-mono text-[11px] uppercase tracking-[0.16em] border-2 transition-colors cursor-pointer ${
-              extractedId === null
-                ? "bg-[#E50914] border-[#E50914] text-white"
-                : "bg-[#0B0B0D] border-[#26262C] text-[#A1A1AA] hover:border-[#E50914] hover:text-white"
-            }`}
+      {/* #F3EFE6 Royal Mint Paper Problem Domains Band */}
+      <div
+        className="relative bg-[#F3EFE6] text-[#111115] py-20 sm:py-24 px-4 sm:px-6 lg:px-8"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(17, 17, 21, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 21, 0.045) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
+      >
+        <div className="max-w-7xl mx-auto">
+          {/* Top Header Row + Crimson Ink Stamp Badge */}
+          <div
+            ref={headerRef}
+            className="mb-12 pb-6 border-b border-[#111115]/15 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6"
           >
-            ALL TARGETS ({total})
-          </button>
+            <div>
+              <p className="kinetic-subtext font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#52525B] mb-2">
+                02. SECTION 02 // ROYAL MINT SECTORS
+              </p>
+              <div className="overflow-hidden">
+                <h2 className="kinetic-line font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-[-0.03em] text-[#0B0B0D]">
+                  Problem Domains
+                </h2>
+              </div>
+              <p className="kinetic-subtext mt-3 max-w-2xl text-sm sm:text-base text-[#3F3F46] leading-relaxed">
+                {domains.subheading}
+              </p>
+            </div>
 
-          {items.map((domain, idx) => {
-            const isActive = extractedId === domain.id;
-            return (
-              <button
-                key={domain.id}
-                type="button"
-                onClick={() => handleCardToggle(domain.id)}
-                className={`px-3 py-1.5 rounded-[2px] font-mono text-[11px] uppercase tracking-[0.16em] border-2 transition-colors cursor-pointer ${
-                  isActive
-                    ? "bg-[#E50914] border-[#E50914] text-white shadow-[3px_3px_0px_#FFFFFF]"
-                    : "bg-[#141418] border-[#26262C] text-[#D4D4D8] hover:border-[#E50914] hover:text-white"
-                }`}
-              >
-                TARGET 0{idx + 1}
-              </button>
-            );
-          })}
-        </div>
+            <div className="kinetic-subtext shrink-0 self-start lg:self-end">
+              <div className="inline-flex flex-col items-start rounded-[4px] border-2 border-[#D90429] bg-[#F3EFE6]/90 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#D90429] -rotate-2 shadow-[2px_3px_0px_rgba(217,4,41,0.25)]">
+                <span>{domains.eyebrow}</span>
+              </div>
+            </div>
+          </div>
 
-        {/* Interactive Vault Wallet-Stack Container */}
-        <div
-          id="c-vault-wallet-stack"
-          ref={deckWrapperRef}
-          className="relative max-w-[920px] mx-auto w-full select-none"
-          style={{ minHeight: "560px" }}
-        >
-          {items.map((domain, idx) => {
-            const isExtracted = extractedId === domain.id;
-            const isEven = idx % 2 === 0;
-            const plateBg = isEven ? "bg-[#0B0B0D]" : "bg-[#141418]";
+          {/* 3-Column Royal Mint Paper Dossier Cards Grid */}
+          <div
+            ref={gridRef}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
+          >
+            {items.map((domain) => {
+              const shortTier = domain.tier
+                .replace(/^CLEARANCE:\s*/i, "")
+                .trim();
 
-            return (
-              <article
-                key={domain.id}
-                ref={(el) => {
-                  cardRefs.current[idx] = el;
-                }}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse" && extractedId === null) {
-                    setHoveredIdx(idx);
-                  }
-                }}
-                onPointerLeave={(e) => {
-                  if (e.pointerType === "mouse" && hoveredIdx === idx) {
-                    setHoveredIdx(null);
-                  }
-                }}
-                className={`absolute left-0 right-0 top-0 ${plateBg} rounded-[2px] border-2 ${
-                  isExtracted ? "border-[#E50914]" : "border-[#26262C]"
-                } border-t-[1.5px] border-t-white/25 overflow-hidden transition-colors duration-200`}
-                style={{
-                  boxShadow: isExtracted
-                    ? "4px 4px 0px #E50914, 0 24px 48px rgba(0, 0, 0, 0.9)"
-                    : "0 -8px 24px rgba(0, 0, 0, 0.75), 0 18px 36px rgba(0, 0, 0, 0.85)",
-                  willChange: "transform, opacity",
-                }}
-              >
-                {/* Solid Crimson Top Bar on Extracted Card */}
-                {isExtracted && (
-                  <div className="h-1.5 w-full bg-[#E50914]" aria-hidden="true" />
-                )}
-
-                {/* Protruding Wallet Index Tab / Header Strip (Always Visible) */}
-                <div
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={isExtracted}
-                  onClick={() => handleCardToggle(domain.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleCardToggle(domain.id);
-                    }
+              return (
+                <article
+                  key={domain.id}
+                  onClick={() => handleOpenBlueprint(domain)}
+                  className="mint-domain-card group flex flex-col rounded-xl border-2 border-[#D90429] bg-[#FAF7F0] p-6 transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+                  style={{
+                    boxShadow: "0 5px 0 #D90429, 0 14px 28px rgba(17, 17, 21, 0.08)",
                   }}
-                  className="px-5 sm:px-7 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3 cursor-pointer border-b border-[#26262C]"
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#E50914] font-bold">
-                      <Crosshair className="w-3.5 h-3.5 shrink-0" />
-                      <span>{domain.codename}</span>
-                    </div>
-                    <h3 className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight text-white mt-1 truncate">
-                      {domain.title}
-                    </h3>
+                  {/* Card Top Meta Row: Target Codename + Solid Crimson Clearance Pill */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#D90429]">
+                      {domain.codename}
+                    </span>
+                    <span className="inline-flex items-center rounded-full bg-[#D90429] px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white shrink-0">
+                      {shortTier}
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="px-2.5 py-1 rounded-[2px] bg-[#050505] border border-[#26262C] font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4AF37]">
-                      {domain.tier}
-                    </span>
+                  {/* Card Heading */}
+                  <h3 className="mt-3.5 font-display text-2xl sm:text-[1.6rem] font-black uppercase leading-[1.08] tracking-[-0.02em] text-[#0B0B0D]">
+                    {domain.title}
+                  </h3>
 
-                    {isExtracted ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] bg-[#E50914] text-white font-mono text-[10px] font-bold uppercase tracking-[0.16em]">
-                        <span>CLOSE CARD</span>
-                        <X className="w-3.5 h-3.5" />
+                  {/* Summary */}
+                  <p className="mt-2.5 text-sm text-[#3F3F46] leading-relaxed">
+                    {domain.summary}
+                  </p>
+
+                  {/* Tech Stack Tags */}
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {domain.techTags?.slice(0, 4).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-[4px] border border-[#0B0B0D]/15 bg-[#ECE6DA] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#18181B]"
+                      >
+                        {tag}
                       </span>
-                    ) : (
-                      <span className="px-2.5 py-1 rounded-[2px] bg-[#1A1A20] border border-[#26262C] font-mono text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                        EXTRACT ↗
-                      </span>
-                    )}
+                    ))}
+                  </div>
+
+                  {/* Full-Width Obsidian Action Button */}
+                  <div className="mt-auto pt-6">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleOpenBlueprint(domain);
+                      }}
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B0B0D] px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors duration-200 group-hover:bg-[#D90429] cursor-pointer"
+                    >
+                      <span>INSPECT BLUEPRINT</span>
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Signature Crimson Band Transition */}
+      <div
+        className="h-2.5 w-full bg-gradient-to-r from-[#8B0000] via-[#E50914] to-[#D90429]"
+        aria-hidden="true"
+      />
+
+      {/* Phase 02 Locked Teaser below Phase 1 */}
+      <div className="max-w-7xl mx-auto mt-20 px-4 sm:px-6 lg:px-8 pb-20">
+        <VaultCoreScrollCanvas />
+      </div>
+
+      {/* Blueprint Dossier Modal (Portaled above sticky navbar) */}
+      {activeDomain &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="domain-blueprint-title"
+            className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-black/80 backdrop-blur-md p-4 pt-20 pb-6"
+            onClick={() => setActiveDomain(null)}
+          >
+            <div
+              className="relative w-full max-w-2xl rounded-2xl border border-white/15 bg-[#0B0B0F]/95 p-6 sm:p-8 text-[#F4F4F5] shadow-[0_24px_80px_rgba(0,0,0,0.92)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                aria-label="Close dossier"
+                onClick={() => {
+                  playTacticalClick();
+                  setActiveDomain(null);
+                }}
+                className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-[#D4D4D8] transition-colors hover:border-[#E50914] hover:bg-[#E50914] hover:text-white cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2.5 pr-10 font-mono text-[11px] uppercase tracking-[0.2em]">
+                <span className="text-[#E50914] font-bold">
+                  {activeDomain.codename}
+                </span>
+                <span className="rounded bg-[#F59E0B]/15 border border-[#F59E0B]/40 px-2.5 py-0.5 text-[10px] text-[#F59E0B]">
+                  {activeDomain.tier}
+                </span>
+              </div>
+
+              <h3
+                id="domain-blueprint-title"
+                className="mt-3 font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-white"
+              >
+                {activeDomain.title}
+              </h3>
+
+              <div className="mt-5 space-y-4">
+                <div>
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#E50914] mb-1.5">
+                    <Terminal className="h-3.5 w-3.5" />
+                    <span>CHALLENGE BRIEF</span>
+                  </div>
+                  <p className="text-sm sm:text-base text-[#E4E4E7] leading-relaxed">
+                    {activeDomain.challengeBrief}
+                  </p>
+                  <p className="mt-2 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+                    {activeDomain.summary}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                    <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F59E0B] mb-1.5">
+                      <Layers className="h-3.5 w-3.5" />
+                      <span>EXPECTED DELIVERABLES</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#D4D4D8] leading-relaxed">
+                      {activeDomain.deliverables}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                    <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E50914] mb-1.5">
+                      <Target className="h-3.5 w-3.5" />
+                      <span>JUDGING FOCUS</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#D4D4D8] leading-relaxed">
+                      {activeDomain.judgingFocus}
+                    </p>
                   </div>
                 </div>
 
-                {/* Expanded Dossier Content (Visible when Extracted) */}
-                {isExtracted && (
-                  <div className="p-5 sm:p-7 space-y-5 bg-[#0B0B0D]">
-                    {/* Problem Statement Brief */}
-                    <div>
-                      <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#E50914] mb-1.5">
-                        <Terminal className="w-3.5 h-3.5" />
-                        <span>PROBLEM STATEMENT BRIEF</span>
-                      </div>
-                      <p className="text-sm sm:text-base text-[#F4F4F5] leading-[1.6]">
-                        {domain.challengeBrief}
-                      </p>
-                      <p className="text-xs sm:text-sm text-[#A1A1AA] mt-2 leading-[1.6]">
-                        {domain.summary}
-                      </p>
-                    </div>
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {activeDomain.techTags?.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#F4F4F5]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
-                    {/* Deliverables & Judging Focus Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="bg-[#141418] border border-[#26262C] rounded-[2px] p-4">
-                        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4AF37] mb-1.5">
-                          <Layers className="w-3.5 h-3.5" />
-                          <span>KEY TECHNICAL DELIVERABLES</span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#D4D4D8] leading-relaxed">
-                          {domain.deliverables}
-                        </p>
-                      </div>
-
-                      <div className="bg-[#141418] border border-[#26262C] rounded-[2px] p-4">
-                        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#E50914] mb-1.5">
-                          <Target className="w-3.5 h-3.5" />
-                          <span>JUDGING FOCUS</span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#D4D4D8] leading-relaxed">
-                          {domain.judgingFocus}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Recommended Stack Tags + Registration CTA */}
-                    <div className="pt-3 border-t border-[#26262C] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {domain.techTags?.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2.5 py-1 rounded-[2px] bg-[#141418] border border-[#26262C] font-mono text-[11px] uppercase tracking-wider text-[#F4F4F5]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          playTacticalClick();
-                          onOpenRegister?.(domain.title);
-                        }}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[2px] bg-[#E50914] hover:bg-[#FF1E27] text-white font-mono text-xs font-bold uppercase tracking-[0.14em] border-2 border-[#E50914] active:translate-x-[2px] active:translate-y-[2px] transition-all cursor-pointer shrink-0"
-                        style={{ boxShadow: "4px 4px 0px #FFFFFF" }}
-                      >
-                        <ShieldCheck className="w-4 h-4" />
-                        <span>LOCK THIS DOMAIN FOR CREW (PHASE 1 — FREE)</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      </div>
-      {/* Phase 02 Locked Teaser below Phase 1 */}
-      <div className="max-w-7xl mx-auto mt-20">
-        <VaultCoreScrollCanvas />
-      </div>
+              <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTacticalClick();
+                    setActiveDomain(null);
+                  }}
+                  className="rounded-full border border-white/15 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8] hover:border-white/40 hover:text-white transition-colors cursor-pointer"
+                >
+                  CLOSE DOSSIER
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTacticalClick();
+                    const domainTitle = activeDomain.title;
+                    setActiveDomain(null);
+                    onOpenRegister?.(domainTitle);
+                  }}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E50914] hover:bg-[#FF1E27] px-6 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors cursor-pointer"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>SELECT DOMAIN FOR CREW</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

@@ -43,8 +43,9 @@ class ModelErrorBoundary extends Component {
  * Reads pointer & scroll refs directly inside useFrame (zero React setState).
  */
 function OperativeModel({ pointerRef, scrollProgressRef, reducedMotion }) {
-  const { scene } = useGLTF(MODEL_PATH);
+  const { scene } = useGLTF(MODEL_PATH, false);
   const rootGroupRef = useRef(null);
+  const clonedScene = useMemo(() => scene.clone(true), [scene]);
 
   // Auto-center and normalize scale via Box3 bounding box
   const { scale, offset } = useMemo(() => {
@@ -102,7 +103,7 @@ function OperativeModel({ pointerRef, scrollProgressRef, reducedMotion }) {
   return (
     <group ref={rootGroupRef}>
       <group position={offset} scale={scale}>
-        <primitive object={scene} />
+        <primitive object={clonedScene} />
       </group>
     </group>
   );
@@ -120,6 +121,7 @@ const HeroOperative3D = React.memo(function HeroOperative3D({ triggerSelector = 
   const scrollProgressRef = useRef(0);
 
   const [inView, setInView] = useState(true);
+  const inViewRef = useRef(true);
   const [isMobile] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false
   );
@@ -135,20 +137,25 @@ const HeroOperative3D = React.memo(function HeroOperative3D({ triggerSelector = 
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
+      ([entry]) => {
+        const visible = Boolean(entry?.isIntersecting);
+        inViewRef.current = visible;
+        setInView(visible);
+      },
       { rootMargin: "120px 0px", threshold: 0.01 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  // Zero-setState desktop pointer tracking
+  // Zero-setState desktop pointer tracking (paused offscreen)
   useEffect(() => {
     if (reducedMotion || isMobile) return undefined;
     const finePointer = window.matchMedia?.("(pointer: fine)")?.matches;
     if (!finePointer) return undefined;
 
     const onMove = (e) => {
+      if (!inViewRef.current) return;
       pointerRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
       pointerRef.current.y = (e.clientY / window.innerHeight - 0.5) * 2;
     };
@@ -201,8 +208,8 @@ const HeroOperative3D = React.memo(function HeroOperative3D({ triggerSelector = 
         <Suspense fallback={null}>
           <Canvas
             shadows={false}
-            dpr={isMobile ? 1 : [1, 1.5]}
-            frameloop={inView && !reducedMotion ? "always" : "demand"}
+            dpr={isMobile ? 1 : [1, 1.25]}
+            frameloop={inView ? (reducedMotion ? "demand" : "always") : "never"}
             camera={{ position: [0, 0.1, 4.8], fov: 38, near: 0.1, far: 40 }}
             gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
             style={{ pointerEvents: "none" }}
@@ -233,6 +240,6 @@ const HeroOperative3D = React.memo(function HeroOperative3D({ triggerSelector = 
   );
 });
 
-useGLTF.preload(MODEL_PATH);
+useGLTF.preload(MODEL_PATH, false);
 
 export default HeroOperative3D;

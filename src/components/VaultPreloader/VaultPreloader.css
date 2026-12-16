@@ -118,6 +118,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  clip-path: inset(0 50% 0 50%);
+  transform: scale(0.9);
   will-change: transform, clip-path;
 }
 
@@ -130,8 +132,16 @@
     rgba(139, 0, 0, 0.18) 38%,
     rgba(7, 2, 3, 0) 70%
   );
+  opacity: 0.25;
+  transform: scale(0.85);
   pointer-events: none;
   z-index: 0;
+}
+
+.vault-logo-float {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
 }
 
 .vault-logo-img {
@@ -146,6 +156,7 @@
   width: clamp(180px, 32vw, 320px);
   height: 2px;
   background: linear-gradient(90deg, rgba(139, 0, 0, 0.25), #e50914, #ff2a2a, #e50914, rgba(139, 0, 0, 0.25));
+  transform: scaleX(0);
   transform-origin: center center;
   margin-top: 10px;
   margin-bottom: 18px;
@@ -164,6 +175,9 @@
   text-transform: uppercase;
   color: #f8fafc;
   text-shadow: 0 4px 24px rgba(7, 2, 3, 0.9);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(110%);
 }
 
 .vault-title-rupee {
@@ -178,6 +192,8 @@
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: rgba(248, 250, 252, 0.78);
+  opacity: 0;
+  transform: translateY(12px);
 }
 
 .vault-skip-btn {
@@ -245,4 +261,28 @@
   background: linear-gradient(90deg, #8b0000 0%, #e50914 65%, #ff2e38 100%);
   transform: scaleX(0);
   transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vault-logo-wrap {
+    clip-path: none;
+    transform: none;
+  }
+
+  .vault-logo-glow {
+    opacity: 0.85;
+    transform: none;
+  }
+
+  .vault-crimson-divider,
+  .vault-title-text {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .vault-sub-label {
+    opacity: 1;
+    transform: none;
+  }
 }

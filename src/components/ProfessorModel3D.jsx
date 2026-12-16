@@ -34,12 +34,13 @@ class BustErrorBoundary extends Component {
 }
 
 function BustMesh({ pointerRef, reducedMotion }) {
-  const { scene } = useGLTF(MODEL_PATH, true);
+  const { scene } = useGLTF(MODEL_PATH, false);
   const rootGroupRef = useRef(null);
+  const clonedScene = useMemo(() => scene.clone(true), [scene]);
 
   // Auto-center and normalize scale via Box3 bounding box
   const { scale, offset } = useMemo(() => {
-    const box = new THREE.Box3().setFromObject(scene);
+    const box = new THREE.Box3().setFromObject(clonedScene);
     const size = new THREE.Vector3();
     const center = new THREE.Vector3();
     box.getSize(size);
@@ -57,23 +58,10 @@ function BustMesh({ pointerRef, reducedMotion }) {
         -center.z * uniformScale,
       ],
     };
-  }, [scene]);
+  }, [clonedScene]);
 
-  // Dispose GPU geometries and materials cleanly on unmount
-  useEffect(() => {
-    return () => {
-      scene.traverse((obj) => {
-        if (obj.isMesh) {
-          obj.geometry?.dispose?.();
-          if (Array.isArray(obj.material)) {
-            obj.material.forEach((mat) => mat?.dispose?.());
-          } else {
-            obj.material?.dispose?.();
-          }
-        }
-      });
-    };
-  }, [scene]);
+  // Note: Do NOT dispose cached useGLTF scene geometries/materials on unmount,
+  // as React StrictMode double-mounts in dev and FooterCrew3D shares the GLTF cache.
 
   useFrame((state, delta) => {
     const group = rootGroupRef.current;
@@ -95,7 +83,7 @@ function BustMesh({ pointerRef, reducedMotion }) {
   return (
     <group ref={rootGroupRef} rotation={[0, BASE_YAW, 0]}>
       <group position={offset} scale={scale}>
-        <primitive object={scene} />
+        <primitive object={clonedScene} />
       </group>
     </group>
   );
@@ -112,6 +100,7 @@ const ProfessorModel3D = React.memo(function ProfessorModel3D({ fallback = null 
   const pointerRef = useRef({ x: 0, y: 0 });
 
   const [inView, setInView] = useState(true);
+  const inViewRef = useRef(true);
   const [isMobile] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false
   );
@@ -126,7 +115,11 @@ const ProfessorModel3D = React.memo(function ProfessorModel3D({ fallback = null 
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
+      ([entry]) => {
+        const visible = Boolean(entry?.isIntersecting);
+        inViewRef.current = visible;
+        setInView(visible);
+      },
       { rootMargin: "120px 0px", threshold: 0.01 }
     );
     observer.observe(el);
@@ -139,6 +132,7 @@ const ProfessorModel3D = React.memo(function ProfessorModel3D({ fallback = null 
     if (!finePointer) return undefined;
 
     const onMove = (e) => {
+      if (!inViewRef.current) return;
       pointerRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
       pointerRef.current.y = (e.clientY / window.innerHeight - 0.5) * 2;
     };
@@ -165,8 +159,8 @@ const ProfessorModel3D = React.memo(function ProfessorModel3D({ fallback = null 
         <Suspense fallback={fallback}>
           <Canvas
             shadows={false}
-            dpr={isMobile ? 1 : [1, 1.5]}
-            frameloop={inView && !reducedMotion ? "always" : "demand"}
+            dpr={isMobile ? 1 : [1, 1.25]}
+            frameloop={inView ? (reducedMotion ? "demand" : "always") : "never"}
             camera={{ position: [0, 0.05, 4.1], fov: 36, near: 0.1, far: 30 }}
             gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
             style={{ pointerEvents: "none" }}
@@ -184,7 +178,5 @@ const ProfessorModel3D = React.memo(function ProfessorModel3D({ fallback = null 
     </div>
   );
 });
-
-useGLTF.preload(MODEL_PATH);
 
 export default ProfessorModel3D;

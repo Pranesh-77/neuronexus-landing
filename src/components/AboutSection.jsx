@@ -122,7 +122,7 @@ export default function AboutSection() {
 
             <div className="about-mission-copy">
               <p>
-                <TypingText text={about.lead} delayMs={18} />
+                <TypingText text={about.lead} delayMs={9} />
               </p>
             </div>
 

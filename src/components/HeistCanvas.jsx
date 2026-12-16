@@ -51,13 +51,13 @@ export default function HeistCanvas() {
     let vw = window.innerWidth;
     let vh = window.innerHeight;
     let isMobile = vw < 768;
-    let dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+    let dpr = 1;
 
     const resize = () => {
       vw = window.innerWidth;
       vh = window.innerHeight;
       isMobile = vw < 768;
-      dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+      dpr = 1;
       canvas.width = Math.floor(vw * dpr);
       canvas.height = Math.floor(vh * dpr);
       canvas.style.width = `${vw}px`;
@@ -124,7 +124,7 @@ export default function HeistCanvas() {
     let lastFrameTime = lastTime;
 
     const frame = (now) => {
-      if (now - lastFrameTime < FRAME_INTERVAL_MS) {
+      if (document.hidden || now - lastFrameTime < FRAME_INTERVAL_MS) {
         rafId = window.requestAnimationFrame(frame);
         return;
       }

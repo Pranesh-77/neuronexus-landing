@@ -107,17 +107,45 @@ export function FuzzyText({
       }
 
       const metrics = offCtx.measureText(fullText);
-      const actualLeft = metrics.actualBoundingBoxLeft ?? 0;
-      const actualRight =
-        letterSpacing !== 0 ? totalWidth : (metrics.actualBoundingBoxRight ?? metrics.width);
+      const actualLeft = Math.max(0, metrics.actualBoundingBoxLeft ?? 0);
+
+      // Measure cumulative width using the exact same segment/character loop as fillText
+      let measuredAdvanceW = 0;
+      let lastSegMetrics = metrics;
+      for (const seg of resolvedSegments) {
+        if (letterSpacing !== 0) {
+          for (const char of seg.text) {
+            const cm = offCtx.measureText(char);
+            measuredAdvanceW += cm.width + letterSpacing;
+            lastSegMetrics = cm;
+          }
+        } else {
+          const sm = offCtx.measureText(seg.text);
+          measuredAdvanceW += sm.width;
+          lastSegMetrics = sm;
+        }
+      }
+      if (letterSpacing !== 0 && fullText.length > 0) {
+        measuredAdvanceW -= letterSpacing;
+      }
+
+      const fullRightEdge =
+        actualLeft + (metrics.actualBoundingBoxRight ?? metrics.width);
+      const segRightEdge =
+        actualLeft +
+        measuredAdvanceW +
+        Math.max(0, (lastSegMetrics.actualBoundingBoxRight ?? 0) - (lastSegMetrics.width ?? 0));
+
       const actualAscent = metrics.actualBoundingBoxAscent ?? numericFontSize * 0.85;
       const actualDescent = metrics.actualBoundingBoxDescent ?? numericFontSize * 0.16;
-      const textBoundingWidth = Math.ceil(
-        letterSpacing !== 0 ? totalWidth : actualLeft + actualRight
-      );
-      const tightHeight = Math.ceil(actualAscent + actualDescent) + 4;
+      const textBoundingWidth = Math.ceil(Math.max(totalWidth, fullRightEdge, segRightEdge));
+      const topBuffer = 4;
+      const bottomBuffer = 8;
+      const tightHeight = Math.ceil(actualAscent + actualDescent) + topBuffer + bottomBuffer;
 
-      const extraWidthBuffer = 8;
+      const xOffset = 10;
+      const extraRightBuffer = 18;
+      const extraWidthBuffer = xOffset + extraRightBuffer;
       const logicalOffW = textBoundingWidth + extraWidthBuffer;
       const logicalOffH = tightHeight;
 
@@ -127,8 +155,8 @@ export function FuzzyText({
       offCtx.font = drawFont;
       offCtx.textBaseline = "alphabetic";
 
-      const xOffset = extraWidthBuffer / 2;
-      let cursorX = letterSpacing !== 0 ? xOffset : xOffset - actualLeft;
+      let cursorX = letterSpacing !== 0 ? xOffset : xOffset + actualLeft;
+      const baselineY = actualAscent + topBuffer;
 
       if (gradient && Array.isArray(gradient) && gradient.length >= 2) {
         const grad = offCtx.createLinearGradient(0, 0, logicalOffW, 0);
@@ -137,11 +165,11 @@ export function FuzzyText({
         for (const seg of resolvedSegments) {
           if (letterSpacing !== 0) {
             for (const char of seg.text) {
-              offCtx.fillText(char, cursorX, actualAscent + 2);
+              offCtx.fillText(char, cursorX, baselineY);
               cursorX += offCtx.measureText(char).width + letterSpacing;
             }
           } else {
-            offCtx.fillText(seg.text, cursorX, actualAscent + 2);
+            offCtx.fillText(seg.text, cursorX, baselineY);
             cursorX += offCtx.measureText(seg.text).width;
           }
         }
@@ -150,11 +178,11 @@ export function FuzzyText({
           offCtx.fillStyle = seg.color || color;
           if (letterSpacing !== 0) {
             for (const char of seg.text) {
-              offCtx.fillText(char, cursorX, actualAscent + 2);
+              offCtx.fillText(char, cursorX, baselineY);
               cursorX += offCtx.measureText(char).width + letterSpacing;
             }
           } else {
-            offCtx.fillText(seg.text, cursorX, actualAscent + 2);
+            offCtx.fillText(seg.text, cursorX, baselineY);
             cursorX += offCtx.measureText(seg.text).width;
           }
         }
@@ -174,7 +202,7 @@ export function FuzzyText({
       canvas.style.width = `${logicalCanvasW}px`;
       canvas.style.height = `${logicalCanvasH}px`;
       canvas.style.marginLeft = `-${horizontalMargin + xOffset}px`;
-      canvas.style.maxWidth = `calc(100% + ${horizontalMargin + xOffset}px)`;
+      canvas.style.maxWidth = `calc(100% + ${horizontalMargin * 2 + extraWidthBuffer}px)`;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.translate(horizontalMargin, verticalMargin);

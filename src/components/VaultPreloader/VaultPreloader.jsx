@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { HEIST_INTRO_OPEN_EVENT } from "../../utils/heistEvents";
 import { playVaultLockChime, playTacticalClick } from "../../utils/soundEngine";
@@ -9,6 +9,7 @@ import "./VaultPreloader.css";
 export default function VaultPreloader({ onComplete }) {
   const rootRef = useRef(null);
   const logoWrapRef = useRef(null);
+  const logoFloatRef = useRef(null);
   const glowRef = useRef(null);
   const dividerRef = useRef(null);
   const titleRef = useRef(null);
@@ -92,7 +93,7 @@ export default function VaultPreloader({ onComplete }) {
     }
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (prefersReducedMotion()) {
       window.dispatchEvent(new CustomEvent(HEIST_INTRO_OPEN_EVENT));
       const t = window.setTimeout(finishPreloader, 120);
@@ -107,9 +108,8 @@ export default function VaultPreloader({ onComplete }) {
         scale: 0.9,
         y: 0,
       });
-      gsap.set(glowRef.current, { opacity: 0.25, scale: 0.85 });
       gsap.set(dividerRef.current, { scaleX: 0 });
-      gsap.set(titleRef.current, { yPercent: 110 });
+      gsap.set(titleRef.current, { y: 0, yPercent: 110, autoAlpha: 1 });
       gsap.set(subLabelRef.current, { opacity: 0, y: 12 });
 
       const tl = gsap.timeline();
@@ -135,7 +135,7 @@ export default function VaultPreloader({ onComplete }) {
         0
       );
 
-      // Beat 1 (0.0s -> 1.1s): Precision Emblem & Plasma Aura Pulse
+      // Beat 1 (0.0s -> 1.1s): Precision Emblem Reveal (keep inline clipPath: none so CSS inset(0 50%) never re-clips)
       tl.to(
         logoWrapRef.current,
         {
@@ -143,20 +143,42 @@ export default function VaultPreloader({ onComplete }) {
           scale: 1,
           duration: 0.95,
           ease: "power3.out",
-          clearProps: "clipPath",
+          onComplete: () => {
+            if (logoWrapRef.current) {
+              logoWrapRef.current.style.clipPath = "none";
+            }
+          },
         },
         0.05
-      ).to(
+      );
+
+      // Continuous infinity emblem motion + crimson aura pulse that keeps running even after NEU₹ONEXUS 2.0 appears
+      gsap.fromTo(
         glowRef.current,
+        { opacity: 0.32, scale: 0.9 },
         {
-          opacity: 0.92,
-          scale: 1.08,
-          duration: 0.55,
+          opacity: 0.96,
+          scale: 1.14,
+          duration: 0.72,
           yoyo: true,
-          repeat: 1,
+          repeat: -1,
           ease: "sine.inOut",
-        },
-        0.1
+        }
+      );
+
+      gsap.fromTo(
+        logoFloatRef.current,
+        { y: -3, scale: 0.99, rotateY: -6, transformPerspective: 700 },
+        {
+          y: 3,
+          scale: 1.035,
+          rotateY: 6,
+          transformPerspective: 700,
+          duration: 1.35,
+          yoyo: true,
+          repeat: -1,
+          ease: "sine.inOut",
+        }
       );
 
       // Beat 2 (1.1s -> 2.2s): Logo Glide + Divider + Masked Title & KNOW-I SVCE Sub-label
@@ -198,8 +220,8 @@ export default function VaultPreloader({ onComplete }) {
           1.55
         );
 
-      // Beat 3 (2.55s): Reveal Hero cleanly through the Plasma veil
-      tl.call(runExitCurtain, [], 2.55);
+      // Beat 3 (2.75s): Reveal Hero cleanly while infinity emblem keeps pulsing until curtain lifts
+      tl.call(runExitCurtain, [], 2.75);
     }, rootRef);
 
     return () => {
@@ -252,13 +274,15 @@ export default function VaultPreloader({ onComplete }) {
       <div ref={stageRef} className="vault-preloader-stage">
         <div ref={logoWrapRef} className="vault-logo-wrap">
           <div ref={glowRef} className="vault-logo-glow" aria-hidden="true" />
-          <img
-            src="/nuro-logo-red.png"
-            alt="NEURONEXUS 2.0 Infinity Circuit Logo"
-            className="vault-logo-img"
-            width={544}
-            height={264}
-          />
+          <div ref={logoFloatRef} className="vault-logo-float">
+            <img
+              src="/nuro-logo-red.png"
+              alt="NEURONEXUS 2.0 Infinity Circuit Logo"
+              className="vault-logo-img"
+              width={544}
+              height={264}
+            />
+          </div>
         </div>
 
         <div ref={dividerRef} className="vault-crimson-divider" aria-hidden="true" />

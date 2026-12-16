@@ -44,7 +44,7 @@ float fbm(vec2 p) {
   float value = 0.0;
   float amp = 0.5;
   mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < 3; i++) {
     value += amp * vnoise(p);
     p = rot * p * 2.02 + vec2(17.1, 31.7);
     amp *= 0.5;
@@ -223,9 +223,8 @@ export default function PlasmaShaderBackdrop({ pointerStateRef }) {
     const uIntensity = gl.getUniformLocation(program, "u_intensity");
 
     const syncSize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.max(1, Math.floor((canvas.clientWidth || window.innerWidth) * dpr));
-      const h = Math.max(1, Math.floor((canvas.clientHeight || window.innerHeight) * dpr));
+      const w = Math.max(1, Math.floor(canvas.clientWidth || window.innerWidth));
+      const h = Math.max(1, Math.floor(canvas.clientHeight || window.innerHeight));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
@@ -268,6 +267,8 @@ export default function PlasmaShaderBackdrop({ pointerStateRef }) {
       // Single-frame reduced-motion path: draw once with zero continuous rAF loop
       draw(startMs);
     } else {
+      // Render frame 0 synchronously on mount so WebGL plasma is visible immediately with zero blank flash
+      draw(startMs);
       const loop = (now) => {
         draw(now);
         rafId = window.requestAnimationFrame(loop);

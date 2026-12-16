@@ -10,10 +10,10 @@ function getTokenClass(word) {
 }
 
 /**
- * Character-by-character typing animation revealing one character quickly
- * once scrolled into view, with an invisible full-text flow layer preventing height shift.
+ * High-speed rAF-driven typing animation revealing characters rapidly on scroll entry
+ * with an invisible full-text flow layer preventing height shift.
  */
-export default function TypingText({ text, delayMs = 18, className = "" }) {
+export default function TypingText({ text, delayMs = 9, className = "" }) {
   const containerRef = useRef(null);
   const { tokenEntries, totalChars } = useMemo(() => {
     const rawTokens = String(text || "").split(/(\s+)/);
@@ -53,22 +53,35 @@ export default function TypingText({ text, delayMs = 18, className = "" }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!hasStarted) return undefined;
-    if (visibleCount >= totalChars) return undefined;
+    if (!hasStarted || prefersReducedMotion()) return undefined;
 
-    const timerId = window.setTimeout(() => {
-      setVisibleCount((prev) => Math.min(totalChars, prev + 1));
-    }, delayMs);
+    let rafId = 0;
+    const startTs = performance.now();
+    const msPerChar = Math.max(1.5, delayMs);
 
-    return () => window.clearTimeout(timerId);
-  }, [hasStarted, visibleCount, totalChars, delayMs]);
+    const step = (now) => {
+      const nextCount = Math.min(
+        totalChars,
+        Math.floor((now - startTs) / msPerChar)
+      );
+      setVisibleCount((prev) => (nextCount > prev ? nextCount : prev));
+      if (nextCount < totalChars) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [hasStarted, totalChars, delayMs]);
 
   const isTypingDone = visibleCount >= totalChars;
 
