@@ -2,57 +2,131 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { animateKineticSectionHeader, prefersReducedMotion } from "../utils/heistMotion";
+import { playTacticalClick } from "../utils/soundEngine";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const TIMELINE_CHECKPOINTS = [
+// ============================================================================
+// PLACEHOLDER TIMELINE ARRAYS — Replace titles, times, and details later
+// ============================================================================
+const PHASE_1_TIMELINE = [
   {
-    time: "08:00 AM",
-    code: "08:00 AM // BREACH & SVCE ID CHECK-IN",
-    title: "Vault Entry & Operative Verification",
-    detail:
-      "All 4 SVCE crew members report on campus with valid SVCE ID cards. Shortlisted Phase 2 passes are verified and lab workstations assigned.",
+    slot: "SLOT 01",
+    time: "[TIME TBD]",
+    tag: "LOG_01",
+    title: "[PHASE 01 — CHECKPOINT 01 PLACEHOLDER]",
+    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
   },
   {
-    time: "09:00 AM",
-    code: "09:00 AM // 8H SPRINT BEGINS",
-    title: "Repository Initialization & Build Lock",
-    detail:
-      "The 8-hour clock starts. Crews initialize fresh Git repositories and begin architecting their domain solution.",
+    slot: "SLOT 02",
+    time: "[TIME TBD]",
+    tag: "LOG_02",
+    title: "[PHASE 01 — CHECKPOINT 02 PLACEHOLDER]",
+    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
   },
   {
-    time: "01:00 PM",
-    code: "01:00 PM // CHECKPOINT ALPHA",
-    title: "Mid-Sprint Mentor & Git Audit",
-    detail:
-      "Organizers and technical mentors inspect live progress, verify commit history, and stress-test core architecture.",
+    slot: "SLOT 03",
+    time: "[TIME TBD]",
+    tag: "LOG_03",
+    title: "[PHASE 01 — CHECKPOINT 03 PLACEHOLDER]",
+    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
   },
   {
-    time: "05:00 PM",
-    code: "05:00 PM // FINAL CODE FREEZE",
-    title: "Hard Lockdown & Live Jury Pitch",
-    detail:
-      "Repositories lock at 05:00 PM sharp. Crews present working prototypes to the judging panel for final vault bounty evaluation.",
+    slot: "SLOT 04",
+    time: "[TIME TBD]",
+    tag: "LOG_04",
+    title: "[PHASE 01 — CHECKPOINT 04 PLACEHOLDER]",
+    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
+  },
+];
+
+const PHASE_2_TIMELINE = [
+  {
+    slot: "SLOT 01",
+    time: "[TIME TBD]",
+    tag: "LOG_01",
+    title: "[PHASE 02 — CHECKPOINT 01 PLACEHOLDER]",
+    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
+  },
+  {
+    slot: "SLOT 02",
+    time: "[TIME TBD]",
+    tag: "LOG_02",
+    title: "[PHASE 02 — CHECKPOINT 02 PLACEHOLDER]",
+    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
+  },
+  {
+    slot: "SLOT 03",
+    time: "[TIME TBD]",
+    tag: "LOG_03",
+    title: "[PHASE 02 — CHECKPOINT 03 PLACEHOLDER]",
+    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
+  },
+  {
+    slot: "SLOT 04",
+    time: "[TIME TBD]",
+    tag: "LOG_04",
+    title: "[PHASE 02 — CHECKPOINT 04 PLACEHOLDER]",
+    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
+  },
+  {
+    slot: "SLOT 05",
+    time: "[TIME TBD]",
+    tag: "LOG_05",
+    title: "[PHASE 02 — CHECKPOINT 05 PLACEHOLDER]",
+    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
   },
 ];
 
 export default function TimelineSection() {
+  const [activePhase, setActivePhase] = useState("phase1");
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
   const laserRef = useRef(null);
   const plateRefs = useRef([]);
-  const [activeIdx, setActiveIdx] = useState(-1);
 
+  const checkpoints = activePhase === "phase1" ? PHASE_1_TIMELINE : PHASE_2_TIMELINE;
+
+  // Kinetic section header (runs once)
   useEffect(() => {
     const section = sectionRef.current;
-    const laser = laserRef.current;
-    if (!section || !laser) return undefined;
-
+    if (!section) return undefined;
     const ctx = gsap.context(() => {
       animateKineticSectionHeader({
         root: headerRef.current,
         trigger: headerRef.current,
       });
+    }, section);
+    return () => ctx.revert();
+  }, []);
+
+  // Re-run staggered reveal & reset vertical crimson laser rail on phase switch
+  useEffect(() => {
+    const section = sectionRef.current;
+    const laser = laserRef.current;
+    if (!section || !laser) return undefined;
+
+    const plates = plateRefs.current.slice(0, checkpoints.length).filter(Boolean);
+
+    const ctx = gsap.context(() => {
+      if (prefersReducedMotion()) {
+        gsap.set(laser, { scaleY: 1 });
+        gsap.set(plates, { y: 0, opacity: 1 });
+        return;
+      }
+
+      gsap.fromTo(
+        plates,
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          stagger: 0.06,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        }
+      );
 
       gsap.fromTo(
         laser,
@@ -69,65 +143,97 @@ export default function TimelineSection() {
           },
         }
       );
-
-      plateRefs.current.forEach((plate, idx) => {
-        if (!plate) return;
-        if (!prefersReducedMotion()) {
-          gsap.fromTo(
-            plate,
-            {
-              scale: 0.96,
-              rotateX: 12,
-              opacity: 0.55,
-              transformPerspective: 1200,
-              transformOrigin: "50% 0%",
-            },
-            {
-              scale: 1.02,
-              rotateX: 0,
-              opacity: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: plate,
-                start: "top 85%",
-                end: "top 55%",
-                scrub: 0.6,
-              },
-            }
-          );
-        }
-
-        ScrollTrigger.create({
-          trigger: plate,
-          start: "top 65%",
-          end: "bottom 45%",
-          onEnter: () => setActiveIdx(idx),
-          onEnterBack: () => setActiveIdx(idx),
-        });
-      });
     }, section);
 
+    ScrollTrigger.refresh();
     return () => ctx.revert();
-  }, []);
+  }, [activePhase, checkpoints.length]);
 
   return (
     <section
       id="timeline"
       ref={sectionRef}
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t-2 border-[#26262C]"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t-2 border-[#26262C] bg-[#050505]"
     >
       <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div ref={headerRef} className="mb-14 border-b-2 border-[#26262C] pb-6">
-          <p className="kinetic-subtext font-mono text-xs uppercase tracking-[0.24em] text-[#E50914] mb-2">
-            DOSSIER 04 // 8-HOUR HEIST EXECUTION
-          </p>
-          <div className="overflow-hidden">
-            <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-white">
-              Sprint Timeline &amp; Checkpoints
-            </h2>
+        <div
+          ref={headerRef}
+          className="mb-8 border-b-2 border-[#26262C] pb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
+        >
+          <div>
+            <p className="kinetic-subtext font-mono text-xs uppercase tracking-[0.24em] text-[#E50914] mb-2">
+              DOSSIER 04 // EXECUTION TIMELINE
+            </p>
+            <div className="overflow-hidden">
+              <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-[#FFFFFF]">
+                Sprint Timeline &amp; Checkpoints
+              </h2>
+            </div>
+            <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#E50914]" />
           </div>
-          <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#E50914]" />
+
+          <span className="kinetic-subtext self-start sm:self-end px-3 py-1.5 rounded-[2px] border border-[#D4AF37]/60 bg-[#0B0B0D] font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4AF37]">
+            TENTATIVE // TIMELINE PLACEHOLDERS
+          </span>
+        </div>
+
+        {/* Interactive Two-Phase Steel Switchboard */}
+        <div className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-3 p-2 bg-[#0B0B0D] border-2 border-[#26262C] rounded-[2px]">
+          <button
+            type="button"
+            onClick={() => {
+              playTacticalClick();
+              setActivePhase("phase1");
+            }}
+            className={`px-5 py-3.5 rounded-[2px] text-left border-2 transition-colors cursor-pointer ${
+              activePhase === "phase1"
+                ? "bg-[#E50914] border-[#E50914] text-[#FFFFFF] shadow-[4px_4px_0px_#0B0B0D]"
+                : "bg-[#0B0B0D] border-[#26262C] text-[#A1A1AA] hover:border-[#E50914] hover:text-white"
+            }`}
+          >
+            <div className="font-display text-xl font-black uppercase tracking-wide">
+              PHASE 01
+            </div>
+            <div
+              className={`font-mono text-[11px] uppercase tracking-[0.16em] mt-0.5 ${
+                activePhase === "phase1" ? "text-[#F4F4F5]" : "text-[#A1A1AA]"
+              }`}
+            >
+              DAY 01 · [VENUE TBD]
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              playTacticalClick();
+              setActivePhase("phase2");
+            }}
+            className={`px-5 py-3.5 rounded-[2px] text-left border-2 transition-colors cursor-pointer ${
+              activePhase === "phase2"
+                ? "bg-[#E50914] border-[#E50914] text-[#FFFFFF] shadow-[4px_4px_0px_#0B0B0D]"
+                : "bg-[#0B0B0D] border-[#26262C] text-[#A1A1AA] hover:border-[#E50914] hover:text-white"
+            }`}
+          >
+            <div className="font-display text-xl font-black uppercase tracking-wide">
+              PHASE 02
+            </div>
+            <div
+              className={`font-mono text-[11px] uppercase tracking-[0.16em] mt-0.5 ${
+                activePhase === "phase2" ? "text-[#F4F4F5]" : "text-[#A1A1AA]"
+              }`}
+            >
+              DAY 02 · [VENUE TBD]
+            </div>
+          </button>
+        </div>
+
+        {/* Phase Status Telemetry Strip */}
+        <div className="mb-10 bg-[#0B0B0D] border border-[#26262C] border-l-4 border-l-[#D4AF37] rounded-[2px] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8]">
+          {activePhase === "phase1"
+            ? "PHASE 01 LOG // [DATE TBD] · [VENUE PLACEHOLDER] · SCHEDULE RELEASING SOON"
+            : "PHASE 02 LOG // [DATE TBD] · [VENUE PLACEHOLDER] · SCHEDULE RELEASING SOON"}
         </div>
 
         {/* Vertical Steel Conduit Rail + Armor Plates */}
@@ -148,15 +254,15 @@ export default function TimelineSection() {
             />
           </div>
 
-          <div className="space-y-8">
-            {TIMELINE_CHECKPOINTS.map((cp, idx) => (
+          <div className="space-y-6">
+            {checkpoints.map((cp, idx) => (
               <div
-                key={cp.code}
+                key={`${activePhase}-${cp.slot}`}
                 ref={(el) => {
                   plateRefs.current[idx] = el;
                 }}
-                className="relative bg-[#0B0B0D] border-2 border-[#26262C] border-l-4 border-l-[#E50914] p-6 sm:p-7"
-                style={{ boxShadow: "6px 6px 0px #E50914" }}
+                className="relative bg-[#0B0B0D] border-2 border-[#26262C] border-l-4 border-l-[#E50914] rounded-[2px] p-6 sm:p-7"
+                style={{ boxShadow: "6px 6px 0px #0B0B0D" }}
               >
                 {/* Conduit Node Connector */}
                 <span
@@ -164,21 +270,18 @@ export default function TimelineSection() {
                   aria-hidden="true"
                 />
 
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#E50914]">
-                    {cp.code}
-                  </span>
-                  <span
-                    className={`font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-0.5 border transition-colors duration-200 ${
-                      activeIdx === idx
-                        ? "bg-[#E50914] border-[#E50914] text-white shadow-[0_0_12px_rgba(229,9,20,0.8)]"
-                        : "bg-[#111114] border-[#26262C] text-[#A1A1AA]"
-                    }`}
-                  >
-                    {activeIdx === idx ? "ACTIVE CHECKPOINT" : "SCHEDULED"}
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <div className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.18em]">
+                    <span className="text-[#E50914]">{cp.slot}</span>
+                    <span className="text-[#52525B]">|</span>
+                    <span className="text-[#D4AF37]">{cp.time}</span>
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-[2px] bg-[#111114] border border-[#26262C] text-[#A1A1AA]">
+                    {cp.tag}
                   </span>
                 </div>
-                <h3 className="font-display text-xl sm:text-2xl font-black uppercase text-white mb-2">
+
+                <h3 className="font-display text-xl sm:text-2xl font-black uppercase text-[#FFFFFF] mb-2">
                   {cp.title}
                 </h3>
                 <p className="text-sm text-[#A1A1AA] leading-relaxed">{cp.detail}</p>
