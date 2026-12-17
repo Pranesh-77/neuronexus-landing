@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowUpRight,
   Layers,
+  Lock,
   ShieldCheck,
   Target,
   Terminal,
@@ -23,7 +24,6 @@ gsap.registerPlugin(ScrollTrigger);
 const DOMAIN_ITEMS = eventData.domains.items || [];
 
 export default function DomainsSection({ onOpenRegister }) {
-  const { domains } = eventData;
   const items = DOMAIN_ITEMS;
 
   const [activeDomain, setActiveDomain] = useState(null);
@@ -109,21 +109,22 @@ export default function DomainsSection({ onOpenRegister }) {
           >
             <div>
               <p className="kinetic-subtext font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#0B0B0D] mb-2">
-                DOSSIER 02 // TARGET SECTORS
+                PHASE 01 // FREE ONLINE SCREENING TRACKS
               </p>
               <div className="overflow-hidden">
                 <h2 className="kinetic-line font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-[-0.03em] text-[#FFFFFF]">
-                  Problem Domains
+                  Problem Domains{" "}
+                  <span className="text-[#0B0B0D]">for Phase 1</span>
                 </h2>
               </div>
               <p className="kinetic-subtext mt-3 max-w-2xl text-sm sm:text-base text-[#F4F4F5] leading-relaxed">
-                {domains.subheading}
+                Choose your crew&apos;s target sector for Phase 1 screening. Inspect technical objectives, deliverables, and judging criteria before submitting your Phase 1 blueprint.
               </p>
             </div>
 
             <div className="kinetic-subtext shrink-0 self-start lg:self-end">
               <div className="inline-flex flex-col items-start rounded-[2px] border-2 border-[#0B0B0D] bg-[#0B0B0D] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFFFF] -rotate-2 shadow-[4px_4px_0px_rgba(11,11,13,0.45)]">
-                <span>{domains.eyebrow}</span>
+                <span>PHASE 01 // OPEN SECTORS</span>
               </div>
             </div>
           </div>
@@ -206,9 +207,27 @@ export default function DomainsSection({ onOpenRegister }) {
         aria-hidden="true"
       />
 
-      {/* Phase 02 Locked Teaser below Phase 1 */}
-      <div className="max-w-7xl mx-auto mt-20 px-4 sm:px-6 lg:px-8 pb-20">
-        <VaultCoreScrollCanvas />
+      {/* Phase 02 Surprise Header & Gold Bar Vault Reveal */}
+      <div className="relative pt-16 sm:pt-20 pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#F59E0B]">
+            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>PHASE 02 // CLASSIFIED SURPRISE ROUND</span>
+          </div>
+
+          <h2 className="mt-5 font-display text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-[-0.03em] text-white">
+            Phase 2:{" "}
+            <span className="text-[#E50914]">The Surprise Vault</span>
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#A1A1AA]">
+            No leaked briefs. No pre-announced tracks. Shortlisted crews enter a high-stakes 8-hour surprise protocol unveiled only inside the SVCE Vault—scroll down to breach the core.
+          </p>
+        </div>
+
+        <div className="max-w-7xl mx-auto mt-8">
+          <VaultCoreScrollCanvas />
+        </div>
       </div>
 
       {/* Blueprint Dossier Modal (Portaled above sticky navbar) */}

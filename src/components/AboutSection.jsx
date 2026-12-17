@@ -1,30 +1,37 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Clock, MapPin, Trophy, Users } from "lucide-react";
+import { Lock, ShieldCheck } from "lucide-react";
 import { eventData } from "../data/eventData";
 import ProfessorModel3D from "./ProfessorModel3D";
 import TextPressure from "./TextPressure";
-import TypingText from "./TypingText";
+import ColourfulText from "@/components/ui/colourful-text";
+import PixelCard from "@/components/ui/PixelCard";
 import { animateRevealStagger, HEIST_MOTION } from "../utils/heistMotion";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const STAT_ICONS = {
-  clock: Clock,
-  users: Users,
-  mapPin: MapPin,
-  trophy: Trophy,
-};
-
-function formatInteger(value) {
-  return new Intl.NumberFormat("en-IN").format(Math.round(value));
-}
+const PHASE_OVERVIEW = [
+  {
+    code: "PHASE 01 // FREE ONLINE SCREENING",
+    icon: ShieldCheck,
+    colors: ["#fecdd3", "#ff1e27", "#e50914"],
+    glowColor: "#e50914",
+    shape: "square",
+    title: "Blueprint Submission & Squad Selection",
+    body: "Form a 4-member SVCE squad and enter Phase 1 at zero cost. Pick one of the Phase 1 Problem Domains below, engineer your architecture & prototype pitch, and submit for screening. Top crews shortlist for the campus finale—and your Phase 1 score carries forward as leverage.",
+  },
+  {
+    code: "PHASE 02 // 8-HOUR ON-CAMPUS FINALE",
+    icon: Lock,
+    colors: ["#fecdd3", "#ff1e27", "#e50914"],
+    glowColor: "#e50914",
+    shape: "square",
+    title: "The Surprise Vault Lock-In at SVCE",
+    body: "Shortlisted squads unlock Phase 2 entry and converge on campus for the live 8-hour build sprint. Unlike Phase 1, the real Phase 2 escalation, surprise rule twists, and final vault constraints remain sealed until opening lockdown—forcing crews to adapt, build, and pitch live.",
+  },
+];
 
 export default function AboutSection() {
   const { about } = eventData;
   const sectionRef = useRef(null);
-  const metricValueRefs = useRef([]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -33,14 +40,7 @@ export default function AboutSection() {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const metricNodes = metricValueRefs.current.filter(Boolean);
-
-    if (reduced) {
-      metricNodes.forEach((node) => {
-        node.textContent = node.dataset.finalValue;
-      });
-      return undefined;
-    }
+    if (reduced) return undefined;
 
     const context = gsap.context(() => {
       const headerItems = section.querySelectorAll("header > *");
@@ -53,45 +53,14 @@ export default function AboutSection() {
         start: "top 82%",
       });
 
-      const briefNotes = section.querySelectorAll(".about-brief-note");
+      const phaseCards = section.querySelectorAll(".about-phase-card");
       animateRevealStagger({
-        targets: briefNotes,
-        trigger: briefNotes[0] || section,
+        targets: phaseCards,
+        trigger: phaseCards[0] || section,
         y: HEIST_MOTION.yCard,
         duration: HEIST_MOTION.cardDuration,
         stagger: HEIST_MOTION.stagger,
         start: HEIST_MOTION.scrollStart,
-      });
-
-      metricNodes.forEach((node, index) => {
-        const finalValue = node.dataset.finalValue;
-        const match = finalValue.match(/^([^\d]*)([\d,]+)(.*)$/);
-        if (!match) return;
-
-        const [, prefix, rawNumber, suffix] = match;
-        const target = Number(rawNumber.replace(/,/g, ""));
-        const counter = { value: 0 };
-
-        ScrollTrigger.create({
-          trigger: node,
-          start: "top 88%",
-          once: true,
-          onEnter: () => {
-            gsap.to(counter, {
-              value: target,
-              duration: 1.15,
-              delay: index * 0.08,
-              ease: "power2.out",
-              onUpdate: () => {
-                node.textContent =
-                  `${prefix}${formatInteger(counter.value)}${suffix}`;
-              },
-              onComplete: () => {
-                node.textContent = finalValue;
-              },
-            });
-          },
-        });
       });
     }, section);
 
@@ -108,43 +77,27 @@ export default function AboutSection() {
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-28">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="order-2 lg:order-1 lg:col-span-7">
-            <header className="mb-9">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F59E0B] sm:text-xs">
-                {about.eyebrow}
-              </p>
+            <header className="mb-8">
               <h2
                 id="about-heading"
-                className="mt-4 max-w-3xl text-4xl uppercase leading-[1.02] tracking-[-0.02em] text-[#F4F4F5] sm:text-5xl lg:text-6xl"
+                className="max-w-3xl text-4xl uppercase leading-[1.02] tracking-[-0.02em] text-[#F4F4F5] sm:text-5xl lg:text-6xl"
               >
-                <TextPressure text={about.heading} maxDistance={240} />
+                <TextPressure text={about.heading} maxDistance={240} brandHighlight />
               </h2>
             </header>
 
             <div className="about-mission-copy">
-              <p>
-                <TypingText text={about.lead} delayMs={9} />
+              <p className="text-[#F4F4F5]">
+                {String(about.lead || "")
+                  .split(/(Know-I|NEUR₹ONEXUS 2\.0|hackathon)/gi)
+                  .map((part, idx) =>
+                    /^(Know-I|NEUR₹ONEXUS 2\.0|hackathon)$/i.test(part) ? (
+                      <ColourfulText key={`${idx}-${part}`} text={part} />
+                    ) : (
+                      <React.Fragment key={`${idx}-txt`}>{part}</React.Fragment>
+                    )
+                  )}
               </p>
-            </div>
-
-            <div className="mt-12 border-t border-white/15">
-              {about.cards.map((card) => (
-                <article
-                  key={card.code}
-                  className="about-brief-note grid gap-3 border-b border-white/10 py-5 sm:grid-cols-[120px_1fr] sm:gap-6"
-                >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF1E27]">
-                    {card.code}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-xl uppercase tracking-wide text-[#F4F4F5]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-                      {card.body}
-                    </p>
-                  </div>
-                </article>
-              ))}
             </div>
           </div>
 
@@ -189,41 +142,65 @@ export default function AboutSection() {
           </aside>
         </div>
 
-        <div className="about-metric-strip mt-16 grid grid-cols-2 border-l border-t border-white/15 sm:mt-24 lg:grid-cols-4">
-          {about.highlights.map((stat, index) => {
-            const Icon = STAT_ICONS[stat.icon] || Trophy;
-            const isPrize = stat.icon === "trophy";
+        {/* Same-Row Horizontal Rectangular Phase 01 & Phase 02 PixelCards */}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {PHASE_OVERVIEW.map((phase, index) => {
+            const Icon = phase.icon;
             return (
-              <article
-                key={stat.label}
-                className={`about-metric-cell group relative border-b border-r border-white/15 px-4 py-5 sm:px-6 sm:py-7 ${
-                  isPrize ? "about-prize-metric" : ""
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#A1A1AA] sm:text-[10px]">
-                    {stat.label}
-                  </span>
-                  <Icon
-                    className={`h-4 w-4 ${isPrize ? "text-[#F59E0B]" : "text-[#E50914]"}`}
-                    aria-hidden="true"
-                  />
-                </div>
-                <strong
-                  ref={(node) => {
-                    metricValueRefs.current[index] = node;
+              <div key={phase.code} className="about-phase-card flex">
+                <PixelCard
+                  colors={phase.colors}
+                  glowColor={phase.glowColor}
+                  shape={phase.shape}
+                  origin="pointer"
+                  gap={7}
+                  pixelSize={2}
+                  speed={34}
+                  revealDuration={600}
+                  spotlight={0.35}
+                  glow={0.3}
+                  opacity={0.26}
+                  fade={0.65}
+                  trigger="hover"
+                  radius={16}
+                  clickPulse
+                  intro
+                  introDelay={index * 160}
+                  theme="dark"
+                  className="w-full h-full border border-[#E50914]/35 transition-colors duration-200 hover:border-[#E50914]/70"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    display: "block",
+                    "--pixel-card-surface":
+                      "linear-gradient(135deg, rgba(16, 14, 20, 0.94) 0%, rgba(10, 9, 13, 0.96) 100%)",
                   }}
-                  data-final-value={stat.value}
-                  className={`about-metric-value mt-5 block font-display text-2xl font-semibold uppercase leading-none tracking-tight sm:text-3xl lg:text-[2rem] ${
-                    isPrize ? "text-[#F59E0B]" : "text-[#F4F4F5]"
-                  }`}
                 >
-                  {stat.value}
-                </strong>
-                <span className="mt-2 block font-mono text-[9px] leading-relaxed text-[#A1A1AA] sm:text-[10px]">
-                  {stat.detail}
-                </span>
-              </article>
+                  <article className="flex h-full w-full flex-col justify-between p-5 sm:px-7 sm:py-6 text-left select-text">
+                    <div>
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-black/50">
+                          <Icon
+                            className="h-4 w-4 text-[#E50914]"
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#D4D4D8]">
+                          {phase.code}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3.5 font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-[#F4F4F5]">
+                        {phase.title}
+                      </h3>
+
+                      <p className="mt-2 text-sm leading-relaxed text-[#B4B4BD]">
+                        {phase.body}
+                      </p>
+                    </div>
+                  </article>
+                </PixelCard>
+              </div>
             );
           })}
         </div>

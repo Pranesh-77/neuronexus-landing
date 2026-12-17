@@ -737,7 +737,7 @@ html.scroll-smooth {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 46% 52% at 68% 48%, rgba(229, 9, 20, 0.22), rgba(245, 158, 11, 0.06) 46%, transparent 74%),
+    radial-gradient(ellipse 46% 52% at 74% 48%, rgba(229, 9, 20, 0.22), rgba(245, 158, 11, 0.06) 46%, transparent 74%),
     linear-gradient(115deg, transparent 48%, rgba(212, 212, 216, 0.025) 48.1%, transparent 48.25%);
 }
 
@@ -783,7 +783,7 @@ html.scroll-smooth {
 @media (min-width: 1024px) {
   .flux-hero-operative-anchor {
     top: 48%;
-    left: 65%;
+    left: 73%;
   }
 }
 
@@ -849,6 +849,13 @@ html.scroll-smooth {
 .flux-hero-lead {
   max-width: 670px;
   text-align: left;
+}
+
+@media (min-width: 1120px) {
+  .flux-hero-lead,
+  .flux-hero-foot {
+    margin-left: clamp(28px, 3.6vw, 68px);
+  }
 }
 
 .flux-hero-note {

@@ -71,8 +71,8 @@ export default function MemoriesSection() {
             </div>
 
             {/* Bottom Center Summary */}
-            <div className="flex flex-col items-center max-w-lg">
-              <p className="text-balance text-xs sm:text-sm text-[#D4D4D8] leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+            <div className="flex flex-col items-center max-w-2xl">
+              <p className="text-balance text-sm sm:text-base lg:text-[17px] text-[#E4E4E7] leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
                 {memories.subheading}
               </p>
             </div>

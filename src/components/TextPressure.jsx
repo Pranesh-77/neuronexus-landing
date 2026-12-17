@@ -36,6 +36,7 @@ function easeInOutCubic(t) {
 export default function TextPressure({
   text,
   className = "",
+  brandHighlight = false,
   maxDistance = 240,
   minWeight = 100,
   maxWeight = 900,
@@ -303,31 +304,48 @@ export default function TextPressure({
     >
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
-        {words.map((word, wIdx) => (
-          <React.Fragment key={`${word}-${wIdx}`}>
-            <span className="inline-block whitespace-nowrap">
-              {Array.from(word).map((char) => {
-                const idx = globalIdx;
-                globalIdx += 1;
-                return (
-                  <span
-                    key={idx}
-                    ref={(el) => {
-                      spanRefs.current[idx] = el;
-                    }}
-                    className="inline-block will-change-[font-variation-settings]"
-                    style={{
-                      fontVariationSettings: `'wght' ${minWeight}, 'wdth' ${minWidth}, 'ital' ${minItal}`,
-                    }}
-                  >
-                    {char}
-                  </span>
-                );
-              })}
-            </span>
-            {wIdx < words.length - 1 ? " " : null}
-          </React.Fragment>
-        ))}
+        {words.map((word, wIdx) => {
+          const upperWord = word.toUpperCase();
+          const isBrandWord = brandHighlight && /^NEUR₹?ONEXUS$/.test(upperWord);
+          const isEditionWord = brandHighlight && upperWord === "2.0";
+
+          return (
+            <React.Fragment key={`${word}-${wIdx}`}>
+              <span className="inline-block whitespace-nowrap">
+                {Array.from(word).map((char, cIdx) => {
+                  const idx = globalIdx;
+                  globalIdx += 1;
+                  let toneClass = "";
+                  if (isBrandWord) {
+                    toneClass =
+                      (cIdx === 3 && (char.toUpperCase() === "R" || char === "₹")) ||
+                      char === "₹"
+                        ? "text-[#FF1E27]"
+                        : "text-white";
+                  } else if (isEditionWord) {
+                    toneClass = "text-[#A1A1AA]";
+                  }
+
+                  return (
+                    <span
+                      key={idx}
+                      ref={(el) => {
+                        spanRefs.current[idx] = el;
+                      }}
+                      className={`inline-block will-change-[font-variation-settings] ${toneClass}`}
+                      style={{
+                        fontVariationSettings: `'wght' ${minWeight}, 'wdth' ${minWidth}, 'ital' ${minItal}`,
+                      }}
+                    >
+                      {char}
+                    </span>
+                  );
+                })}
+              </span>
+              {wIdx < words.length - 1 ? " " : null}
+            </React.Fragment>
+          );
+        })}
       </span>
     </span>
   );

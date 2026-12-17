@@ -22,7 +22,7 @@ export default function VaultSeamDivider() {
   const defaultNodes = [
     {
       id: "mint",
-      label: hero.tickerItems?.[0] || "24H ROYAL MINT",
+      label: hero.tickerItems?.[0] || "8HR ROYAL MINT",
       kind: "dot-red",
     },
     {
