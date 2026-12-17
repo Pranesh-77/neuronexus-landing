@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Award, Crown, Shield, Check } from "lucide-react";
@@ -52,7 +52,7 @@ function parseAmount(str, fallback) {
 
 export default function PrizesSection() {
   const { prizes } = eventData;
-  const topThree = (prizes?.tiers || []).slice(0, 3);
+  const topThree = useMemo(() => (prizes?.tiers || []).slice(0, 3), [prizes?.tiers]);
 
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
@@ -156,7 +156,7 @@ export default function PrizesSection() {
       cleanups.forEach((fn) => fn());
       ctx.revert();
     };
-  }, [topThree.length]);
+  }, [topThree]);
 
   return (
     <section

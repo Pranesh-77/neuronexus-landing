@@ -1,16 +1,28 @@
-# React + Vite
+# NEURONEXUS 2.0
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Production landing page for the NEURONEXUS 2.0 SVCE hackathon.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm install
+npm run dev
+```
 
-## React Compiler
+## Verification
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```powershell
+npm run lint
+npm run build
+npm run preview
+```
 
-## Expanding the Oxlint configuration
+## Deployment
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The project uses Vite and can be deployed on Vercel, Netlify, Cloudflare Pages, or a static host.
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- SPA fallback: configured in `vercel.json` and `public/_redirects`
+
+Before deployment, replace the mailto registration URL in `src/data/eventData.js` with the final official registration portal URL and confirm the event date, deadline, venue, prize details, and coordinator information.

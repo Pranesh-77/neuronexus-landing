@@ -21,11 +21,11 @@ export const eventData = {
     operationCode: "OP-NN2-SVCE-2027",
     // ISO 8601 timestamp with IST (+05:30) offset — update to shift countdown & timeline status
     countdownTarget: "2027-02-20T09:00:00+05:30",
-    eventDatesLabel: "[YOUR EVENT DATE]",
-    registrationDeadlineLabel: "[YOUR EVENT DATE]",
+    eventDatesLabel: "FEB 20, 2027",
+    registrationDeadlineLabel: "FEB 20, 2027",
     // External Registration Portal URL (built by the registration team).
     // Clicking any "Register Now" / "Register Your Crew" CTA navigates directly here.
-    registrationUrl: "https://unstop.com/",
+    registrationUrl: "mailto:knowi.cse@svce.ac.in?subject=NEURONEXUS%202.0%20Registration",
     openRegistrationInNewTab: false,
     contactEmail: "knowi.cse@svce.ac.in",
   },
@@ -84,7 +84,7 @@ export const eventData = {
       {
         code: "UNIT // 02",
         title: "Heist Format",
-        body: "Phase 1 registration is completely free for SVCE teams of 4. Organizers shortlist selected teams for Phase 2 registration fee payment and the final 8-hour on-campus sprint at [VENUE / LAB NAME], where crews ship a working prototype and pitch live.",
+        body: "Phase 1 registration is completely free for SVCE teams of 4 and happens at SVCE. Organizers shortlist selected teams for Phase 2 registration fee payment and the final 8-hour on-campus sprint at a venue yet to be announced, where crews ship a working prototype and pitch live.",
       },
     ],
     highlights: [
@@ -103,12 +103,12 @@ export const eventData = {
       {
         label: "Eligibility",
         value: "SVCE Only",
-        detail: "[VENUE / LAB NAME]",
+        detail: "Venue to be announced",
         icon: "mapPin",
       },
       {
         label: "Prize Pool",
-        value: "[PRIZE POOL]",
+        value: "Exciting Prizes",
         detail: "Vault Cash & Track Bounties",
         icon: "trophy",
       },
@@ -269,11 +269,11 @@ export const eventData = {
         id: "phase-1",
         phase: "PHASE 01",
         title: "Briefing & Crew Check-In",
-        dateLabel: "[YOUR EVENT DATE]",
+        dateLabel: "Day 1 · Feb 20, 2027",
         displayTime: "08:00 AM – 09:00 AM",
         startIso: "2027-02-20T08:00:00+05:30",
         endIso: "2027-02-20T09:00:00+05:30",
-        location: "[VENUE / LAB NAME]",
+        location: "SVCE",
         description:
           "SVCE student ID verification, crew check-in, opening briefing by Know-I Club & Dept. of CSE, and problem blueprint lock-in.",
       },
@@ -281,11 +281,11 @@ export const eventData = {
         id: "phase-2",
         phase: "PHASE 02",
         title: "Vault Doors Open — 8-Hour Sprint Begins",
-        dateLabel: "[YOUR EVENT DATE]",
+        dateLabel: "Day 1 · Feb 20, 2027",
         displayTime: "09:00 AM – 01:00 PM",
         startIso: "2027-02-20T09:00:00+05:30",
         endIso: "2027-02-20T13:00:00+05:30",
-        location: "[VENUE / LAB NAME]",
+        location: "Venue to be announced",
         description:
           "8-hour clock starts. Teams initialize fresh GitHub repos, finalize system architecture, and begin core prototyping.",
       },
@@ -412,7 +412,7 @@ export const eventData = {
     galleryHeading: "NEURONEXUS 1.0 Event Gallery",
     headingLeft: "MEMORIES IN",
     headingRight: "MOTION",
-    caption: "Last Year at SVCE Vault • Photos & Live Event Reels",
+    caption: "Last Year at Taramani • Photos & Live Event Reels",
     subheading:
       "Inside NEURONEXUS 1.0 — crews breaching problem vaults, midnight debugging sprints, mentor critiques, and the Royal Mint finale.",
     items: [
@@ -616,7 +616,7 @@ export const eventData = {
         category: "Logistics",
         question: "How does the two-phase registration and fee process work?",
         answer:
-          "Phase 1 (Initial Registration) is 100% free—SVCE teams of 4 register online with their team details and initial domain/idea. Organizers evaluate Phase 1 submissions and shortlist selected teams. Only shortlisted teams proceed to Phase 2 registration fee payment and the final 8-hour hackathon at [VENUE / LAB NAME].",
+          "Phase 1 (Initial Registration) is 100% free—SVCE teams of 4 register online with their team details and initial domain/idea. Organizers evaluate Phase 1 submissions and shortlist selected teams. Phase 1 happens at SVCE; only shortlisted teams proceed to Phase 2 registration fee payment and the final 8-hour hackathon at a venue yet to be announced.",
       },
       {
         id: "faq-4",
@@ -726,9 +726,6 @@ export const eventData = {
     summary:
       "NEUR₹ONEXUS 2.0 is the annual 8-hour intra-college hackathon hosted by Know-I Club, Department of Computer Science and Engineering at Sri Venkateswara College of Engineering (SVCE), Sriperumbudur.",
     socials: [
-      { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
-      { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
-      { label: "GitHub", href: "https://github.com", icon: "github" },
       { label: "Email", href: "mailto:knowi.cse@svce.ac.in", icon: "mail" },
     ],
     copyright:

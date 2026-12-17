@@ -1,5 +1,4 @@
 import React from "react";
-import { eventData } from "../data/eventData";
 import { ImageStreamHero } from "@/components/ui/image-stream-hero";
 
 const GALLERY_STREAM_IMAGES = [
@@ -18,15 +17,12 @@ const GALLERY_STREAM_IMAGES = [
   { src: "/images/gallery/memory-13.jpeg", alt: "NEURONEXUS 1.0 event memory 13 at SVCE" },
   { src: "/images/gallery/memory-14.jpeg", alt: "NEURONEXUS 1.0 event memory 14 at SVCE" },
   { src: "/images/gallery/memory-15.jpeg", alt: "NEURONEXUS 1.0 event memory 15 at SVCE" },
-  { src: "/images/gallery/memory-16.jpeg", alt: "NEURONEXUS 1.0 event memory 16 at SVCE" },
 ];
 
 /**
  * NEURONEXUS 1.0 Event Gallery (#gallery) powered by ImageStreamHero 3D perspective corridor.
  */
 export default function MemoriesSection() {
-  const { memories } = eventData;
-
   return (
     <section
       id="gallery"
@@ -66,14 +62,7 @@ export default function MemoriesSection() {
               </h2>
 
               <p className="mt-2.5 font-mono text-[10.5px] sm:text-xs uppercase tracking-[0.22em] text-[#F59E0B]">
-                Last Year at SVCE • Photos &amp; Live Event Reels
-              </p>
-            </div>
-
-            {/* Bottom Center Summary */}
-            <div className="flex flex-col items-center max-w-2xl">
-              <p className="text-balance text-sm sm:text-base lg:text-[17px] text-[#E4E4E7] leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                {memories.subheading}
+                Last Year at Taramani • Photos &amp; Live Event Reels
               </p>
             </div>
           </div>

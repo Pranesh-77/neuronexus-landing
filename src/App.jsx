@@ -7,6 +7,7 @@ import { HEIST_INTRO_OPEN_EVENT } from "./utils/heistEvents";
 import HeistCanvas from "./components/HeistCanvas";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
+import VaultSeamDivider from "./components/VaultSeamDivider";
 import AboutSection from "./components/AboutSection";
 import DomainsSection from "./components/DomainsSection";
 import RulesSection from "./components/RulesSection";
@@ -133,6 +134,7 @@ export default function App() {
           <div className="studio-grid-lines" aria-hidden="true" />
           <div className="relative z-[1]">
             <HeroSection />
+            <VaultSeamDivider />
             <AboutSection />
             <DomainsSection onOpenRegister={openRegisterDrawer} />
           </div>
@@ -148,6 +150,7 @@ export default function App() {
       </main>
       <FooterSection />
       <Phase1RegistrationDrawer
+        key={preselectedDomain || "default"}
         isOpen={regDrawerOpen}
         onClose={() => setRegDrawerOpen(false)}
         preselectedDomain={preselectedDomain}

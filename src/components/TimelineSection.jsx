@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Lock } from "lucide-react";
 import { animateKineticSectionHeader, prefersReducedMotion } from "../utils/heistMotion";
 import { playTacticalClick } from "../utils/soundEngine";
 
@@ -200,31 +201,22 @@ export default function TimelineSection() {
                 activePhase === "phase1" ? "text-[#F4F4F5]" : "text-[#A1A1AA]"
               }`}
             >
-              DAY 01 · [VENUE TBD]
+              DAY 01 · SVCE
             </div>
           </button>
 
           <button
             type="button"
-            onClick={() => {
-              playTacticalClick();
-              setActivePhase("phase2");
-            }}
-            className={`px-5 py-3.5 rounded-[2px] text-left border-2 transition-colors cursor-pointer ${
-              activePhase === "phase2"
-                ? "bg-[#E50914] border-[#E50914] text-[#FFFFFF] shadow-[4px_4px_0px_#0B0B0D]"
-                : "bg-[#0B0B0D] border-[#26262C] text-[#A1A1AA] hover:border-[#E50914] hover:text-white"
-            }`}
+            disabled
+            aria-label="Phase 2 timeline locked"
+            className="px-5 py-3.5 rounded-[2px] text-left border-2 border-[#26262C] bg-[#0B0B0D] text-[#71717A] opacity-60 cursor-not-allowed"
           >
-            <div className="font-display text-xl font-black uppercase tracking-wide">
+            <div className="flex items-center gap-2 font-display text-xl font-black uppercase tracking-wide">
               PHASE 02
+              <Lock className="h-4 w-4" aria-hidden="true" />
             </div>
-            <div
-              className={`font-mono text-[11px] uppercase tracking-[0.16em] mt-0.5 ${
-                activePhase === "phase2" ? "text-[#F4F4F5]" : "text-[#A1A1AA]"
-              }`}
-            >
-              DAY 02 · [VENUE TBD]
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] mt-0.5">
+              LOCKED // DETAILS SEALED
             </div>
           </button>
         </div>
@@ -232,8 +224,8 @@ export default function TimelineSection() {
         {/* Phase Status Telemetry Strip */}
         <div className="mb-10 bg-[#0B0B0D] border border-[#26262C] border-l-4 border-l-[#D4AF37] rounded-[2px] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8]">
           {activePhase === "phase1"
-            ? "PHASE 01 LOG // [DATE TBD] · [VENUE PLACEHOLDER] · SCHEDULE RELEASING SOON"
-            : "PHASE 02 LOG // [DATE TBD] · [VENUE PLACEHOLDER] · SCHEDULE RELEASING SOON"}
+            ? "PHASE 01 LOG // [DATE TBD] · SVCE · SCHEDULE RELEASING SOON"
+            : "PHASE 02 LOG // [DATE TBD] · VENUE YET TO BE ANNOUNCED · SCHEDULE RELEASING SOON"}
         </div>
 
         {/* Vertical Steel Conduit Rail + Armor Plates */}

@@ -767,10 +767,6 @@ html.scroll-smooth {
   background: rgba(255, 255, 255, 0.045);
 }
 
-.flux-hero-rules span:nth-child(2) {
-  margin-left: 14px;
-}
-
 .flux-hero-operative-anchor {
   position: absolute;
   z-index: 0;
@@ -782,7 +778,7 @@ html.scroll-smooth {
 
 @media (min-width: 1024px) {
   .flux-hero-operative-anchor {
-    top: 48%;
+    top: 50%;
     left: 73%;
   }
 }
@@ -816,7 +812,7 @@ html.scroll-smooth {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 14px var(--flux-gutter) 16px;
+  padding: clamp(32px, 5svh, 52px) var(--flux-gutter);
 }
 
 .flux-hero-topbar {
@@ -836,7 +832,7 @@ html.scroll-smooth {
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
   gap: 28px;
-  padding: 16px 0 8px;
+  padding: 0;
 }
 
 @media (min-width: 1120px) {
@@ -1274,6 +1270,14 @@ html.scroll-smooth {
   .about-blueprint-sticky {
     position: relative;
     top: auto;
+  }
+
+  .about-professor-stage {
+    min-height: 260px;
+    height: 260px;
+    overflow: hidden;
+    opacity: 0.5;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 48%, #000 100%);
   }
 
   .about-blueprint-art {

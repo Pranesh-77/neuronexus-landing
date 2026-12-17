@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 const COLORS = [
   "rgb(131, 179, 32)",
@@ -15,22 +15,40 @@ const COLORS = [
   "rgb(249, 129, 47)",
 ];
 
-export function ColourfulText({ text }: { text: string }) {
+export function ColourfulText({
+  text,
+  colors,
+}: {
+  text: string;
+  colors?: string[];
+}) {
+  const palette = React.useMemo(
+    () => (colors && colors.length > 0 ? colors : COLORS),
+    [colors]
+  );
+  const containerRef = React.useRef<HTMLSpanElement>(null);
+  const isInView = useInView(containerRef, { amount: 0.2 });
   const shouldReduceMotion = useReducedMotion();
-  const [currentColors, setCurrentColors] = React.useState(COLORS);
+  const [shuffledColors, setShuffledColors] = React.useState<string[] | null>(null);
   const [count, setCount] = React.useState(0);
+  const currentColors = shuffledColors ?? palette;
 
   React.useEffect(() => {
-    if (shouldReduceMotion) return undefined;
+    if (shouldReduceMotion || !isInView) return undefined;
 
-    const interval = setInterval(() => {
-      const shuffled = [...COLORS].sort(() => Math.random() - 0.5);
-      setCurrentColors(shuffled);
+    const shuffleColors = () => {
+      const shuffled = [...palette].sort(() => Math.random() - 0.5);
+      setShuffledColors(shuffled);
       setCount((prev) => prev + 1);
-    }, 5000);
+    };
+    const initialAnimation = requestAnimationFrame(shuffleColors);
+    const interval = setInterval(shuffleColors, 3000);
 
-    return () => clearInterval(interval);
-  }, [shouldReduceMotion]);
+    return () => {
+      cancelAnimationFrame(initialAnimation);
+      clearInterval(interval);
+    };
+  }, [isInView, palette, shouldReduceMotion]);
 
   const segments = React.useMemo(() => {
     let charOffset = 0;
@@ -52,7 +70,7 @@ export function ColourfulText({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <>
+    <span ref={containerRef} className="inline">
       {segments.map((segment) => {
         if (segment.isSpace) {
           return segment.chars.map(({ char, index }) => (
@@ -102,7 +120,7 @@ export function ColourfulText({ text }: { text: string }) {
           </span>
         );
       })}
-    </>
+    </span>
   );
 }
 

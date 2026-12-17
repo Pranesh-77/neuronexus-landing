@@ -51,7 +51,7 @@ export default function MagneticWrap({ children, strength = 0.24, className = ""
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ transition: "transform 200ms cubic-bezier(0.22, 1, 0.36, 1)" }}
-      className={`inline-block ${className}`}
+      className={className || "inline-block"}
     >
       {children}
     </div>

@@ -2,11 +2,11 @@ import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ArrowRight, Terminal } from "lucide-react";
 import { eventData } from "../data/eventData";
-import { KnowiCrestLogo, SvceBadgeLogo } from "./HeistMotifs";
+import { KnowiCrestLogo } from "./HeistMotifs";
 import HeroOperative3D from "./HeroOperative3D";
-import VaultSeamDivider from "./VaultSeamDivider";
 import MagneticWrap from "./MagneticWrap";
 import FuzzyText from "./FuzzyText";
+import Counter from "@/components/ui/Counter";
 import { triggerBurstFromEvent } from "../utils/heistEvents";
 import { playTacticalClick } from "../utils/soundEngine";
 
@@ -25,13 +25,9 @@ function computeTimeLeft(targetIso) {
   };
 }
 
-function padTwo(val) {
-  return String(val).padStart(2, "0");
-}
-
 /**
- * Isolated 1-second timer glass tile so per-second ticks ONLY re-render this compact card,
- * keeping HeroOperative3D and the surrounding hero layout locked at 60 FPS.
+ * Isolated 1-second timer glass tile using React Bits Counter so per-second
+ * ticks animate smoothly inside this compact card while keeping Hero locked at 60 FPS.
  */
 function CountdownGlassTile({
   countdownTarget,
@@ -39,7 +35,6 @@ function CountdownGlassTile({
   expiredLabel,
   eventDatesLabel,
   collegeShort,
-  vaultCoordinates,
 }) {
   const [timeLeft, setTimeLeft] = useState(() =>
     computeTimeLeft(countdownTarget)
@@ -53,10 +48,10 @@ function CountdownGlassTile({
   }, [countdownTarget]);
 
   const units = [
-    { label: "DAYS", value: padTwo(timeLeft.days), isSeconds: false },
-    { label: "HOURS", value: padTwo(timeLeft.hours), isSeconds: false },
-    { label: "MINS", value: padTwo(timeLeft.minutes), isSeconds: false },
-    { label: "SECS", value: padTwo(timeLeft.seconds), isSeconds: true },
+    { label: "DAYS", value: timeLeft.days, isSeconds: false },
+    { label: "HOURS", value: timeLeft.hours, isSeconds: false },
+    { label: "MINS", value: timeLeft.minutes, isSeconds: false },
+    { label: "SECS", value: timeLeft.seconds, isSeconds: true },
   ];
 
   return (
@@ -72,18 +67,27 @@ function CountdownGlassTile({
         </span>
       </div>
 
-      {/* 4 Balanced Recessed Glass Digit Wells */}
+      {/* 4 Balanced Recessed Glass Digit Wells with React Bits Counter */}
       <div className="my-3 flex items-stretch justify-between gap-2 sm:gap-3">
         {units.map((u, idx) => (
           <React.Fragment key={u.label}>
             <div className="flex-1 min-w-0 rounded-xl border border-white/[0.09] bg-black/45 px-2 py-2.5 sm:py-3 flex flex-col items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-              <span
-                className={`font-mono text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wider tabular-nums leading-none ${
-                  u.isSeconds ? "text-[#FF1E27]" : "text-white"
-                }`}
-              >
-                {u.value}
-              </span>
+              <div className="font-mono text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wider leading-none">
+                <Counter
+                  value={u.value}
+                  minDigits={2}
+                  direction="down"
+                  duration={0.55}
+                  bounce={0.18}
+                  stagger={0.04}
+                  motionBlur
+                  intro
+                  fade={0.25}
+                  fontSize="inherit"
+                  fontWeight={700}
+                  textColor={u.isSeconds ? "#FF1E27" : "#FFFFFF"}
+                />
+              </div>
               <span
                 className={`mt-1.5 font-mono text-[9px] sm:text-[10px] tracking-[0.2em] ${
                   u.isSeconds ? "text-[#F59E0B]" : "text-white/50"
@@ -105,13 +109,12 @@ function CountdownGlassTile({
         ))}
       </div>
 
-      {/* Bottom Protocol & Coordinates Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/[0.08] font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
+      {/* Bottom Protocol Strip */}
+      <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-white/[0.08] font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
         <span className="inline-flex items-center gap-1.5">
           <Terminal className="h-3 w-3 text-[#E50914]" />
           <span>08-Hour On-Campus Sprint</span>
         </span>
-        <span className="text-white/40">{vaultCoordinates}</span>
       </div>
     </div>
   );
@@ -150,11 +153,11 @@ export default function HeroSection() {
         transformPerspective: 1200,
         transformStyle: "preserve-3d",
       });
-      const rotX = gsap.quickTo(titleEl, "rotateX", {
+      const rotX = gsap.quickTo(titleEl, "rotationX", {
         duration: 0.45,
         ease: "power3.out",
       });
-      const rotY = gsap.quickTo(titleEl, "rotateY", {
+      const rotY = gsap.quickTo(titleEl, "rotationY", {
         duration: 0.45,
         ease: "power3.out",
       });
@@ -191,13 +194,12 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       id="hero"
-      className="hero-studio-section relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden border-b border-[#E50914]/25"
+      className="hero-studio-section relative flex min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-68px)] flex-col justify-between overflow-hidden border-b border-[#E50914]/25"
       aria-labelledby="hero-title"
     >
       <div className="hero-studio-glow" aria-hidden="true" />
       <div className="flux-hero-scrim" aria-hidden="true" />
       <div className="flux-hero-rules" aria-hidden="true">
-        <span />
         <span />
         <span />
       </div>
@@ -210,24 +212,23 @@ export default function HeroSection() {
       </div>
 
       <div ref={contentRef} className="flux-hero-shell">
-        <div className="flux-hero-inner">
-          {/* Left Editorial Column (Compact KNOW-I x SVCE lockup + bigger FuzzyText title) */}
-          <div className="flux-hero-lead">
-            <div className="flux-hero-note flex-wrap gap-3 sm:gap-4 pb-1">
-              <div className="flex items-center gap-2.5">
-                <KnowiCrestLogo className="h-9 w-9 sm:h-10 sm:w-10 shrink-0" />
-                <div className="font-mono text-[9.5px] uppercase leading-snug tracking-[0.16em] text-[#D4D4D8]">
-                  <div className="text-white/55">Organized By</div>
-                  <div className="font-semibold text-white">
-                    {eventMeta.organizerFull}
-                  </div>
-                </div>
+        {/* Larger standalone KNOW-I Crest floating cleanly top-right on desktop so Hero copy pulls up cleanly */}
+        <div className="flex justify-end mb-2 lg:mb-0 lg:absolute lg:top-6 lg:right-[var(--flux-gutter)] lg:z-20">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/55 px-3 sm:px-4 py-1.5 backdrop-blur-sm shadow-[0_10px_28px_rgba(0,0,0,0.5)]">
+            <KnowiCrestLogo className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 scale-110 brightness-125 contrast-125" />
+            <div className="pr-1 font-mono text-[9px] sm:text-[9.5px] uppercase leading-tight tracking-[0.16em]">
+              <div className="text-white/55">Organized By</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs font-bold text-white">
+                KNOW-I · SVCE CSE
               </div>
-              <span className="hidden sm:inline-block h-5 w-px bg-white/15" aria-hidden="true" />
-              <SvceBadgeLogo className="h-6 sm:h-7 w-auto" />
             </div>
+          </div>
+        </div>
 
-            <div className="mt-3">
+        <div className="flux-hero-inner">
+          {/* Left Editorial Column (Clean FuzzyText title directly without top logo bar) */}
+          <div className="flux-hero-lead">
+            <div>
               <div id="hero-title" aria-label="NEURONEXUS 2.0" className="overflow-visible">
                 <FuzzyText
                   segments={[
@@ -301,25 +302,12 @@ export default function HeroSection() {
                 expiredLabel={hero.expiredLabel}
                 eventDatesLabel={eventMeta.eventDatesLabel}
                 collegeShort={eventMeta.collegeShort}
-                vaultCoordinates={eventMeta.vaultCoordinates}
               />
             </div>
           </div>
         </div>
-
-        {/* Bottom Architectural Watermark & Telemetry Strip */}
-        <div className="flux-hero-foot">
-          <span className="flux-hero-watermark" aria-hidden="true">
-            NN 2.0
-          </span>
-
-          <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45 ml-auto">
-            <span>{eventMeta.vaultCoordinates}</span>
-          </div>
-        </div>
       </div>
 
-      <VaultSeamDivider />
     </section>
   );
 }

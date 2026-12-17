@@ -5,7 +5,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowUpRight,
   Layers,
-  Lock,
   ShieldCheck,
   Target,
   Terminal,
@@ -109,7 +108,7 @@ export default function DomainsSection({ onOpenRegister }) {
           >
             <div>
               <p className="kinetic-subtext font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#0B0B0D] mb-2">
-                PHASE 01 // FREE ONLINE SCREENING TRACKS
+                PHASE 01 // SCREENING TRACKS // HELD AT SVCE
               </p>
               <div className="overflow-hidden">
                 <h2 className="kinetic-line font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-[-0.03em] text-[#FFFFFF]">
@@ -210,12 +209,7 @@ export default function DomainsSection({ onOpenRegister }) {
       {/* Phase 02 Surprise Header & Gold Bar Vault Reveal */}
       <div className="relative pt-16 sm:pt-20 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#F59E0B]">
-            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>PHASE 02 // CLASSIFIED SURPRISE ROUND</span>
-          </div>
-
-          <h2 className="mt-5 font-display text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-[-0.03em] text-white">
+          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-[-0.03em] text-white">
             Phase 2:{" "}
             <span className="text-[#E50914]">The Surprise Vault</span>
           </h2>

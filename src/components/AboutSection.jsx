@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { Lock, ShieldCheck } from "lucide-react";
 import { eventData } from "../data/eventData";
 import ProfessorModel3D from "./ProfessorModel3D";
 import TextPressure from "./TextPressure";
@@ -8,10 +7,22 @@ import ColourfulText from "@/components/ui/colourful-text";
 import PixelCard from "@/components/ui/PixelCard";
 import { animateRevealStagger, HEIST_MOTION } from "../utils/heistMotion";
 
+const ABOUT_RED_SHADES = [
+  "rgb(255, 196, 198)",
+  "rgb(255, 118, 122)",
+  "rgb(248, 113, 113)",
+  "rgb(255, 46, 58)",
+  "rgb(229, 9, 20)",
+  "rgb(220, 38, 38)",
+  "rgb(255, 77, 88)",
+  "rgb(185, 28, 28)",
+];
+
 const PHASE_OVERVIEW = [
   {
-    code: "PHASE 01 // FREE ONLINE SCREENING",
-    icon: ShieldCheck,
+    code: "PHASE 01 // ON-CAMPUS ROUND",
+    num: "01",
+    subtitle: "ON-CAMPUS ROUND",
     colors: ["#fecdd3", "#ff1e27", "#e50914"],
     glowColor: "#e50914",
     shape: "square",
@@ -19,12 +30,13 @@ const PHASE_OVERVIEW = [
     body: "Form a 4-member SVCE squad and enter Phase 1 at zero cost. Pick one of the Phase 1 Problem Domains below, engineer your architecture & prototype pitch, and submit for screening. Top crews shortlist for the campus finale—and your Phase 1 score carries forward as leverage.",
   },
   {
-    code: "PHASE 02 // 8-HOUR ON-CAMPUS FINALE",
-    icon: Lock,
+    code: "PHASE 02 // 8-HOUR FINALE",
+    num: "02",
+    subtitle: "8-HOUR FINALE",
     colors: ["#fecdd3", "#ff1e27", "#e50914"],
     glowColor: "#e50914",
     shape: "square",
-    title: "The Surprise Vault Lock-In at SVCE",
+    title: "The Surprise Vault Lock-In",
     body: "Shortlisted squads unlock Phase 2 entry and converge on campus for the live 8-hour build sprint. Unlike Phase 1, the real Phase 2 escalation, surprise rule twists, and final vault constraints remain sealed until opening lockdown—forcing crews to adapt, build, and pitch live.",
   },
 ];
@@ -75,8 +87,8 @@ export default function AboutSection() {
       aria-labelledby="about-heading"
     >
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-28">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
-          <div className="order-2 lg:order-1 lg:col-span-7">
+        <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div className="relative z-10 order-2 lg:order-1 lg:col-span-7">
             <header className="mb-8">
               <h2
                 id="about-heading"
@@ -92,7 +104,11 @@ export default function AboutSection() {
                   .split(/(Know-I|NEUR₹ONEXUS 2\.0|hackathon)/gi)
                   .map((part, idx) =>
                     /^(Know-I|NEUR₹ONEXUS 2\.0|hackathon)$/i.test(part) ? (
-                      <ColourfulText key={`${idx}-${part}`} text={part} />
+                      <ColourfulText
+                        key={`${idx}-${part}`}
+                        text={part}
+                        colors={ABOUT_RED_SHADES}
+                      />
                     ) : (
                       <React.Fragment key={`${idx}-txt`}>{part}</React.Fragment>
                     )
@@ -101,7 +117,7 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <aside className="order-first lg:order-2 lg:col-span-5">
+          <aside className="absolute right-0 top-0 z-0 w-[52%] order-first pointer-events-none lg:pointer-events-auto lg:static lg:z-auto lg:order-2 lg:col-span-5 lg:w-auto">
             <div className="about-blueprint-sticky">
               <div className="about-professor-stage" aria-hidden="true">
                 <div className="about-professor-aura" />
@@ -145,7 +161,6 @@ export default function AboutSection() {
         {/* Same-Row Horizontal Rectangular Phase 01 & Phase 02 PixelCards */}
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {PHASE_OVERVIEW.map((phase, index) => {
-            const Icon = phase.icon;
             return (
               <div key={phase.code} className="about-phase-card flex">
                 <PixelCard
@@ -178,19 +193,18 @@ export default function AboutSection() {
                 >
                   <article className="flex h-full w-full flex-col justify-between p-5 sm:px-7 sm:py-6 text-left select-text">
                     <div>
-                      <div className="flex items-center gap-2.5">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-black/50">
-                          <Icon
-                            className="h-4 w-4 text-[#E50914]"
-                            aria-hidden="true"
-                          />
-                        </span>
-                        <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#D4D4D8]">
-                          {phase.code}
+                      <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-white/10">
+                        <div className="font-display text-2xl sm:text-3xl font-black uppercase leading-none tracking-[-0.01em] text-white">
+                          PHASE{" "}
+                          <span className="text-[#FF1E27]">{phase.num}</span>
+                        </div>
+
+                        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F59E0B]">
+                          {phase.subtitle}
                         </span>
                       </div>
 
-                      <h3 className="mt-3.5 font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-[#F4F4F5]">
+                      <h3 className="mt-4 font-tight text-lg sm:text-xl font-bold tracking-tight text-[#F4F4F5]">
                         {phase.title}
                       </h3>
 

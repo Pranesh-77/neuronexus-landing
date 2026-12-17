@@ -153,7 +153,7 @@ const ProfessorModel3D = React.memo(function ProfessorModel3D({ fallback = null 
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none relative z-[1] h-full w-full"
+      className="pointer-events-none relative z-[1] h-full w-full min-w-0"
     >
       <BustErrorBoundary fallback={fallback}>
         <Suspense fallback={fallback}>

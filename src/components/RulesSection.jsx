@@ -258,7 +258,7 @@ export default function RulesSection({ onOpenRegister }) {
                 Shortlisted Crew Pass Activation
               </h3>
               <p className="text-sm text-white/95 leading-relaxed">
-                Shortlisted crews activate their Phase 2 pass to unlock on-campus lab access for the 8-hour live sprint at SVCE.
+                Shortlisted crews activate their Phase 2 pass to unlock on-campus lab access for the 8-hour live sprint. Phase 2 venue will be announced.
               </p>
             </div>
 

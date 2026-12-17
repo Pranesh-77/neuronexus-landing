@@ -1,37 +1,17 @@
 import React, { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "../utils/heistMotion";
 
-const COMPRESSA_FONT_FACE_CSS = `
-@font-face {
-  font-family: 'Compressa VF';
-  src: url('https://res.cloudinary.com/dr6lvwubh/raw/upload/v1529908256/CompressaPRO-GX.woff2') format('woff2');
-  font-style: normal;
-  font-display: swap;
-}
-`;
-
 const AUTO_LEAD_IN_MS = 280;
 const AUTO_SWEEP_DURATION_MS = 1450;
 const AUTO_SWEEP_GAP_MS = 220;
 const AUTO_TOTAL_SWEEPS = 2;
-
-function injectCompressaFont() {
-  if (typeof document === "undefined") return;
-  if (document.getElementById("text-pressure-font-style")) return;
-  const styleEl = document.createElement("style");
-  styleEl.id = "text-pressure-font-style";
-  styleEl.textContent = COMPRESSA_FONT_FACE_CSS;
-  document.head.appendChild(styleEl);
-}
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
 /**
- * Pressure-sensitive variable font heading supporting wght (100-900),
- * wdth (50-100), and ital (0-1). Runs an automatic pressure sweep 2 times
- * when scrolled into view on each visit, then responds strictly on hover.
+ * Pressure-sensitive heading that sweeps into view twice, then responds to hover.
  */
 export default function TextPressure({
   text,
@@ -55,10 +35,6 @@ export default function TextPressure({
   const autoStartTimeRef = useRef(null);
   const autoDoneRef = useRef(false);
   const startLoopRef = useRef(null);
-
-  useEffect(() => {
-    injectCompressaFont();
-  }, []);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -300,7 +276,7 @@ export default function TextPressure({
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
       className={`text-pressure-root inline-block uppercase select-none cursor-default ${className}`}
-      style={{ fontFamily: "'Compressa VF', 'Oswald', 'Bebas Neue', sans-serif" }}
+      style={{ fontFamily: "'Oswald', 'Bebas Neue', sans-serif" }}
     >
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">

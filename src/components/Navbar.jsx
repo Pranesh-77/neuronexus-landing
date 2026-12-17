@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { eventData } from "../data/eventData";
-import { CircuitInfinityEmblem } from "./HeistMotifs";
 import MagneticWrap from "./MagneticWrap";
 import { triggerBurstFromEvent } from "../utils/heistEvents";
 import { playTacticalClick } from "../utils/soundEngine";
@@ -124,16 +123,20 @@ export default function Navbar() {
         aria-label="Primary Navigation"
         className="mx-auto flex h-16 sm:h-[68px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8"
       >
-        {/* Left Clean Minimal Brand Lockup (Scrolltide composition adapted to NEURONEXUS 2.0) */}
+        {/* Left Clean Minimal Brand Lockup using loader infinity logo */}
         <a
           href="#hero"
-          className="group flex shrink-0 items-center gap-3 focus:outline-none"
+          className="group flex shrink-0 items-center gap-2.5 focus:outline-none"
           onClick={() => setMobileOpen(false)}
         >
-          <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/15 bg-[#101015] transition-colors group-hover:border-[#E50914]/60">
-            <CircuitInfinityEmblem className="h-4 w-auto" />
-          </span>
-          <div className="flex items-baseline font-tight text-[17px] sm:text-[19px] tracking-[-0.02em] leading-none">
+          <img
+            src="/nuro-logo-red.png"
+            alt=""
+            width={544}
+            height={264}
+            className="h-6 sm:h-7 w-auto shrink-0 object-contain drop-shadow-[0_0_8px_rgba(229,9,20,0.4)] transition-transform duration-200 group-hover:scale-105"
+          />
+          <div className="flex items-baseline font-tight text-[19px] sm:text-[21px] tracking-[-0.02em] leading-none">
             <span className="font-bold text-white">{hero.titleLeft}</span>
             <span className="font-bold text-[#FF1E27]">{hero.titleRupee}</span>
             <span className="font-bold text-white">{hero.titleRight}</span>
