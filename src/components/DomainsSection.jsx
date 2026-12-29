@@ -78,6 +78,30 @@ export default function DomainsSection({ onOpenRegister }) {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      const cards = gridRef.current?.querySelectorAll(".mint-domain-card");
+      if (cards?.length && !prefersReducedMotion()) {
+        gsap.fromTo(
+          cards,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.055,
+            ease: "power3.out",
+            clearProps: "transform",
+          }
+        );
+      }
+
+      ScrollTrigger.refresh();
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [selectedCategory]);
+
   // Close blueprint modal on Escape key & strictly lock background page scroll while open
   useEffect(() => {
     if (!activeDomain) return undefined;
@@ -163,7 +187,7 @@ export default function DomainsSection({ onOpenRegister }) {
           >
             <div>
               <p className="kinetic-subtext font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#0B0B0D] mb-2">
-                PHASE 01 // SCREENING TRACKS // HELD AT SVCE
+                PHASE 01 // ONLINE SCREENING TRACKS
               </p>
               <div className="overflow-hidden">
                 <h2 className="kinetic-line font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-[-0.03em] text-[#FFFFFF]">
@@ -326,7 +350,7 @@ export default function DomainsSection({ onOpenRegister }) {
         </div>
 
         <div className="max-w-7xl mx-auto mt-8">
-          <VaultCoreScrollCanvas />
+          <VaultCoreScrollCanvas key={selectedCategory} />
         </div>
       </div>
 

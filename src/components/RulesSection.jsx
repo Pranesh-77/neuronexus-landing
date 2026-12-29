@@ -238,13 +238,13 @@ export default function RulesSection({ onOpenRegister }) {
           {/* Left Half: Solid #0B0B0D */}
           <div className="bg-[#0B0B0D] p-7 sm:p-10 border-b-2 lg:border-b-0 lg:border-r-2 border-[#26262C]">
             <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#E50914]">
-              PHASE 1 // INITIAL ENTRY — FREE
+              PHASE 1 // ONLINE SCREENING — FREE
             </span>
             <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-white mt-2 mb-3">
-              ₹0 Registration &amp; Idea Blueprint
+              ₹0 Registration &amp; Online Blueprint
             </h3>
             <p className="text-sm text-[#A1A1AA] leading-relaxed">
-              Submit your 4-member crew roster and problem domain blueprint at zero cost. Organizers evaluate all submissions and shortlist top crews.
+              Phase 1 is a completely free online screening round. Submit your 4-member crew roster and problem domain blueprint online—organizers evaluate all entries and shortlist top crews for Phase 2.
             </p>
           </div>
 

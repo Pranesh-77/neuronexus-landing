@@ -84,7 +84,7 @@ export default function Phase1RegistrationDrawer({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {["4-member inter-college crew", "College ID for every operative", "Phase 1 is free", "Final venue details pending"].map((item) => (
+            {["4-member inter-college crew", "College ID for every operative", "Phase 1 is free & 100% online", "Final venue details for Phase 2"].map((item) => (
               <div key={item} className="border border-[#26262C] bg-[#111114] p-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[#D4D4D8]">
                 {item}
               </div>

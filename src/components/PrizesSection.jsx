@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Award, Crown, Shield, Check } from "lucide-react";
@@ -14,51 +14,55 @@ gsap.registerPlugin(ScrollTrigger);
 const PODIUM_SLOTS = [
   {
     key: "second",
-    tierIndex: 1,
-    rankCode: "02 // 2ND PLACE — THE GOLD RESERVE",
-    defaultAmount: 30000,
+    tierIndex: 0,
+    rankCode: "2ND PLACE",
+    subtitle: "CASH PRIZES + GOODIES & TROPHY",
+    perks: [
+      "Bounty + Silver Vault Trophy",
+      "Exciting Goodies & Swag Kits",
+      "Merit Certificates & Mentorship",
+    ],
     icon: Award,
     orderClass: "lg:order-1",
-    accentColor: "#D4AF37",
     isCenter: false,
   },
   {
     key: "first",
-    tierIndex: 0,
-    rankCode: "01 // 1ST PLACE — THE MASTERMIND VAULT",
-    defaultAmount: 50000,
+    tierIndex: 1,
+    rankCode: "1ST PLACE",
+    subtitle: "CASH PRIZES + GOODIES & TROPHY",
+    perks: [
+      "Grand Bounty + Champion Trophy",
+      "Exclusive Goodies & Swag Kits",
+      "VIP Mentorship & Certificates",
+    ],
     icon: Crown,
     orderClass: "lg:order-2",
-    accentColor: "#D4AF37",
     isCenter: true,
   },
   {
     key: "third",
     tierIndex: 2,
-    rankCode: "03 // 3RD PLACE — THE MINT RUNNER",
-    defaultAmount: 15000,
+    rankCode: "SPECIAL MENTION",
+    subtitle: "JURY RECOGNITION",
+    perks: [
+      "Recognition Certificate",
+      "Exciting Goodies & Swag Kits",
+      "Developer Perks & Certificates",
+    ],
     icon: Shield,
     orderClass: "lg:order-3",
-    accentColor: "#E50914",
     isCenter: false,
   },
 ];
 
-function parseAmount(str, fallback) {
-  const digits = String(str || "").replace(/[^\d]/g, "");
-  const num = Number.parseInt(digits, 10);
-  return Number.isFinite(num) && num > 0 ? num : fallback;
-}
-
 export default function PrizesSection() {
   const { prizes } = eventData;
-  const topThree = useMemo(() => (prizes?.tiers || []).slice(0, 3), [prizes?.tiers]);
 
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
   const podiumRef = useRef(null);
   const cardRefs = useRef([]);
-  const amountRefs = useRef([]);
   const [hoveredSlot, setHoveredSlot] = useState(null);
 
   useEffect(() => {
@@ -113,35 +117,6 @@ export default function PrizesSection() {
           );
         });
       }
-
-      // Scroll-triggered cash odometer
-      PODIUM_SLOTS.forEach((slot, i) => {
-        const tier = topThree[slot.tierIndex];
-        const targetVal = parseAmount(tier?.amount, slot.defaultAmount);
-        const amountEl = amountRefs.current[i];
-        if (!amountEl) return;
-
-        if (prefersReducedMotion()) {
-          amountEl.textContent = `₹${targetVal.toLocaleString("en-IN")}`;
-          return;
-        }
-
-        const proxy = { val: 0 };
-        gsap.to(proxy, {
-          val: targetVal,
-          duration: 1.35,
-          ease: "power3.out",
-          snap: { val: 500 },
-          scrollTrigger: {
-            trigger: podium,
-            start: "top 78%",
-            once: true,
-          },
-          onUpdate: () => {
-            amountEl.textContent = `₹${Math.round(proxy.val).toLocaleString("en-IN")}`;
-          },
-        });
-      });
     }, section);
 
     cardRefs.current.forEach((card) => {
@@ -156,7 +131,7 @@ export default function PrizesSection() {
       cleanups.forEach((fn) => fn());
       ctx.revert();
     };
-  }, [topThree]);
+  }, []);
 
   return (
     <section
@@ -176,13 +151,13 @@ export default function PrizesSection() {
             </p>
             <div className="overflow-hidden">
               <h2 className="kinetic-line font-display text-3xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-[#FFFFFF]">
-                {prizes?.heading || "Vault Bounty & Podium"}
+                {prizes?.heading || "Bounties, Trophies & Track Awards"}
               </h2>
             </div>
             <div className="crimson-laser-line mt-3 h-[2px] w-28 bg-[#0B0B0D]" />
           </div>
           <p className="kinetic-subtext text-sm sm:text-base text-[#F4F4F5] leading-[1.6] max-w-xl">
-            Strictly 3 podium vaults awarded at the conclusion of the 8-hour SVCE live sprint.
+            CASH PRIZES + GOODIES &amp; TROPHY
           </p>
         </div>
 
@@ -192,7 +167,6 @@ export default function PrizesSection() {
           className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-end perspective-1400"
         >
           {PODIUM_SLOTS.map((slot, idx) => {
-            const tier = topThree[slot.tierIndex] || {};
             const Icon = slot.icon;
             const isDimmed = hoveredSlot !== null && hoveredSlot !== idx;
 
@@ -227,7 +201,7 @@ export default function PrizesSection() {
                   {/* Rank & Trophy */}
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <span
-                      className={`font-mono text-[11px] font-bold uppercase tracking-[0.2em] ${
+                      className={`font-display text-2xl sm:text-3xl font-black uppercase tracking-[-0.02em] ${
                         slot.isCenter ? "text-[#D4AF37]" : "text-[#E50914]"
                       }`}
                     >
@@ -245,24 +219,20 @@ export default function PrizesSection() {
                     </div>
                   </div>
 
-                  {/* Cash Odometer */}
+                  {/* Prize Details */}
                   <div style={{ transform: "translateZ(24px)" }}>
-                    <div
-                      ref={(el) => {
-                        amountRefs.current[idx] = el;
-                      }}
-                      className="font-display text-4xl sm:text-5xl font-black tracking-tight tabular-nums text-[#FFFFFF]"
+                    <p
+                      className={`font-display text-2xl sm:text-3xl font-black uppercase leading-[1.05] tracking-[-0.02em] ${
+                        slot.isCenter ? "text-[#D4AF37]" : "text-[#FFFFFF]"
+                      }`}
                     >
-                      ₹{slot.defaultAmount.toLocaleString("en-IN")}
-                    </div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#D4D4D8] mt-1">
-                      {tier.subtitle || "CASH BOUNTY + CERTIFICATE"}
+                      {slot.subtitle}
                     </p>
                   </div>
 
                   {/* Perks List */}
                   <ul className="mt-6 pt-5 border-t border-[#26262C] space-y-2.5">
-                    {(tier.perks || []).slice(0, 3).map((perk) => (
+                    {slot.perks.map((perk) => (
                       <li
                         key={perk}
                         className="flex items-start gap-2.5 text-xs sm:text-sm text-[#D4D4D8] leading-relaxed"

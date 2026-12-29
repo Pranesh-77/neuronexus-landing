@@ -1,45 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Lock } from "lucide-react";
+import { Globe, Lock } from "lucide-react";
 import { animateKineticSectionHeader, prefersReducedMotion } from "../utils/heistMotion";
 import { playTacticalClick } from "../utils/soundEngine";
 
 gsap.registerPlugin(ScrollTrigger);
-
-// ============================================================================
-// PLACEHOLDER TIMELINE ARRAYS — Replace titles, times, and details later
-// ============================================================================
-const PHASE_1_TIMELINE = [
-  {
-    slot: "SLOT 01",
-    time: "[TIME TBD]",
-    tag: "LOG_01",
-    title: "[PHASE 01 — CHECKPOINT 01 PLACEHOLDER]",
-    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
-  },
-  {
-    slot: "SLOT 02",
-    time: "[TIME TBD]",
-    tag: "LOG_02",
-    title: "[PHASE 01 — CHECKPOINT 02 PLACEHOLDER]",
-    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
-  },
-  {
-    slot: "SLOT 03",
-    time: "[TIME TBD]",
-    tag: "LOG_03",
-    title: "[PHASE 01 — CHECKPOINT 03 PLACEHOLDER]",
-    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
-  },
-  {
-    slot: "SLOT 04",
-    time: "[TIME TBD]",
-    tag: "LOG_04",
-    title: "[PHASE 01 — CHECKPOINT 04 PLACEHOLDER]",
-    detail: "[Schedule details and instructions for this checkpoint will be updated here.]",
-  },
-];
 
 const PHASE_2_TIMELINE = [
   {
@@ -86,7 +52,7 @@ export default function TimelineSection() {
   const laserRef = useRef(null);
   const plateRefs = useRef([]);
 
-  const checkpoints = activePhase === "phase1" ? PHASE_1_TIMELINE : PHASE_2_TIMELINE;
+  const checkpoints = activePhase === "phase2" ? PHASE_2_TIMELINE : [];
 
   // Kinetic section header (runs once)
   useEffect(() => {
@@ -105,7 +71,7 @@ export default function TimelineSection() {
   useEffect(() => {
     const section = sectionRef.current;
     const laser = laserRef.current;
-    if (!section || !laser) return undefined;
+    if (!section || !laser || checkpoints.length === 0) return undefined;
 
     const plates = plateRefs.current.slice(0, checkpoints.length).filter(Boolean);
 
@@ -175,7 +141,7 @@ export default function TimelineSection() {
           </div>
 
           <span className="kinetic-subtext self-start sm:self-end px-3 py-1.5 rounded-[2px] border border-[#D4AF37]/60 bg-[#0B0B0D] font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4AF37]">
-            TENTATIVE // TIMELINE PLACEHOLDERS
+            PHASE 01: JAN 04, 2027 · PHASE 02: JAN 09, 2027
           </span>
         </div>
 
@@ -201,7 +167,7 @@ export default function TimelineSection() {
                 activePhase === "phase1" ? "text-[#F4F4F5]" : "text-[#A1A1AA]"
               }`}
             >
-              DAY 01 · SVCE
+              ONLINE SCREENING
             </div>
           </button>
 
@@ -222,65 +188,89 @@ export default function TimelineSection() {
         </div>
 
         {/* Phase Status Telemetry Strip */}
-        <div className="mb-10 bg-[#0B0B0D] border border-[#26262C] border-l-4 border-l-[#D4AF37] rounded-[2px] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8]">
+        <div className="mb-8 bg-[#0B0B0D] border border-[#26262C] border-l-4 border-l-[#D4AF37] rounded-[2px] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8]">
           {activePhase === "phase1"
-            ? "PHASE 01 LOG // [DATE TBD] · SVCE · SCHEDULE RELEASING SOON"
-            : "PHASE 02 LOG // [DATE TBD] · VENUE YET TO BE ANNOUNCED · SCHEDULE RELEASING SOON"}
+            ? "PHASE 01 // ONLINE SCREENING ONLY"
+            : "PHASE 02 LOG // JAN 09, 2027 · SVCE · SCHEDULE RELEASING SOON"}
         </div>
 
-        {/* Vertical Steel Conduit Rail + Armor Plates */}
-        <div className="relative pl-10 sm:pl-14">
-          {/* Outer Steel Conduit */}
+        {activePhase === "phase1" ? (
           <div
-            className="absolute left-3 sm:left-5 top-0 bottom-0 w-3 bg-[#111114] border-2 border-[#26262C]"
-            aria-hidden="true"
+            className="relative bg-[#0B0B0D] border-2 border-[#26262C] border-l-4 border-l-[#E50914] rounded-[2px] p-7 sm:p-9"
+            style={{ boxShadow: "6px 6px 0px #0B0B0D" }}
           >
-            {/* Inner Crimson Laser Core */}
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#E50914]">
+                <Globe className="h-4 w-4" aria-hidden="true" />
+                <span>PHASE 01 // ONLINE SCREENING</span>
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-[2px] bg-[#111114] border border-[#26262C] text-[#D4AF37]">
+                NO ON-SITE TIMELINE · FREE ENTRY
+              </span>
+            </div>
+
+            <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-[#FFFFFF] mb-2">
+              Online Screening · Jan 04, 2027
+            </h3>
+            <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-3xl">
+              Phase 1 is a completely online screening round with no sprint schedule or on-site checkpoints. Register your 4-member crew and submit your problem blueprint online—shortlisted teams advance to Phase 2 on Jan 09, 2027 at SVCE.
+            </p>
+          </div>
+        ) : (
+          /* Vertical Steel Conduit Rail + Armor Plates (Phase 2) */
+          <div className="relative pl-10 sm:pl-14">
+            {/* Outer Steel Conduit */}
             <div
-              ref={laserRef}
-              className="w-full h-full bg-[#E50914]"
-              style={{
-                transformOrigin: "top center",
-                boxShadow: "0 0 14px rgba(229, 9, 20, 0.75)",
-              }}
-            />
-          </div>
-
-          <div className="space-y-6">
-            {checkpoints.map((cp, idx) => (
+              className="absolute left-3 sm:left-5 top-0 bottom-0 w-3 bg-[#111114] border-2 border-[#26262C]"
+              aria-hidden="true"
+            >
+              {/* Inner Crimson Laser Core */}
               <div
-                key={`${activePhase}-${cp.slot}`}
-                ref={(el) => {
-                  plateRefs.current[idx] = el;
+                ref={laserRef}
+                className="w-full h-full bg-[#E50914]"
+                style={{
+                  transformOrigin: "top center",
+                  boxShadow: "0 0 14px rgba(229, 9, 20, 0.75)",
                 }}
-                className="relative bg-[#0B0B0D] border-2 border-[#26262C] border-l-4 border-l-[#E50914] rounded-[2px] p-6 sm:p-7"
-                style={{ boxShadow: "6px 6px 0px #0B0B0D" }}
-              >
-                {/* Conduit Node Connector */}
-                <span
-                  className="absolute -left-[34px] sm:-left-[42px] top-7 w-4 h-4 bg-[#E50914] border-2 border-[#0B0B0D]"
-                  aria-hidden="true"
-                />
+              />
+            </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <div className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.18em]">
-                    <span className="text-[#E50914]">{cp.slot}</span>
-                    <span className="text-[#52525B]">|</span>
-                    <span className="text-[#D4AF37]">{cp.time}</span>
+            <div className="space-y-6">
+              {checkpoints.map((cp, idx) => (
+                <div
+                  key={`${activePhase}-${cp.slot}`}
+                  ref={(el) => {
+                    plateRefs.current[idx] = el;
+                  }}
+                  className="relative bg-[#0B0B0D] border-2 border-[#26262C] border-l-4 border-l-[#E50914] rounded-[2px] p-6 sm:p-7"
+                  style={{ boxShadow: "6px 6px 0px #0B0B0D" }}
+                >
+                  {/* Conduit Node Connector */}
+                  <span
+                    className="absolute -left-[34px] sm:-left-[42px] top-7 w-4 h-4 bg-[#E50914] border-2 border-[#0B0B0D]"
+                    aria-hidden="true"
+                  />
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.18em]">
+                      <span className="text-[#E50914]">{cp.slot}</span>
+                      <span className="text-[#52525B]">|</span>
+                      <span className="text-[#D4AF37]">{cp.time}</span>
+                    </div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-[2px] bg-[#111114] border border-[#26262C] text-[#A1A1AA]">
+                      {cp.tag}
+                    </span>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-[2px] bg-[#111114] border border-[#26262C] text-[#A1A1AA]">
-                    {cp.tag}
-                  </span>
-                </div>
 
-                <h3 className="font-display text-xl sm:text-2xl font-black uppercase text-[#FFFFFF] mb-2">
-                  {cp.title}
-                </h3>
-                <p className="text-sm text-[#A1A1AA] leading-relaxed">{cp.detail}</p>
-              </div>
-            ))}
+                  <h3 className="font-display text-xl sm:text-2xl font-black uppercase text-[#FFFFFF] mb-2">
+                    {cp.title}
+                  </h3>
+                  <p className="text-sm text-[#A1A1AA] leading-relaxed">{cp.detail}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

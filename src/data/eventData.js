@@ -22,11 +22,11 @@ export const eventData = {
     // ISO 8601 timestamp with IST (+05:30) offset — update to shift countdown & timeline status
     countdownTarget: "2027-01-09T09:00:00+05:30",
     eventDatesLabel: "JAN 09, 2027",
-    registrationDeadlineLabel: "JAN 09, 2027",
-    // External Registration Portal URL (built by the registration team).
+    registrationDeadlineLabel: "JAN 04, 2027",
+    // External Google Form registration portal.
     // Clicking any "Register Now" / "Register Your Crew" CTA navigates directly here.
-    registrationUrl: "mailto:knowi.cse@svce.ac.in?subject=NEURONEXUS%202.0%20Registration",
-    openRegistrationInNewTab: false,
+    registrationUrl: "https://forms.gle/3QzrSZVu9aMiGGup9",
+    openRegistrationInNewTab: true,
     contactEmail: "knowi.cse@svce.ac.in",
   },
 
@@ -84,7 +84,7 @@ export const eventData = {
       {
         code: "UNIT // 02",
         title: "Heist Format",
-        body: "Phase 1 registration is completely free for inter-college teams of 4. Organizers shortlist selected teams for Phase 2 registration fee payment and the final 8-hour on-campus sprint at SVCE (venue details to be announced), where crews ship a working prototype and pitch live.",
+        body: "Phase 1 is a completely free online screening round for inter-college teams of 4. Organizers shortlist selected teams for Phase 2 registration fee payment and the final 8-hour on-campus sprint at SVCE (venue details to be announced), where crews ship a working prototype and pitch live.",
       },
     ],
     highlights: [
@@ -432,14 +432,14 @@ export const eventData = {
       {
         id: "phase-1",
         phase: "PHASE 01",
-        title: "Briefing & Crew Check-In",
-        dateLabel: "Day 1 · Jan 09, 2027",
-        displayTime: "08:00 AM – 09:00 AM",
-        startIso: "2027-01-09T08:00:00+05:30",
-        endIso: "2027-01-09T09:00:00+05:30",
-        location: "SVCE",
+        title: "Online Screening & Idea Submission",
+        dateLabel: "Jan 04, 2027",
+        displayTime: "Online Submission",
+        startIso: "2027-01-04T09:00:00+05:30",
+        endIso: "2027-01-04T23:59:00+05:30",
+        location: "Online Portal",
         description:
-          "College student ID verification, crew check-in, opening briefing by Know-I Club & Dept. of CSE, and problem blueprint lock-in.",
+          "Free online screening round for inter-college crews of 4. Register your team, pick a problem statement, and submit your idea blueprint online for shortlisting.",
       },
       {
         id: "phase-2",
@@ -516,7 +516,7 @@ export const eventData = {
         amount: "₹30,000",
         position: 2,
         perks: [
-          "Cash Bounty + Silver Vault Trophy",
+          "Bounty + Silver Vault Trophy",
           "Fast-Track Internship Interviews",
           "Merit Certificates & Swag Kits",
         ],
@@ -527,18 +527,17 @@ export const eventData = {
         amount: "₹50,000",
         position: 1,
         perks: [
-          "Grand Cash Bounty + Champion Trophy",
+          "Grand Bounty + Champion Trophy",
           "1-on-1 Industry Mentorship & Cloud Credits",
           "VIP Incubation Support & Exclusive Merch",
         ],
       },
       {
-        rank: "3RD PLACE",
+        rank: "SPECIAL MENTION",
         codename: "THE MINT RUNNER",
-        amount: "₹15,000",
         position: 3,
         perks: [
-          "Cash Bounty + Bronze Vault Trophy",
+          "Recognition Certificate",
           "Developer Tooling Licenses",
           "Merit Certificates & Swag Kits",
         ],
@@ -780,7 +779,7 @@ export const eventData = {
         category: "Logistics",
         question: "How does the two-phase registration and fee process work?",
         answer:
-          "Phase 1 (Initial Registration) is 100% free—inter-college teams of 4 register online with their team details and initial domain/idea. Organizers evaluate Phase 1 submissions and shortlist selected teams for Phase 2 registration fee payment and the final 8-hour hackathon at SVCE.",
+          "Phase 1 is a 100% free online screening round—inter-college teams of 4 register and submit their domain/idea blueprint online (not at SVCE). Organizers evaluate Phase 1 submissions and shortlist selected teams for Phase 2 registration fee payment and the final 8-hour on-campus hackathon at SVCE.",
       },
       {
         id: "faq-4",
@@ -799,7 +798,7 @@ export const eventData = {
       {
         id: "faq-6",
         category: "Logistics",
-        question: "What should our crew bring to the SVCE campus?",
+        question: "What should our crew bring to the venue?",
         answer:
           "Bring your laptops, chargers, extension cords, valid college ID cards, government photo ID, and any specialized hardware kits if your team is building in the Smart Campus & IoT track.",
       },
@@ -824,16 +823,16 @@ export const eventData = {
     eyebrow: "DOSSIER 08 // CREW ENLISTMENT",
     heading: "Ready To Breach The Vault?",
     subheading:
-      "Phase 1 registration is completely free for inter-college teams of 4. Submit your crew details and initial domain/idea—shortlisted teams proceed to Phase 2 fee payment and the final 8-hour hackathon.",
+      "Phase 1 is a completely free online screening round for inter-college teams of 4. Submit your crew details and initial domain/idea online—shortlisted teams proceed to Phase 2 fee payment and the final 8-hour on-campus hackathon.",
     ctaLabel: "REGISTER TEAM (PHASE 1 — FREE)",
     minMembers: 4,
     maxMembers: 4,
-    feeLabel: "Phase 1: Free · Phase 2: Fee for Shortlisted Teams Only",
+    feeLabel: "Phase 1: Free (Online Screening) · Phase 2: Fee for Shortlisted Teams Only",
     slotsLabel: "Limited to Top 60 Crews",
     checklist: [
       "Fixed crew of 4 undergraduate operatives (open to all colleges)",
-      "Select one primary heist domain blueprint",
-      "Valid college student ID required for on-campus check-in",
+      "Phase 1 is 100% online screening — select one problem blueprint and submit online",
+      "Valid college student ID required for Phase 2 on-campus check-in",
     ],
   },
 
@@ -863,13 +862,13 @@ export const eventData = {
         name: "Arun",
         role: "Student Coordinator",
         phone: "+91 78453 47903",
-        email: "knowi.cse@svce.ac.in",
+        email: "Know-i@svce.ac.in",
       },
       {
         name: "Madushree",
         role: "Student Coordinator",
         phone: "+91 90423 77217",
-        email: "knowi.cse@svce.ac.in",
+        email: "Know-i@svce.ac.in",
       },
     ],
   },

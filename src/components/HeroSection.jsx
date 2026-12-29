@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ArrowRight, Terminal } from "lucide-react";
 import { eventData } from "../data/eventData";
-import { KnowiCrestLogo } from "./HeistMotifs";
+import { KnowiCrestLogo, SvceBadgeLogo } from "./HeistMotifs";
 import HeroOperative3D from "./HeroOperative3D";
 import MagneticWrap from "./MagneticWrap";
 import FuzzyText from "./FuzzyText";
@@ -211,16 +211,22 @@ export default function HeroSection() {
       </div>
 
       <div ref={contentRef} className="flux-hero-shell">
-        {/* Larger standalone KNOW-I Crest floating cleanly top-right on desktop so Hero copy pulls up cleanly */}
+        {/* Standalone KNOW-I & SVCE Organizer Lockup top-right on desktop */}
         <div className="flex justify-end mb-2 lg:mb-0 lg:absolute lg:top-6 lg:right-[var(--flux-gutter)] lg:z-20">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/55 px-3 sm:px-4 py-1.5 backdrop-blur-sm shadow-[0_10px_28px_rgba(0,0,0,0.5)]">
-            <KnowiCrestLogo className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 scale-110 brightness-125 contrast-125" />
-            <div className="pr-1 font-mono text-[9px] sm:text-[9.5px] uppercase leading-tight tracking-[0.16em]">
-              <div className="text-white/55">Organized By</div>
-              <div className="mt-0.5 text-[11px] sm:text-xs font-bold text-white">
-                KNOW-I · SVCE CSE
+          <div className="inline-flex flex-wrap items-center gap-3 rounded-full border border-white/15 bg-black/55 px-3.5 sm:px-5 py-1.5 backdrop-blur-sm shadow-[0_10px_28px_rgba(0,0,0,0.5)]">
+            <div className="inline-flex items-center gap-2.5">
+              <KnowiCrestLogo className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 scale-110 brightness-125 contrast-125" />
+              <div className="font-mono text-[9px] sm:text-[9.5px] uppercase leading-tight tracking-[0.16em]">
+                <div className="text-white/55">Organized By</div>
+                <div className="mt-0.5 text-[11px] sm:text-xs font-bold text-white">
+                  KNOW-I · CSE
+                </div>
               </div>
             </div>
+
+            <span className="h-7 w-px bg-white/15 shrink-0" aria-hidden="true" />
+
+            <SvceBadgeLogo />
           </div>
         </div>
 

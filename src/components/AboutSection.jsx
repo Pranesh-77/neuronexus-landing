@@ -20,14 +20,14 @@ const ABOUT_RED_SHADES = [
 
 const PHASE_OVERVIEW = [
   {
-    code: "PHASE 01 // ON-CAMPUS ROUND",
+    code: "PHASE 01 // ONLINE SCREENING",
     num: "01",
-    subtitle: "ON-CAMPUS ROUND",
+    subtitle: "ONLINE SCREENING",
     colors: ["#fecdd3", "#ff1e27", "#e50914"],
     glowColor: "#e50914",
     shape: "square",
     title: "Blueprint Submission & Squad Selection",
-    body: "Form a 4-member inter-college squad and enter Phase 1 at zero cost. Pick one of the Phase 1 Problem Domains below, engineer your architecture & prototype pitch, and submit for screening. Top crews shortlist for the campus finale—and your Phase 1 score carries forward as leverage.",
+    body: "Form a 4-member inter-college squad and enter Phase 1 online screening at zero cost. Pick one of the Phase 1 Problem Domains below, engineer your architecture & prototype pitch, and submit online for evaluation. Top crews shortlist for the Phase 2 campus finale at SVCE—and your Phase 1 score carries forward as leverage.",
   },
   {
     code: "PHASE 02 // 8-HOUR FINALE",

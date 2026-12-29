@@ -76,80 +76,23 @@ export function KnowiCrestLogo({ className = "w-14 h-14" }) {
 }
 
 /**
- * SVCE official emblem matching uploaded SVCE logo (3-pair petal V + rounded S C E + vertical rule)
- * Rendered in high-contrast dark-theme colors (white letters + crimson top accent petals) at exact ratio.
+ * Official SVCE institutional logo (exact uploaded crest + wordmark)
+ * Housed in a matching off-white capsule so its cobalt & saffron palette stays crisp on dark surfaces.
  */
-export function SvceBadgeLogo({ className = "h-8 sm:h-9 w-auto" }) {
+export function SvceBadgeLogo({ className = "" }) {
   return (
-    <div className={`inline-flex items-center gap-2.5 sm:gap-3 shrink-0 ${className}`}>
-      <svg
-        viewBox="0 0 236 64"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMidYMid meet"
-        className="h-full w-auto aspect-[236/64]"
-        role="img"
-        aria-label="SVCE"
-      >
-        {/* Rounded S */}
-        <path
-          d="M41.5 14.5C38.2 10.8 32.5 9 25.5 9C15.5 9 9.5 14.5 9.5 22.2C9.5 30.2 16 33.4 26 35.6C33.5 37.2 37.5 39.2 37.5 43.8C37.5 48.2 33 51.2 26.2 51.2C20 51.2 15.2 48.8 11.8 44.5C10.2 42.5 7.2 42.5 5.6 44.3C4 46.1 4.1 49.1 5.9 51.2C10.6 56.6 17.8 59.5 26.5 59.5C38.2 59.5 46.5 53.2 46.5 43.2C46.5 34.4 39.6 30.2 28.8 27.8C21.2 26.1 18.2 24.4 18.2 21.4C18.2 18.2 21.5 16.5 25.8 16.5C30.4 16.5 34 18.2 36.2 20.6C37.9 22.4 40.8 22.4 42.4 20.5C43.9 18.7 43.4 16.3 41.5 14.5Z"
-          fill="#F8FAFC"
-        />
-
-        {/* 3-Pair Petal V (Top pair crimson accent, middle & outer pairs white) */}
-        {/* Top inner petals */}
-        <path
-          d="M78 30C75 21 70 13 61 6C65 14 71 21 78 30Z"
-          fill="#FF1E27"
-        />
-        <path
-          d="M84 30C87 21 92 13 101 6C97 14 91 21 84 30Z"
-          fill="#FF1E27"
-        />
-        {/* Middle petals */}
-        <path
-          d="M77 45C73 33 65 25 53 19C59 29 68 35 77 45Z"
-          fill="#F8FAFC"
-        />
-        <path
-          d="M85 45C89 33 97 25 109 19C103 29 94 35 85 45Z"
-          fill="#F8FAFC"
-        />
-        {/* Outer bottom V petals */}
-        <path
-          d="M81 59C74 47 60 39 51 31C56 44 68 51 81 59Z"
-          fill="#F8FAFC"
-        />
-        <path
-          d="M81 59C88 47 102 39 111 31C106 44 94 51 81 59Z"
-          fill="#F8FAFC"
-        />
-
-        {/* Rounded C */}
-        <path
-          d="M155.5 46.2C153.6 44.2 150.5 44.4 148.6 46.4C145.8 49.4 142 51.2 137.4 51.2C128.8 51.2 123 44.4 123 34.2C123 24 128.8 17.2 137.4 17.2C142 17.2 145.6 19 148.4 22C150.3 24 153.4 24.2 155.3 22.3C157.2 20.4 157.2 17.3 155.2 15.2C150.6 10.6 144.4 8.5 137.4 8.5C123.2 8.5 113.5 19 113.5 34.2C113.5 49.4 123.2 59.8 137.4 59.8C144.6 59.8 151 57.5 155.5 52.8C157.4 50.8 157.4 48 155.5 46.2Z"
-          fill="#F8FAFC"
-        />
-
-        {/* Rounded E */}
-        <path
-          d="M174 9.5C170.8 9.5 168.5 11.8 168.5 15V53.5C168.5 56.7 170.8 59 174 59H203C205.8 59 208 56.8 208 54C208 51.2 205.8 49 203 49H178.5V38.5H197.5C200.3 38.5 202.5 36.3 202.5 33.5C202.5 30.7 200.3 28.5 197.5 28.5H178.5V19H202.5C205.3 19 207.5 16.8 207.5 14C207.5 11.2 205.3 9.5 202.5 9.5H174Z"
-          fill="#F8FAFC"
-        />
-
-        {/* Vertical Crimson Divider Bar */}
-        <rect x="223" y="10" width="4.5" height="48" rx="2.25" fill="#FF1E27" />
-      </svg>
-
-      <div className="hidden sm:block font-sans text-[10px] leading-[1.2] font-medium tracking-wide text-[#F8FAFC] text-left">
-        Sri Venkateswara
-        <br />
-        College of
-        <br />
-        Engineering
-      </div>
-    </div>
+    <span
+      className={`inline-flex items-center justify-center shrink-0 rounded-full bg-white px-3.5 py-1.5 shadow-[0_2px_12px_rgba(0,0,0,0.4)] ${className}`}
+    >
+      <img
+        src="/svce-logo.png"
+        alt="Sri Venkateswara College of Engineering (SVCE)"
+        width={1410}
+        height={279}
+        decoding="async"
+        className="h-5 sm:h-6 w-auto object-contain select-none"
+      />
+    </span>
   );
 }
 
