@@ -27,7 +27,7 @@ const PHASE_OVERVIEW = [
     glowColor: "#e50914",
     shape: "square",
     title: "Blueprint Submission & Squad Selection",
-    body: "Form a 4-member SVCE squad and enter Phase 1 at zero cost. Pick one of the Phase 1 Problem Domains below, engineer your architecture & prototype pitch, and submit for screening. Top crews shortlist for the campus finale—and your Phase 1 score carries forward as leverage.",
+    body: "Form a 4-member inter-college squad and enter Phase 1 at zero cost. Pick one of the Phase 1 Problem Domains below, engineer your architecture & prototype pitch, and submit for screening. Top crews shortlist for the campus finale—and your Phase 1 score carries forward as leverage.",
   },
   {
     code: "PHASE 02 // 8-HOUR FINALE",

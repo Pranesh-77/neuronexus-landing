@@ -778,7 +778,7 @@ html.scroll-smooth {
 
 @media (min-width: 1024px) {
   .flux-hero-operative-anchor {
-    top: 50%;
+    top: 52%;
     left: 73%;
   }
 }
@@ -812,7 +812,7 @@ html.scroll-smooth {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(32px, 5svh, 52px) var(--flux-gutter);
+  padding: clamp(50px, 7.5svh, 82px) var(--flux-gutter) clamp(28px, 4.5svh, 48px);
 }
 
 .flux-hero-topbar {

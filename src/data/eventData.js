@@ -20,9 +20,9 @@ export const eventData = {
     vaultCoordinates: "12.9870° N · 79.9720° E // VAULT SECTOR 02",
     operationCode: "OP-NN2-SVCE-2027",
     // ISO 8601 timestamp with IST (+05:30) offset — update to shift countdown & timeline status
-    countdownTarget: "2027-02-20T09:00:00+05:30",
-    eventDatesLabel: "FEB 20, 2027",
-    registrationDeadlineLabel: "FEB 20, 2027",
+    countdownTarget: "2027-01-09T09:00:00+05:30",
+    eventDatesLabel: "JAN 09, 2027",
+    registrationDeadlineLabel: "JAN 09, 2027",
     // External Registration Portal URL (built by the registration team).
     // Clicking any "Register Now" / "Register Your Crew" CTA navigates directly here.
     registrationUrl: "mailto:knowi.cse@svce.ac.in?subject=NEURONEXUS%202.0%20Registration",
@@ -59,7 +59,7 @@ export const eventData = {
     editionBadge: "2.0",
     tagline: "Assemble Your Crew. Crack the Vault. Engineer the Future.",
     subCopy:
-      "8-hour SVCE-exclusive intra-college hackathon. Draft your crew of 4 SVCE builders to infiltrate real-world problem blueprints inside the Vault.",
+      "8-hour inter-college hackathon hosted at SVCE. Draft your crew of 4 undergraduate builders from any college to infiltrate real-world problem blueprints inside the Vault.",
     primaryCta: {
       label: "REGISTER CREW (4 MEMBERS • FREE)",
     },
@@ -74,7 +74,7 @@ export const eventData = {
   about: {
     eyebrow: "DOSSIER 01 // MISSION BRIEFING",
     heading: "The Blueprint Behind NEURONEXUS 2.0",
-    lead: "Organized by Know-I Club, Department of Computer Science and Engineering at Sri Venkateswara College of Engineering (SVCE), NEUR₹ONEXUS 2.0 is an 8-hour annual intra-college hackathon exclusively for SVCE undergraduate students.",
+    lead: "Organized by Know-I Club, Department of Computer Science and Engineering at Sri Venkateswara College of Engineering (SVCE), NEUR₹ONEXUS 2.0 is an 8-hour annual inter-college hackathon open to undergraduate students from all colleges.",
     cards: [
       {
         code: "UNIT // 01",
@@ -84,14 +84,14 @@ export const eventData = {
       {
         code: "UNIT // 02",
         title: "Heist Format",
-        body: "Phase 1 registration is completely free for SVCE teams of 4 and happens at SVCE. Organizers shortlist selected teams for Phase 2 registration fee payment and the final 8-hour on-campus sprint at a venue yet to be announced, where crews ship a working prototype and pitch live.",
+        body: "Phase 1 registration is completely free for inter-college teams of 4. Organizers shortlist selected teams for Phase 2 registration fee payment and the final 8-hour on-campus sprint at SVCE (venue details to be announced), where crews ship a working prototype and pitch live.",
       },
     ],
     highlights: [
       {
         label: "Duration",
         value: "8 Hours",
-        detail: "Intra-College Sprint",
+        detail: "Inter-College Sprint",
         icon: "clock",
       },
       {
@@ -102,8 +102,8 @@ export const eventData = {
       },
       {
         label: "Eligibility",
-        value: "SVCE Only",
-        detail: "Venue to be announced",
+        value: "Inter-College",
+        detail: "Open to All Colleges",
         icon: "mapPin",
       },
       {
@@ -119,91 +119,255 @@ export const eventData = {
     eyebrow: "DOSSIER 02 // TARGET SECTORS",
     heading: "Problem Statements & Vault Deck",
     subheading:
-      "Select a target card from the vault stack to inspect technical objectives, deliverables, judging focus, and lock your crew's domain.",
+      "Select a problem statement from the Phase 1 vault deck to inspect the brief and expected deliverables before locking your crew's track.",
     items: [
       {
-        id: "agentic-ai",
-        codename: "TARGET 01 // TOKYO",
-        title: "Agentic AI & Neural Systems",
-        tier: "CLEARANCE: ALPHA",
-        icon: "brain",
-        summary:
-          "Engineer autonomous multi-agent workflows, RAG pipelines, or edge-deployed intelligence that reasons, verifies, and acts under constraints.",
-        challengeBrief:
-          "Design systems where specialized AI agents collaborate reliably—handling tool execution, hallucination guardrails, or domain-specific copilots for education, developer tooling, or enterprise operations.",
-        techTags: ["LLMs", "LangGraph", "Vector DB", "PyTorch", "MCP"],
-        deliverables: "Live multi-agent demo + evaluation trace + architecture diagram",
-        judgingFocus: "Autonomy, guardrail reliability, tool orchestration & live execution trace",
-      },
-      {
-        id: "cyber-vault",
-        codename: "TARGET 02 // BERLIN",
-        title: "Cybersecurity & Zero-Trust Vaults",
-        tier: "CLEARANCE: OMEGA",
+        id: "prompt-injection-firewall",
+        codename: "PS 01 // CYBER & TRUST",
+        domain: "Cybersecurity, Digital Forensics and Trust",
+        tier: "CYBER & TRUST",
         icon: "shield",
+        title: "Prompt-Injection Firewall for AI Agents",
         summary:
-          "Build intrusion detection, cryptographic verification, phishing defense, or automated vulnerability triage tools that lock down modern infrastructure.",
+          "AI agents now read emails and web pages and then act on them using tools. An attacker can hide instructions in that content and make the agent do something its user never asked for. Build a firewall that sits between the agent and its tools and stops these attacks without blocking ordinary work.",
         challengeBrief:
-          "Protect critical digital mints against social engineering, API abuse, or supply-chain attacks with real-time anomaly telemetry and zero-trust access controls.",
-        techTags: ["Zero-Trust", "SIEM", "Cryptography", "eBPF", "WebAuthn"],
-        deliverables: "Working security defense prototype + simulated attack replay",
-        judgingFocus: "Threat model depth, detection accuracy & zero-trust enforcement",
+          "AI agents now read emails and web pages and then act on them using tools. An attacker can hide instructions in that content and make the agent do something its user never asked for. Build a firewall that sits between the agent and its tools and stops these attacks without blocking ordinary work.",
+        techTags: ["AI Agents", "Prompt Security", "Tool Firewall", "Provenance"],
+        deliverablesList: [
+          "An email-assistant agent with the firewall around it",
+          "Attack success rate, normal task completion rate and added delay, each measured with and without the firewall",
+          "A live demo in which a poisoned email makes the unprotected agent leak data, and the firewall blocks it and says why",
+          "Defence against harder attacks: encoded text, non-English instructions and attacks split across several emails",
+          "Tracking of where data came from, so that untrusted content cannot trigger sensitive tool calls",
+          "A comparison of at least two detection approaches, showing what each one misses",
+        ],
+        deliverables:
+          "Email-assistant agent with firewall, measured attack & task benchmarks, live poisoned-email demo, multi-vector defence, data provenance tracking, and comparison of detection approaches",
       },
       {
-        id: "fintech-mint",
-        codename: "TARGET 03 // DENVER",
-        title: "FinTech & Fraud Intelligence",
-        tier: "CLEARANCE: GOLD",
-        icon: "landmark",
+        id: "rebuilding-incident-clocks",
+        codename: "PS 02 // DIGITAL FORENSICS",
+        domain: "Cybersecurity, Digital Forensics and Trust",
+        tier: "CYBER & TRUST",
+        icon: "shield",
+        title: "Rebuilding an Incident When the Clocks Disagree",
         summary:
-          "Reinvent transparent payments, UPI/micro-credit inclusion, real-time fraud scoring, or auditable digital ledgers at national scale.",
+          "Investigators have login, file and gateway logs from a fictional security incident, but each system's clock is wrong by up to 90 seconds. Build a tool that works out a defensible order of events and keeps what is proven separate from what is only likely.",
         challengeBrief:
-          "Detect anomalous transaction rings in milliseconds or build accessible financial literacy and credit-scoring engines for underserved communities.",
-        techTags: ["Graph ML", "UPI Stack", "FastAPI", "Streaming", "FinOps"],
-        deliverables: "Interactive dashboard + live scoring API + synthetic dataset benchmark",
-        judgingFocus: "Scoring latency, false-positive control & real-world financial viability",
+          "Investigators have login, file and gateway logs from a fictional security incident, but each system's clock is wrong by up to 90 seconds. Build a tool that works out a defensible order of events and keeps what is proven separate from what is only likely.",
+        techTags: ["Digital Forensics", "Log Correlation", "Clock Drift", "Tamper Detection"],
+        deliverablesList: [
+          "A tool that merges shuffled logs, estimates each clock's offset from shared request IDs, and copes with missing and duplicate records",
+          "A timeline that marks every link between events as proven or inferred",
+          "A demo that removes a shared ID and shows which conclusions no longer hold",
+          "Handling of clocks that also drift slowly over time",
+          "Detection of log records that have been edited or inserted, with the evidence for each suspicion",
+        ],
+        deliverables:
+          "Log merger & clock offset estimator, proven-vs-inferred timeline, missing-ID sensitivity demo, clock drift handling, and tampered-record detection with evidence",
       },
       {
-        id: "healthtech",
-        codename: "TARGET 04 // NAIROBI",
-        title: "HealthTech & Clinical Triage",
-        tier: "CLEARANCE: PULSE",
-        icon: "heartPulse",
+        id: "incident-response-agent",
+        codename: "PS 03 // AGENTIC AI",
+        domain: "Agentic AI and Autonomous Systems",
+        tier: "AGENTIC AI",
+        icon: "brain",
+        title: "Incident-Response Agent That Tests Its Own Fixes",
         summary:
-          "Accelerate early diagnostics, rural telemedicine, medical imaging triage, or privacy-preserving patient workflows.",
+          "When a service goes down, engineers lose time reading through alerts and logs. An AI agent can speed this up, but an untested fix can make the outage worse. Build an agent that finds the cause of a failure and tries its fix in a sandbox before suggesting it.",
         challengeBrief:
-          "Create low-latency clinical decision support or multilingual patient intake assistants capable of running reliably even in bandwidth-constrained clinics.",
-        techTags: ["Computer Vision", "FHIR", "Edge AI", "Speech-to-Text", "React"],
-        deliverables: "Functional patient/clinician workflow + privacy compliance notes",
-        judgingFocus: "Diagnostic clarity, offline/low-bandwidth resilience & patient safety",
+          "When a service goes down, engineers lose time reading through alerts and logs. An AI agent can speed this up, but an untested fix can make the outage worse. Build an agent that finds the cause of a failure and tries its fix in a sandbox before suggesting it.",
+        techTags: ["AIOps", "Containers", "Sandbox", "Auto-Rollback"],
+        deliverablesList: [
+          "An agent that reads the alerts and logs of a containerised app and identifies the root cause",
+          "A sandbox where every fix is applied and checked before anyone sees it",
+          "Results for root-cause accuracy, fix success and time to resolution, compared with fixing the same faults by hand",
+          "A live demo in which the app is broken on the spot.",
+          "Diagnosis of two faults occurring at the same time, with ranked causes and the evidence for each",
+          "Automatic rollback when a fix fails its checks, and human approval before it reaches the running app",
+        ],
+        deliverables:
+          "Root-cause agent for containerised apps, sandbox verification, benchmark results vs manual fixes, live fault demo, simultaneous-fault ranking, and auto-rollback with human approval",
       },
       {
-        id: "smart-campus",
-        codename: "TARGET 05 // RIO",
-        title: "Smart Campus & IoT Automation",
-        tier: "CLEARANCE: GRID",
+        id: "disaster-relief-agent",
+        codename: "PS 04 // AUTONOMOUS SYSTEMS",
+        domain: "Agentic AI and Autonomous Systems",
+        tier: "AGENTIC AI",
+        icon: "brain",
+        title: "Disaster Relief Resource Coordination Agent",
+        summary:
+          "During disasters, delays in identifying resource shortages and coordinating relief supplies can affect rescue and recovery efforts. Build a multi-agent system that analyses disaster reports, location information and resource availability to identify shortages and help coordinate the distribution of essential resources.",
+        challengeBrief:
+          "During disasters, delays in identifying resource shortages and coordinating relief supplies can affect rescue and recovery efforts. Build a multi-agent system that analyses disaster reports, location information and resource availability to identify shortages and help coordinate the distribution of essential resources.",
+        techTags: ["Multi-Agent", "Logistics", "Prioritisation", "Dashboard"],
+        deliverablesList: [
+          "A system that analyses disaster reports and location data to identify affected areas.",
+          "An agent that tracks available resources and detects shortages.",
+          "A prioritisation system that recommends resource distribution based on urgency and demand.",
+          "A demo simulating a disaster scenario and generating resource allocation recommendations.",
+          "A dashboard displaying affected areas, resource availability and distribution priorities.",
+        ],
+        deliverables:
+          "Disaster report & location analyser, shortage tracking agent, urgency-based prioritisation, simulated allocation demo, and coordination dashboard",
+      },
+      {
+        id: "legacy-migration-agent",
+        codename: "PS 05 // LEGACY MIGRATION",
+        domain: "Agentic AI and Autonomous Systems",
+        tier: "AGENTIC AI",
+        icon: "brain",
+        title: "Behaviour-Preserving Legacy Migration Agent",
+        summary:
+          "Legacy software is often difficult to maintain and migrate to modern programming languages without affecting its existing functionality. Build an AI-powered agent that analyses legacy code, generates tests, migrates it to a modern language and verifies that the original behaviour is preserved.",
+        challengeBrief:
+          "Legacy software is often difficult to maintain and migrate to modern programming languages without affecting its existing functionality. Build an AI-powered agent that analyses legacy code, generates tests, migrates it to a modern language and verifies that the original behaviour is preserved.",
+        techTags: ["Code Migration", "Test Generation", "Verification", "AI Agent"],
+        deliverablesList: [
+          "A system that analyses legacy code and identifies its existing functionality.",
+          "An AI agent that automatically generates test cases for the original code.",
+          "Automated migration of legacy code into a modern programming language.",
+          "A comparison tool that tests both versions and identifies behavioural differences.",
+          "A live demo migrating an old billing module and verifying its functionality.",
+        ],
+        deliverables:
+          "Legacy code analyser, automatic test-case generator, automated modern-language migration, behavioural diff tool, and live billing-module migration demo",
+      },
+      {
+        id: "urban-flooding-hotspot",
+        codename: "PS 06 // GEOSPATIAL",
+        domain: "Geospatial Computing and Disaster Management",
+        tier: "GEOSPATIAL",
         icon: "cpu",
+        title: "Urban Flooding Hotspot Prediction",
         summary:
-          "Transform physical spaces with smart energy optimization, campus mobility, predictive maintenance, and connected sensor networks.",
+          "Urban flooding is often caused by heavy rainfall, poor drainage and low-lying areas. Build a system that combines satellite imagery, elevation data and historical rainfall patterns to predict urban flooding hotspots and identify vulnerable locations.",
         challengeBrief:
-          "Unify IoT telemetry, digital twins, and automated alerts to cut campus energy waste, streamline lab access, or improve emergency response.",
-        techTags: ["MQTT", "ESP32", "Digital Twin", "Time-Series", "WebSockets"],
-        deliverables: "Simulated or hardware sensor feed + real-time control console",
-        judgingFocus: "Telemetry responsiveness, SVCE campus applicability & automation reliability",
+          "Urban flooding is often caused by heavy rainfall, poor drainage and low-lying areas. Build a system that combines satellite imagery, elevation data and historical rainfall patterns to predict urban flooding hotspots and identify vulnerable locations.",
+        techTags: ["Satellite Imagery", "Elevation DEM", "Flood Risk", "Interactive Map"],
+        deliverablesList: [
+          "A system that combines satellite imagery, elevation and historical rainfall data to identify flood-prone areas.",
+          "An interactive map highlighting flooding hotspots based on risk levels.",
+          "A predictive model that estimates flood risk under different rainfall conditions.",
+          "A demo showing how flooding hotspots change during simulated heavy rainfall.",
+          "Validation of predictions using historical flood records.",
+        ],
+        deliverables:
+          "Multi-source flood-zone detector, interactive risk hotspot map, rainfall predictive model, heavy-rainfall simulation demo, and historical record validation",
       },
       {
-        id: "open-wildcard",
-        codename: "TARGET 06 // PROFESSOR",
-        title: "Open Innovation / Wildcard Heist",
-        tier: "CLEARANCE: MASTERMIND",
+        id: "visual-infrastructure-inspector",
+        codename: "PS 07 // COMPUTER VISION",
+        domain: "Computer Vision",
+        tier: "COMPUTER VISION",
         icon: "sparkles",
+        title: "Visual Infrastructure Inspector",
         summary:
-          "Got an audacious blueprint outside the standard sectors? Pitch a high-impact solution in ClimateTech, EdTech, Accessibility, or Civic Tech.",
+          "Infrastructure defects such as cracks, corrosion and surface damage can go unnoticed, leading to safety risks and costly repairs. Build an intelligent inspection system that analyses infrastructure images, inspection reports and maintenance records to identify defects and recommend appropriate repairs.",
         challengeBrief:
-          "Solve an urgent real-world bottleneck with measurable social or industrial ROI, clear technical depth, and a compelling live demonstration.",
-        techTags: ["Full-Stack", "Cloud Native", "Accessibility", "ClimateTech", "EdTech"],
-        deliverables: "End-to-end deployed MVP + impact metrics + live jury pitch",
-        judgingFocus: "Originality, technical execution depth & measurable real-world impact",
+          "Infrastructure defects such as cracks, corrosion and surface damage can go unnoticed, leading to safety risks and costly repairs. Build an intelligent inspection system that analyses infrastructure images, inspection reports and maintenance records to identify defects and recommend appropriate repairs.",
+        techTags: ["Defect Detection", "Document RAG", "Severity Triage", "Computer Vision"],
+        deliverablesList: [
+          "A system that analyses infrastructure photographs and documents to identify potential defects.",
+          "An AI-powered assistant that retrieves relevant maintenance guidelines and inspection records.",
+          "A prioritised list of detected defects based on their severity and urgency.",
+          "Automated repair recommendations based on retrieved guidelines.",
+          "A demo showcasing defect detection and repair recommendations.",
+        ],
+        deliverables:
+          "Photo & document defect detector, maintenance guideline retrieval assistant, severity-prioritised defect list, repair recommendations, and live inspection demo",
+      },
+      {
+        id: "synthetic-health-data",
+        codename: "PS 08 // DATA PRIVACY",
+        domain: "Data Science and Financial Computing",
+        tier: "DATA & FINTECH",
+        icon: "heartPulse",
+        title: "Synthetic Health Data That Protects Patients",
+        summary:
+          "Hospitals often cannot share patient records, which holds back research. Build a generator of synthetic tabular data that is still useful for training models but reveals very little about any real person. More privacy usually means less usefulness, and the task is to manage that trade-off.",
+        challengeBrief:
+          "Hospitals often cannot share patient records, which holds back research. Build a generator of synthetic tabular data that is still useful for training models but reveals very little about any real person. More privacy usually means less usefulness, and the task is to manage that trade-off.",
+        techTags: ["Tabular Data", "Differential Privacy", "Health Research", "Fairness"],
+        deliverablesList: [
+          "A generator of synthetic records",
+          "A report on the trade-off between privacy and usefulness",
+          "Use of a public health dataset with mixed data types",
+          "A comparison of at least two generation methods, one using differential privacy with a stated privacy budget",
+          "A check on whether rare conditions and smaller patient groups are preserved fairly",
+        ],
+        deliverables:
+          "Synthetic record generator, privacy-utility trade-off report, mixed-type public health dataset evaluation, differential-privacy comparison, and rare-group fairness check",
+      },
+      {
+        id: "financial-digital-twin",
+        codename: "PS 09 // FINANCIAL TWIN",
+        domain: "Data Science and Financial Computing",
+        tier: "DATA & FINTECH",
+        icon: "landmark",
+        title: "A Financial Digital Twin",
+        summary:
+          "Many young earners with loans do not know whether they could get through a job loss, a medical bill or a rise in interest rates. Build a digital copy of a person's finances that tests it against such shocks and suggests changes that lower the risk of running out of money.",
+        challengeBrief:
+          "Many young earners with loans do not know whether they could get through a job loss, a medical bill or a rise in interest rates. Build a digital copy of a person's finances that tests it against such shocks and suggests changes that lower the risk of running out of money.",
+        techTags: ["Monte Carlo", "Stress Testing", "Optimisation", "FinTech"],
+        deliverablesList: [
+          "A simulator of income, expenses, savings and EMIs for sample profiles",
+          "Many randomised five-year scenarios showing how likely a cash shortfall is and when it might happen",
+          "Recommendations, each simulated again to show how much it lowers the risk",
+          "A live demo",
+          "Linked shocks, such as a job loss arriving together with a rate rise",
+          "An optimiser that picks the best combination of actions (prepaying, saving, refinancing) within the person's budget",
+          "A sensitivity analysis showing which assumptions affect the risk most",
+        ],
+        deliverables:
+          "Financial cashflow simulator, randomised 5-year shortfall scenarios, re-simulated risk-reduction advice, linked shocks, budget action optimiser, sensitivity analysis, and live demo",
+      },
+      {
+        id: "readable-diagrams-blind",
+        codename: "PS 10 // ACCESSIBILITY",
+        domain: "Scientific Computing",
+        tier: "SCIENTIFIC COMP.",
+        icon: "sparkles",
+        title: "Readable Diagrams for Blind Students",
+        summary:
+          "Screen readers cannot make sense of a picture of a flowchart or circuit, so blind students miss how the parts connect. Build a tool that takes a diagram image and lets the user move from part to part with the keyboard, with every connection given as text that their screen reader or braille display can read.",
+        challengeBrief:
+          "Screen readers cannot make sense of a picture of a flowchart or circuit, so blind students miss how the parts connect. Build a tool that takes a diagram image and lets the user move from part to part with the keyboard, with every connection given as text that their screen reader or braille display can read.",
+        techTags: ["Diagram Parsing", "Screen Reader", "Keyboard Nav", "Graph Paths"],
+        deliverablesList: [
+          "Detection of shapes or circuit components, the lines and arrows joining them, and their labels",
+          "Keyboard navigation through the diagram, plus a text outline of the whole of it",
+          "Accuracy figures on sample diagrams and a live demo",
+          "Correct handling of decision branches, loops and crossing lines, and of series and parallel connections in circuits",
+          "Answers to path questions",
+          "Testing with a real screen reader, such as NVDA",
+        ],
+        deliverables:
+          "Shape/connector/label detection, keyboard diagram navigation & text outline, accuracy metrics & demo, branch/loop/circuit handling, path QA, and NVDA screen-reader testing",
+      },
+      {
+        id: "realtime-particle-trigger",
+        codename: "PS 11 // SCIENTIFIC COMPUTING",
+        domain: "Scientific Computing",
+        tier: "SCIENTIFIC COMP.",
+        icon: "cpu",
+        title: "A Real-Time Trigger for Particle Collisions",
+        summary:
+          'Particle colliders produce far more data than can be stored, so a "trigger" must decide at once what to keep. In this simplified version, 100,000 synthetic collisions arrive one per tick and only a few matter. Build a two-stage trigger that picks out rare paired hits from bursts of single hits within fixed limits on time, queue size and storage.',
+        challengeBrief:
+          'Particle colliders produce far more data than can be stored, so a "trigger" must decide at once what to keep. In this simplified version, 100,000 synthetic collisions arrive one per tick and only a few matter. Build a two-stage trigger that picks out rare paired hits from bursts of single hits within fixed limits on time, queue size and storage.',
+        techTags: ["Streaming Trigger", "Two-Stage ML", "Low Latency", "Simulation"],
+        deliverablesList: [
+          "A simulator that streams the collisions. Stage one sees only total energy and hit count. Stage two sees individual hits, takes four ticks per event and has a 16-slot queue",
+          "A trigger that decides within 40 ticks and keeps at most 1,000 events",
+          "Recall, queue drops, missed deadlines and 99th percentile latency, compared with a plain total-energy cut-off that keeps the same number of events",
+          "Handling of about 200 rare events among 100,000, with burst rates that change during the run",
+          "Thresholds that adjust themselves without using the true labels",
+          "A learned second-stage model that still fits the four-tick processing budget",
+        ],
+        deliverables:
+          "Collision streaming simulator, 40-tick / 1,000-event trigger, recall & latency benchmarks vs baseline, dynamic burst handling, label-free adaptive thresholds, and 4-tick second-stage model",
       },
     ],
   },
@@ -219,14 +383,14 @@ export const eventData = {
         tag: "ELIGIBILITY",
         title: "Verified Academic Credentials",
         description:
-          "Exclusively for SVCE undergraduate students across all departments at Sri Venkateswara College of Engineering, Sriperumbudur. Valid SVCE student ID cards are mandatory during check-in. Inter-college participants are not permitted.",
+          "Open to undergraduate students from all recognized colleges and engineering institutions. Valid college student ID cards are mandatory during check-in.",
       },
       {
         number: "02",
         tag: "CREW SIZE",
         title: "4 Operatives Per Crew (Fixed)",
         description:
-          "Each squad must consist of exactly 4 SVCE members. Cross-department SVCE teams are welcome. No participant may belong to more than one crew.",
+          "Each squad must consist of exactly 4 undergraduate members. Inter-department and cross-college teams are welcome. No participant may belong to more than one crew.",
       },
       {
         number: "03",
@@ -269,22 +433,22 @@ export const eventData = {
         id: "phase-1",
         phase: "PHASE 01",
         title: "Briefing & Crew Check-In",
-        dateLabel: "Day 1 · Feb 20, 2027",
+        dateLabel: "Day 1 · Jan 09, 2027",
         displayTime: "08:00 AM – 09:00 AM",
-        startIso: "2027-02-20T08:00:00+05:30",
-        endIso: "2027-02-20T09:00:00+05:30",
+        startIso: "2027-01-09T08:00:00+05:30",
+        endIso: "2027-01-09T09:00:00+05:30",
         location: "SVCE",
         description:
-          "SVCE student ID verification, crew check-in, opening briefing by Know-I Club & Dept. of CSE, and problem blueprint lock-in.",
+          "College student ID verification, crew check-in, opening briefing by Know-I Club & Dept. of CSE, and problem blueprint lock-in.",
       },
       {
         id: "phase-2",
         phase: "PHASE 02",
         title: "Vault Doors Open — 8-Hour Sprint Begins",
-        dateLabel: "Day 1 · Feb 20, 2027",
+        dateLabel: "Day 1 · Jan 09, 2027",
         displayTime: "09:00 AM – 01:00 PM",
-        startIso: "2027-02-20T09:00:00+05:30",
-        endIso: "2027-02-20T13:00:00+05:30",
+        startIso: "2027-01-09T09:00:00+05:30",
+        endIso: "2027-01-09T13:00:00+05:30",
         location: "Venue to be announced",
         description:
           "8-hour clock starts. Teams initialize fresh GitHub repos, finalize system architecture, and begin core prototyping.",
@@ -293,10 +457,10 @@ export const eventData = {
         id: "phase-3",
         phase: "PHASE 03",
         title: "Checkpoint Alpha — Architecture Audit",
-        dateLabel: "Day 1 · Feb 20, 2027",
+        dateLabel: "Day 1 · Jan 09, 2027",
         displayTime: "04:00 PM – 06:30 PM",
-        startIso: "2027-02-20T16:00:00+05:30",
-        endIso: "2027-02-20T18:30:00+05:30",
+        startIso: "2027-01-09T16:00:00+05:30",
+        endIso: "2027-01-09T18:30:00+05:30",
         location: "Vault Pods A & B",
         description:
           "First mentor evaluation covering problem clarity, technical feasibility, API contracts, and early working slices.",
@@ -305,10 +469,10 @@ export const eventData = {
         id: "phase-4",
         phase: "PHASE 04",
         title: "Midnight Recon & Fuel Drop",
-        dateLabel: "Day 1–2 · Feb 20–21, 2027",
+        dateLabel: "Day 1–2 · Jan 09–10, 2027",
         displayTime: "11:30 PM – 03:00 AM",
-        startIso: "2027-02-20T23:30:00+05:30",
-        endIso: "2027-02-21T03:00:00+05:30",
+        startIso: "2027-01-09T23:30:00+05:30",
+        endIso: "2027-01-10T03:00:00+05:30",
         location: "CSE Atrium",
         description:
           "Midnight coffee & snacks, rapid debugging clinics with senior KNOW-I alumni, and Checkpoint Beta progress validation.",
@@ -317,10 +481,10 @@ export const eventData = {
         id: "phase-5",
         phase: "PHASE 05",
         title: "Code Freeze & Vault Seal",
-        dateLabel: "Day 2 · Feb 21, 2027",
+        dateLabel: "Day 2 · Jan 10, 2027",
         displayTime: "09:30 AM – 10:30 AM",
-        startIso: "2027-02-21T09:30:00+05:30",
-        endIso: "2027-02-21T10:30:00+05:30",
+        startIso: "2027-01-10T09:30:00+05:30",
+        endIso: "2027-01-10T10:30:00+05:30",
         location: "Submission Portal",
         description:
           "Hard stop on commits. Final GitHub links, demo videos, and pitch decks are sealed for jury inspection.",
@@ -329,10 +493,10 @@ export const eventData = {
         id: "phase-6",
         phase: "PHASE 06",
         title: "Final Heist Pitch & Vault Payout",
-        dateLabel: "Day 2 · Feb 21, 2027",
+        dateLabel: "Day 2 · Jan 10, 2027",
         displayTime: "11:00 AM – 03:30 PM",
-        startIso: "2027-02-21T11:00:00+05:30",
-        endIso: "2027-02-21T15:30:00+05:30",
+        startIso: "2027-01-10T11:00:00+05:30",
+        endIso: "2027-01-10T15:30:00+05:30",
         location: "SVCE Main Auditorium",
         description:
           "Top crews present live demos to the industry & faculty jury panel, followed by winner announcements and prize distribution.",
@@ -602,21 +766,21 @@ export const eventData = {
         category: "Eligibility",
         question: "Who is eligible to participate in NEURONEXUS 2.0?",
         answer:
-          "NEUR₹ONEXUS 2.0 is exclusively for undergraduate students of Sri Venkateswara College of Engineering (SVCE), Sriperumbudur, across all departments. Valid SVCE student ID is mandatory; inter-college participants are not permitted.",
+          "NEUR₹ONEXUS 2.0 is an inter-college hackathon open to undergraduate students from all recognized colleges and universities. Valid college student ID is mandatory at check-in.",
       },
       {
         id: "faq-2",
         category: "Team",
         question: "What is the required team size?",
         answer:
-          "Every crew must have a fixed team size of exactly 4 SVCE members. Cross-department SVCE teams are welcome, and no participant may belong to more than one crew.",
+          "Every crew must have a fixed team size of exactly 4 undergraduate members. Inter-department and cross-college teams are welcome, and no participant may belong to more than one crew.",
       },
       {
         id: "faq-3",
         category: "Logistics",
         question: "How does the two-phase registration and fee process work?",
         answer:
-          "Phase 1 (Initial Registration) is 100% free—SVCE teams of 4 register online with their team details and initial domain/idea. Organizers evaluate Phase 1 submissions and shortlist selected teams. Phase 1 happens at SVCE; only shortlisted teams proceed to Phase 2 registration fee payment and the final 8-hour hackathon at a venue yet to be announced.",
+          "Phase 1 (Initial Registration) is 100% free—inter-college teams of 4 register online with their team details and initial domain/idea. Organizers evaluate Phase 1 submissions and shortlist selected teams for Phase 2 registration fee payment and the final 8-hour hackathon at SVCE.",
       },
       {
         id: "faq-4",
@@ -660,16 +824,16 @@ export const eventData = {
     eyebrow: "DOSSIER 08 // CREW ENLISTMENT",
     heading: "Ready To Breach The Vault?",
     subheading:
-      "Phase 1 registration is completely free for SVCE teams of 4. Submit your crew details and initial domain/idea—shortlisted teams proceed to Phase 2 fee payment and the final 8-hour hackathon.",
+      "Phase 1 registration is completely free for inter-college teams of 4. Submit your crew details and initial domain/idea—shortlisted teams proceed to Phase 2 fee payment and the final 8-hour hackathon.",
     ctaLabel: "REGISTER TEAM (PHASE 1 — FREE)",
     minMembers: 4,
     maxMembers: 4,
     feeLabel: "Phase 1: Free · Phase 2: Fee for Shortlisted Teams Only",
     slotsLabel: "Limited to Top 60 Crews",
     checklist: [
-      "Fixed crew of 4 SVCE operatives (exclusively SVCE students)",
+      "Fixed crew of 4 undergraduate operatives (open to all colleges)",
       "Select one primary heist domain blueprint",
-      "Valid SVCE student ID required for on-campus check-in",
+      "Valid college student ID required for on-campus check-in",
     ],
   },
 
@@ -696,35 +860,23 @@ export const eventData = {
     ],
     studentCoordinators: [
       {
-        name: "Arjun Krishnan",
-        role: "President, KNOW-I — Overall Heist Lead",
-        phone: "+91 94441 22334",
-        email: "arjun.knowi@svce.ac.in",
+        name: "Arun",
+        role: "Student Coordinator",
+        phone: "+91 78453 47903",
+        email: "knowi.cse@svce.ac.in",
       },
       {
-        name: "Divya Bharathi S",
-        role: "Vice President, KNOW-I — Technical & Tracks Lead",
-        phone: "+91 94442 55667",
-        email: "divya.knowi@svce.ac.in",
-      },
-      {
-        name: "Karthikeya M",
-        role: "Operations & Sponsorship Lead",
-        phone: "+91 94443 77889",
-        email: "karthikeya.knowi@svce.ac.in",
-      },
-      {
-        name: "Sneha R",
-        role: "Hospitality & Crew Relations Lead",
-        phone: "+91 94444 99001",
-        email: "sneha.knowi@svce.ac.in",
+        name: "Madushree",
+        role: "Student Coordinator",
+        phone: "+91 90423 77217",
+        email: "knowi.cse@svce.ac.in",
       },
     ],
   },
 
   footer: {
     summary:
-      "NEUR₹ONEXUS 2.0 is the annual 8-hour intra-college hackathon hosted by Know-I Club, Department of Computer Science and Engineering at Sri Venkateswara College of Engineering (SVCE), Sriperumbudur.",
+      "NEUR₹ONEXUS 2.0 is the annual 8-hour inter-college hackathon hosted by Know-I Club, Department of Computer Science and Engineering at Sri Venkateswara College of Engineering (SVCE), Sriperumbudur.",
     socials: [
       { label: "Email", href: "mailto:knowi.cse@svce.ac.in", icon: "mail" },
     ],

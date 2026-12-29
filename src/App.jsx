@@ -69,11 +69,21 @@ export default function App() {
     const updateScrollTrigger = () => ScrollTrigger.update();
     const tickLenis = (time) => lenis.raf(time * 1000);
 
+    const onLenisToggle = (event) => {
+      if (event.detail?.paused) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
     lenis.on("scroll", updateScrollTrigger);
+    window.addEventListener("heist:lenis-toggle", onLenisToggle);
     gsap.ticker.add(tickLenis);
     ScrollTrigger.refresh();
 
     return () => {
+      window.removeEventListener("heist:lenis-toggle", onLenisToggle);
       gsap.ticker.remove(tickLenis);
       lenis.off("scroll", updateScrollTrigger);
       lenis.destroy();

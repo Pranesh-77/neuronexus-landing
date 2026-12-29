@@ -1,69 +1,57 @@
 import React from "react";
 import SponsorsTitleReveal from "./SponsorsTitleReveal";
 
-const OFFICIAL_SPONSORS = [
-  {
-    name: "Vercel",
-    iconSrc: "/logos/sponsors/vercel.svg",
-    wordmarkClass: "font-tight font-semibold tracking-tight text-white",
-  },
-  {
-    name: "GitHub",
-    iconSrc: "/logos/sponsors/github.svg",
-    wordmarkClass: "font-tight font-semibold tracking-tight text-white",
-  },
-  {
-    name: "Claude AI",
-    iconSrc: "/logos/sponsors/claude.svg",
-    wordmarkClass: "font-tight font-medium tracking-tight text-white",
-  },
-  {
-    name: "Clerk",
-    iconSrc: "/logos/sponsors/clerk.svg",
-    wordmarkClass: "font-tight font-semibold tracking-tight text-white",
-  },
-  {
-    name: "NVIDIA",
-    iconSrc: "/logos/sponsors/nvidia.svg",
-    wordmarkClass: "font-tight font-bold uppercase tracking-[0.06em] text-white",
-  },
-  {
-    name: "supabase",
-    iconSrc: "/logos/sponsors/supabase.svg",
-    wordmarkClass: "font-tight font-bold lowercase tracking-[-0.02em] text-white",
-  },
-  {
-    name: "OpenAI",
-    iconSrc: "/logos/sponsors/openai.svg",
-    wordmarkClass: "font-tight font-semibold tracking-tight text-white",
-  },
-  {
-    name: "TURSO",
-    iconSrc: "/logos/sponsors/turso.svg",
-    wordmarkClass: "font-tight font-bold uppercase tracking-[0.08em] text-white",
-  },
+const PLACEHOLDER_SPONSORS = [
+  { name: "Sponsor 01", tier: "Title Partner" },
+  { name: "Sponsor 02", tier: "Co-Sponsor" },
+  { name: "Partner 03", tier: "Cloud Ally" },
+  { name: "Partner 04", tier: "AI Track" },
+  { name: "Partner 05", tier: "DevTools" },
+  { name: "Partner 06", tier: "Cybersecurity" },
+  { name: "Partner 07", tier: "Community" },
+  { name: "Partner 08", tier: "Ecosystem" },
 ];
+
+function PlaceholderLogoMark() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="h-5 w-5 shrink-0 text-[#E50914]/85"
+    >
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeDasharray="3 2.5"
+      />
+      <circle cx="12" cy="12" r="3" stroke="#FFFFFF" strokeOpacity="0.6" strokeWidth="1.4" />
+    </svg>
+  );
+}
 
 function SponsorLockupRow({ prefix }) {
   return (
-    <div className="flex shrink-0 items-center gap-12 sm:gap-16 pr-12 sm:pr-16">
-      {OFFICIAL_SPONSORS.map((sponsor) => (
+    <div className="flex shrink-0 items-center gap-10 sm:gap-14 pr-10 sm:pr-14">
+      {PLACEHOLDER_SPONSORS.map((sponsor) => (
         <div
           key={`${prefix}-${sponsor.name}`}
-          className="group/item flex shrink-0 select-none items-center gap-2.5 opacity-65 transition-all duration-300 hover:opacity-100 hover:scale-[1.03]"
+          className="group/item flex shrink-0 select-none items-center gap-3 rounded-lg border border-dashed border-white/20 bg-white/[0.02] px-4 py-2.5 opacity-75 transition-all duration-300 hover:border-[#E50914]/60 hover:bg-white/[0.04] hover:opacity-100 hover:scale-[1.03]"
         >
-          <img
-            src={sponsor.iconSrc}
-            alt={sponsor.name}
-            loading="lazy"
-            decoding="async"
-            className="h-6 w-6 shrink-0 object-contain"
-          />
-          <span
-            className={`whitespace-nowrap text-[17px] sm:text-[19px] leading-none ${sponsor.wordmarkClass}`}
-          >
-            {sponsor.name}
-          </span>
+          <PlaceholderLogoMark />
+          <div className="flex flex-col leading-none">
+            <span className="whitespace-nowrap font-tight text-[15px] sm:text-[17px] font-semibold uppercase tracking-[0.08em] text-white/90">
+              {sponsor.name}
+            </span>
+            <span className="mt-1 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">
+              {sponsor.tier}
+            </span>
+          </div>
         </div>
       ))}
     </div>
@@ -72,7 +60,7 @@ function SponsorLockupRow({ prefix }) {
 
 /**
  * Sponsors Section (#sponsors) combining the kinetic OUR SPONSORS 3D heading
- * with official local SVG sponsor lockups in a seamless infinite marquee.
+ * with placeholder sponsor slots in a seamless infinite marquee.
  */
 export default function SponsorsSection() {
   return (
@@ -95,8 +83,8 @@ export default function SponsorsSection() {
         <SponsorsTitleReveal replayOnHover className="mb-3" />
 
         <p className="mb-6 text-center font-tight text-xl sm:text-3xl tracking-tight text-zinc-400">
-          Trusted by experts.{" "}
-          <span className="font-semibold text-white">Used by the leaders.</span>
+          Partner slots open.{" "}
+          <span className="font-semibold text-white">Sponsors unveiling soon.</span>
         </p>
 
         {/* Center spotlight highlight beneath the marquee track */}

@@ -73,8 +73,9 @@ function StudentCoordinatorCard({ person, onSelect }) {
 }
 
 export default function ContactSection() {
-  const { contacts } = eventData;
-  const studentCoordinators = contacts?.students || [];
+  const { contacts, eventMeta } = eventData;
+  const studentCoordinators =
+    contacts?.studentCoordinators || contacts?.students || [];
 
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
@@ -138,15 +139,19 @@ export default function ContactSection() {
           </div>
           <p className="kinetic-subtext text-sm sm:text-base text-[#D4D4D8] leading-[1.6] max-w-xl">
             {contacts?.subheading ||
-              "Direct student command line for SVCE crew queries, Phase 1 registration, and sprint logistics."}
+              "Direct student command line for inter-college crew queries, Phase 1 registration, and sprint logistics."}
           </p>
         </div>
 
         {/* Student Coordinators Grid (2- or 3-Column) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 perspective-1400">
+        <div
+          className={`grid grid-cols-1 md:grid-cols-2 ${
+            studentCoordinators.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
+          } gap-6 perspective-1400`}
+        >
           {studentCoordinators.map((person) => (
             <StudentCoordinatorCard
-              key={person.email || person.name}
+              key={`${person.name}-${person.phone}`}
               person={person}
               onSelect={(p) => {
                 setCopied(false);
@@ -233,7 +238,7 @@ export default function ContactSection() {
               </button>
 
               <a
-                href={`mailto:${selectedPerson.email}`}
+                href={`mailto:${selectedPerson.email || eventMeta.contactEmail}`}
                 className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[2px] bg-[#141418] hover:border-[#E50914] text-[#F4F4F5] font-mono text-xs font-bold uppercase tracking-wider border border-[#26262C]"
               >
                 <Mail className="w-4 h-4 text-[#E50914]" />

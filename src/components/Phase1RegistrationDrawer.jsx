@@ -45,10 +45,10 @@ export default function Phase1RegistrationDrawer({
               PHASE 1 // FREE CREW ENLISTMENT
             </span>
             <h3 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mt-3">
-              Register 4-Member SVCE Crew
+              Register 4-Member Crew
             </h3>
             <p className="font-mono text-[11px] text-[#A1A1AA] uppercase tracking-[0.14em] mt-1">
-              SVCE UNDERGRADUATE STUDENTS ONLY • FIXED 4 OPERATIVES • ₹0 FEE
+              INTER-COLLEGE UNDERGRADUATE TEAMS • FIXED 4 OPERATIVES • ₹0 FEE
             </p>
           </div>
           <button
@@ -84,7 +84,7 @@ export default function Phase1RegistrationDrawer({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {["4-member SVCE crew", "SVCE email for every operative", "Phase 1 is free", "Final venue details pending"].map((item) => (
+            {["4-member inter-college crew", "College ID for every operative", "Phase 1 is free", "Final venue details pending"].map((item) => (
               <div key={item} className="border border-[#26262C] bg-[#111114] p-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[#D4D4D8]">
                 {item}
               </div>

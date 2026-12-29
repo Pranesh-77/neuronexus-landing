@@ -87,7 +87,7 @@ export default function DomainBlueprintDrawer({
 
           {/* Rules Reminder */}
           <div className="mt-6 bg-[#070709] border border-[#26262C] p-4 font-mono text-[11px] text-[#A1A1AA] uppercase tracking-[0.12em]">
-            ELIGIBILITY: SVCE UNDERGRADUATE STUDENTS ONLY • CREW: FIXED 4 MEMBERS • PHASE 1 FEE: ₹0
+            ELIGIBILITY: INTER-COLLEGE UNDERGRADUATE TEAMS • CREW: FIXED 4 MEMBERS • PHASE 1 FEE: ₹0
           </div>
         </div>
 

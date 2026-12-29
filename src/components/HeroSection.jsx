@@ -204,7 +204,6 @@ export default function HeroSection() {
         <span />
       </div>
 
-      {/* Right-anchored 3D Operative centerpiece so copy stays razor-sharp on the left */}
       <div className="flux-hero-operative-anchor" aria-hidden="true">
         <div className="hero-operative">
           <HeroOperative3D triggerSelector="#hero" />

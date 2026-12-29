@@ -177,15 +177,15 @@ export default function RulesSection({ onOpenRegister }) {
             >
             <div className="flex items-center justify-between mb-4">
               <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] bg-[#0B0B0D] text-white px-2.5 py-1">
-                01 // ELIGIBILITY — STRICTLY SVCE STUDENTS ONLY
+                01 // ELIGIBILITY — INTER-COLLEGE UNDERGRADUATES
               </span>
               <ShieldCheck className="w-6 h-6 text-white" />
             </div>
             <h3 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight mb-3">
-              SVCE Undergraduate Exclusivity
+              Open Inter-College Eligibility
             </h3>
             <p className="text-sm sm:text-base text-white/95 max-w-xl leading-relaxed">
-              Valid Sri Venkateswara College of Engineering (SVCE) student ID card is mandatory at check-in. Inter-college participants are strictly prohibited.
+              Open to undergraduate students from any recognized college or engineering institution. Valid college student ID card is mandatory at on-campus check-in.
             </p>
 
             {/* Angled Ink-Stamp Seal */}
@@ -193,7 +193,7 @@ export default function RulesSection({ onOpenRegister }) {
               className="mt-6 inline-block border-2 border-white px-3 py-1 font-mono text-[11px] font-black uppercase tracking-[0.22em] -rotate-3"
               aria-hidden="true"
             >
-              VERIFIED // SVCE CAMPUS ONLY
+              VERIFIED // INTER-COLLEGE OPEN
             </div>
           </div>
 
@@ -213,7 +213,7 @@ export default function RulesSection({ onOpenRegister }) {
                 4 Operatives Per Crew (Fixed)
               </h3>
               <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-                Every squad must consist of exactly <strong className="text-white">4 SVCE undergraduate members</strong>. Solo entries, duos, or 5-member squads are not permitted.
+                Every squad must consist of exactly <strong className="text-white">4 undergraduate members</strong> from any college. Solo entries, duos, or 5-member squads are not permitted.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#26262C] font-mono text-xs uppercase tracking-[0.18em] text-[#E50914]">
@@ -244,7 +244,7 @@ export default function RulesSection({ onOpenRegister }) {
               ₹0 Registration &amp; Idea Blueprint
             </h3>
             <p className="text-sm text-[#A1A1AA] leading-relaxed">
-              Submit your 4-member SVCE crew roster and problem domain blueprint at zero cost. Organizers evaluate all submissions and shortlist top crews.
+              Submit your 4-member crew roster and problem domain blueprint at zero cost. Organizers evaluate all submissions and shortlist top crews.
             </p>
           </div>
 
