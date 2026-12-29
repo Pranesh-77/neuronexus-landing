@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Globe, Lock } from "lucide-react";
+import { Download, Globe, Lock } from "lucide-react";
 import { animateKineticSectionHeader, prefersReducedMotion } from "../utils/heistMotion";
 import { playTacticalClick } from "../utils/soundEngine";
 
@@ -215,6 +215,15 @@ export default function TimelineSection() {
             <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-3xl">
               Phase 1 is a completely online screening round with no sprint schedule or on-site checkpoints. Register your 4-member crew and submit your problem blueprint online—shortlisted teams advance to Phase 2 on Jan 09, 2027 at SVCE.
             </p>
+            <a
+              href="/NEURONEXUS%202.0%20PPT_Template.pdf"
+              download="NEURONEXUS-2.0-PPT-Template.pdf"
+              onClick={playTacticalClick}
+              className="mt-6 inline-flex items-center gap-2.5 border-2 border-[#D4AF37] bg-[#111114] px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#D4AF37] transition-colors hover:bg-[#D4AF37] hover:text-[#0B0B0D]"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download Phase 1 PPT Template
+            </a>
           </div>
         ) : (
           /* Vertical Steel Conduit Rail + Armor Plates (Phase 2) */
